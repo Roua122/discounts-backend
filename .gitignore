@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+coverage/
+.nest/
+uploads/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Test artifacts
+test-results/
+
+# IDE
+.idea/
+.vscode/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Local backups and build artifacts
+*.bak
+*.tsbuildinfo
+prisma/*-preview.sql
+prisma/seed.js
+prisma/seed.js.map
+prisma/seed.d.ts
