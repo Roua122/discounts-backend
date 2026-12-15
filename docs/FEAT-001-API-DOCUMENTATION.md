@@ -1,10 +1,15 @@
 # توثيق واجهات برمجة التطبيقات — FEAT-001 (المصادقة، الأدوار، وإعداد الملفات التعريفية)
-## DISCOUNTS Platform — Backend API Documentation (v1.0)
+## DISCOUNTS Platform — Backend API Documentation (v1.1 — Live on Render)
 
 **الميزة:** `FEAT-001` — Auth, Roles & Profile Setup (`P0 / MVP`)  
-**المرجع:** `FEAT-001 / SRS / v1.2`  
-**الرابط الأساسي (Base URL):** `http://localhost:3000/api/v1`  
+**المرجع:** `FEAT-001 / SRS / v1.2` + مطابقة بروتوتايب الواجهات التفاعلي  
+**الرابط الأساسي الحي (Live Base URL — Render):** `https://discounts-backend.onrender.com/api/v1`  
+**الرابط المحلي (Local Base URL):** `http://localhost:3000/api/v1`  
+**فرع الكود على GitHub:** `https://github.com/Roua122/discounts-backend/tree/backend/feat-001`  
 **تنسيق البيانات:** `application/json` (ما عدا رفع الصور `multipart/form-data`)
+
+> **ملاحظة حول الاستضافة المجانية (Render Free Tier):** عند خمول السيرفر لأكثر من 15 دقيقة، قد يستغرق أول طلب فقط حوالي 30–50 ثانية لإيقاظ السيرفر، ثم تصبح جميع الطلبات التالية فورية (~300ms).  
+> **ملاحظة بيئة التجربة (`staging`):** حقل `devVerification.token` مفعّل حالياً في استجابة طلب البريد لتسهيل تجربة فريق الفرونت إند وPostman قبل ربط SMTP، وحساب الأدمن الافتراضي هو `admin@discounts.ye`.
 
 ---
 
@@ -94,7 +99,7 @@
     "expiresInMinutes": 15,
     "devVerification": {
       "token": "abc123_dev_only_token",
-      "verificationUrl": "http://localhost:3000/auth/verify?token=abc123_dev_only_token"
+      "verificationUrl": "https://tiny-phoenix-307b02.netlify.app/app/auth?token=abc123_dev_only_token"
     }
   }
 }
@@ -125,7 +130,7 @@
     "expiresInMinutes": 15,
     "devVerification": {
       "token": "admin_dev_token...",
-      "verificationUrl": "http://localhost:3000/auth/verify?token=admin_dev_token..."
+      "verificationUrl": "https://tiny-phoenix-307b02.netlify.app/app/auth?token=admin_dev_token..."
     }
   }
 }

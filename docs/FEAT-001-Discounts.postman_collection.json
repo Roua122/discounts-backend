@@ -2,13 +2,13 @@
   "info": {
     "_postman_id": "d33465a8-feat-001-discounts-backend",
     "name": "DISCOUNTS — FEAT-001 (Auth, Roles & Profile Setup)",
-    "description": "مجموعة طلبات Postman الكاملة لميزة FEAT-001 في منصة DISCOUNTS. تتضمن جميع الطلبات، الترويسات، بيانات تجريبية، سكربتات حفظ المتغيرات تلقائياً، وأمثلة للاستجابات الناجحة والفاشلة لكل طلب.",
+    "description": "مجموعة طلبات Postman الكاملة لميزة FEAT-001 في منصة DISCOUNTS — مضبوطة مباشرة على السيرفر الحي في Render (https://discounts-backend.onrender.com/api/v1). تتضمن جميع الطلبات، الترويسات، بيانات تجريبية، سكربتات حفظ المتغيرات تلقائياً، وأمثلة للاستجابات الناجحة والفاشلة لكل طلب.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
     {
       "key": "baseUrl",
-      "value": "http://localhost:3000/api/v1"
+      "value": "https://discounts-backend.onrender.com/api/v1"
     },
     {
       "key": "accessToken",
@@ -135,7 +135,7 @@
                   "value": "application/json; charset=utf-8"
                 }
               ],
-              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"message\": \"تم إرسال رابط التحقق إلى بريدك الإلكتروني\",\n    \"expiresInMinutes\": 15,\n    \"devVerification\": {\n      \"token\": \"example_dev_token_1234567890abcdef\",\n      \"verificationUrl\": \"http://localhost:3000/auth/verify?token=example_dev_token_1234567890abcdef\"\n    }\n  }\n}"
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"message\": \"تم إرسال رابط التحقق إلى بريدك الإلكتروني\",\n    \"expiresInMinutes\": 15,\n    \"devVerification\": {\n      \"token\": \"example_dev_token_1234567890abcdef\",\n      \"verificationUrl\": \"https://tiny-phoenix-307b02.netlify.app/app/auth?token=example_dev_token_1234567890abcdef\"\n    }\n  }\n}"
             },
             {
               "name": "400 Bad Request — Invalid Email",
@@ -363,7 +363,7 @@
                   "value": "application/json; charset=utf-8"
                 }
               ],
-              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"message\": \"تم إرسال رابط التحقق إلى بريدك الإلكتروني\",\n    \"expiresInMinutes\": 15,\n    \"devVerification\": {\n      \"token\": \"admin_dev_token_1234567890abcdef\",\n      \"verificationUrl\": \"http://localhost:3000/auth/verify?token=admin_dev_token_1234567890abcdef\"\n    }\n  }\n}"
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"message\": \"تم إرسال رابط التحقق إلى بريدك الإلكتروني\",\n    \"expiresInMinutes\": 15,\n    \"devVerification\": {\n      \"token\": \"admin_dev_token_1234567890abcdef\",\n      \"verificationUrl\": \"https://tiny-phoenix-307b02.netlify.app/app/auth?token=admin_dev_token_1234567890abcdef\"\n    }\n  }\n}"
             },
             {
               "name": "400 Bad Request — Invalid Email",
