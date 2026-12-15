@@ -1,0 +1,53 @@
+databases:
+  - name: discounts-db
+    databaseName: discounts_db
+    user: discounts_app
+    plan: free
+
+services:
+  - type: web
+    name: discounts-backend
+    runtime: node
+    plan: free
+    healthCheckPath: /
+    buildCommand: npm ci --include=dev && npm run prisma:generate && npm run build
+    startCommand: npm run prisma:migrate && npm run prisma:seed && npm run start:prod
+    envVars:
+      - key: NODE_ENV
+        value: staging
+      - key: EXPOSE_DEV_AUTH_TOKEN
+        value: "true"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: discounts-db
+          property: connectionString
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_ACCESS_TTL_SECONDS
+        value: "900"
+      - key: REFRESH_TOKEN_TTL_DAYS
+        value: "30"
+      - key: SESSION_TTL_DAYS
+        value: "30"
+      - key: AUTH_CHALLENGE_TTL_MINUTES
+        value: "15"
+      - key: UPLOAD_DIR
+        value: uploads
+      - key: MAX_IMAGE_SIZE_BYTES
+        value: "5242880"
+      - key: SEED_ADMIN_EMAIL
+        value: admin@discounts.ye
+      - key: FRONTEND_VERIFY_URL
+        value: https://tiny-phoenix-307b02.netlify.app/app/auth
+      - key: GOOGLE_CLIENT_IDS
+        sync: false
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_FROM
+        value: "Discounts Platform <no-reply@discounts.ye>"

@@ -1,0 +1,406 @@
+generator client {
+  provider        = "prisma-client"
+  output          = "../src/generated/prisma"
+  moduleFormat    = "cjs"
+  previewFeatures = ["partialIndexes"]
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ==========================================
+// ENUMS
+// ==========================================
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+}
+
+enum AuthProvider {
+  EMAIL
+  GOOGLE
+}
+
+enum AuthChallengePurpose {
+  SIGN_UP
+  LOGIN
+}
+
+enum MerchantProfileStatus {
+  DRAFT
+  PENDING
+  APPROVED
+  REJECTED
+  SUSPENDED
+}
+
+enum MerchantSubmissionStatus {
+  DRAFT
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum MerchantReviewDecision {
+  APPROVE
+  REJECT
+  APPROVE_EDIT
+  REJECT_EDIT
+  SUSPEND
+  REACTIVATE
+}
+
+// ==========================================
+// IDENTITY
+// ==========================================
+
+model User {
+  id              String     @id @default(uuid()) @db.Uuid
+  email           String
+  emailNormalized String     @unique
+  status          UserStatus @default(ACTIVE)
+  emailVerifiedAt DateTime?  @db.Timestamptz(6)
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  profile                   UserProfile?
+  identities                AuthIdentity[]
+  authChallenges            AuthChallenge[]
+  userRoles                 UserRole[]
+  merchantProfile           MerchantProfile?
+  mediaAssets               MediaAsset[]
+  reviewedMerchantDecisions MerchantReview[] @relation("MerchantReviewReviewer")
+
+  @@index([status])
+}
+
+model UserProfile {
+  id            String  @id @default(uuid()) @db.Uuid
+  userId        String  @unique @db.Uuid
+  fullName      String?
+  avatarAssetId String? @db.Uuid
+  governorateId String? @db.Uuid
+  districtId    String? @db.Uuid
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  user        User         @relation(fields: [userId], references: [id], onDelete: Restrict)
+  avatarAsset MediaAsset?  @relation("UserProfileAvatar", fields: [avatarAssetId], references: [id], onDelete: Restrict)
+  governorate Governorate? @relation("UserProfileGovernorate", fields: [governorateId], references: [id], onDelete: Restrict)
+  district    District?    @relation("UserProfileDistrict", fields: [districtId, governorateId], references: [id, governorateId], onDelete: Restrict)
+
+  @@index([governorateId, districtId])
+}
+
+// ==========================================
+// AUTHENTICATION
+// ==========================================
+
+model AuthIdentity {
+  id              String       @id @default(uuid()) @db.Uuid
+  userId          String       @db.Uuid
+  provider        AuthProvider
+  providerSubject String
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@unique([provider, providerSubject])
+  @@index([userId])
+}
+
+model AuthChallenge {
+  id              String               @id @default(uuid()) @db.Uuid
+  email           String
+  emailNormalized String
+  purpose         AuthChallengePurpose
+  requestedRoleId String               @db.Uuid
+  userId          String?              @db.Uuid
+  tokenHash       String               @unique
+
+  expiresAt  DateTime  @db.Timestamptz(6)
+  consumedAt DateTime? @db.Timestamptz(6)
+  createdAt  DateTime  @default(now()) @db.Timestamptz(6)
+
+  requestedRole Role  @relation(fields: [requestedRoleId], references: [id], onDelete: Restrict)
+  user          User? @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([emailNormalized, purpose, createdAt])
+  @@index([expiresAt])
+}
+
+model UserSession {
+  id             String @id @default(uuid()) @db.Uuid
+  userId         String @db.Uuid
+  selectedRoleId String @db.Uuid
+
+  expiresAt DateTime  @db.Timestamptz(6)
+  revokedAt DateTime? @db.Timestamptz(6)
+  createdAt DateTime  @default(now()) @db.Timestamptz(6)
+
+  userRole      UserRole       @relation(fields: [userId, selectedRoleId], references: [userId, roleId], onDelete: Restrict)
+  refreshTokens RefreshToken[]
+
+  @@index([userId, expiresAt])
+}
+
+// ==========================================
+// RBAC
+// ==========================================
+
+model Role {
+  id   String @id @default(uuid()) @db.Uuid
+  code String @unique
+  name String
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  userRoles      UserRole[]
+  permissions    RolePermission[]
+  authChallenges AuthChallenge[]
+}
+
+model Permission {
+  id          String  @id @default(uuid()) @db.Uuid
+  code        String  @unique
+  description String?
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+
+  roles RolePermission[]
+}
+
+model UserRole {
+  userId String @db.Uuid
+  roleId String @db.Uuid
+
+  assignedAt DateTime @default(now()) @db.Timestamptz(6)
+
+  user     User          @relation(fields: [userId], references: [id], onDelete: Restrict)
+  role     Role          @relation(fields: [roleId], references: [id], onDelete: Restrict)
+  sessions UserSession[]
+
+  @@id([userId, roleId])
+  @@index([roleId])
+}
+
+model RolePermission {
+  roleId       String @db.Uuid
+  permissionId String @db.Uuid
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+
+  role       Role       @relation(fields: [roleId], references: [id], onDelete: Restrict)
+  permission Permission @relation(fields: [permissionId], references: [id], onDelete: Restrict)
+
+  @@id([roleId, permissionId])
+  @@index([permissionId])
+}
+
+// ==========================================
+// MERCHANT PROFILE
+// ==========================================
+
+model MerchantProfile {
+  id     String @id @default(uuid()) @db.Uuid
+  userId String @unique @db.Uuid
+
+  status MerchantProfileStatus @default(DRAFT)
+
+  businessName         String?
+  businessCategoryId   String? @db.Uuid
+  governorateId        String? @db.Uuid
+  districtId           String? @db.Uuid
+  detailedAddress      String?
+  contactPhone         String?
+  whatsappPhone        String?
+  businessImageAssetId String? @db.Uuid
+  websiteUrl           String?
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  businessCategory BusinessCategory? @relation(fields: [businessCategoryId], references: [id], onDelete: Restrict)
+
+  governorate Governorate? @relation("MerchantProfileGovernorate", fields: [governorateId], references: [id], onDelete: Restrict)
+
+  district District? @relation("MerchantProfileDistrict", fields: [districtId, governorateId], references: [id, governorateId], onDelete: Restrict)
+
+  businessImage MediaAsset? @relation("MerchantProfileImage", fields: [businessImageAssetId], references: [id], onDelete: Restrict)
+
+  submissions MerchantSubmission[]
+  reviews     MerchantReview[]
+
+  @@index([status])
+  @@index([businessCategoryId])
+  @@index([governorateId, districtId])
+}
+
+model MerchantSubmission {
+  id                String @id @default(uuid()) @db.Uuid
+  merchantProfileId String @db.Uuid
+  versionNo         Int
+
+  status MerchantSubmissionStatus @default(DRAFT)
+
+  businessName         String?
+  businessCategoryId   String? @db.Uuid
+  governorateId        String? @db.Uuid
+  districtId           String? @db.Uuid
+  detailedAddress      String?
+  contactPhone         String?
+  whatsappPhone        String?
+  businessImageAssetId String? @db.Uuid
+  websiteUrl           String?
+
+  submittedAt DateTime? @db.Timestamptz(6)
+  createdAt   DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt   DateTime  @updatedAt @db.Timestamptz(6)
+
+  merchantProfile MerchantProfile @relation(fields: [merchantProfileId], references: [id], onDelete: Restrict)
+
+  businessCategory BusinessCategory? @relation(fields: [businessCategoryId], references: [id], onDelete: Restrict)
+
+  governorate Governorate? @relation("MerchantSubmissionGovernorate", fields: [governorateId], references: [id], onDelete: Restrict)
+
+  district District? @relation("MerchantSubmissionDistrict", fields: [districtId, governorateId], references: [id, governorateId], onDelete: Restrict)
+
+  businessImage MediaAsset? @relation("MerchantSubmissionImage", fields: [businessImageAssetId], references: [id], onDelete: Restrict)
+
+  review MerchantReview?
+
+  @@unique([id, merchantProfileId])
+  @@unique([merchantProfileId, versionNo])
+  @@index([status, createdAt])
+}
+
+model MerchantReview {
+  id                String  @id @default(uuid()) @db.Uuid
+  merchantProfileId String  @db.Uuid
+  submissionId      String? @db.Uuid
+  reviewerUserId    String  @db.Uuid
+
+  decision       MerchantReviewDecision
+  previousStatus MerchantProfileStatus
+  newStatus      MerchantProfileStatus
+  reason         String?
+
+  decidedAt DateTime @default(now()) @db.Timestamptz(6)
+
+  merchantProfile MerchantProfile @relation(fields: [merchantProfileId], references: [id], onDelete: Restrict)
+
+  submission MerchantSubmission? @relation(fields: [submissionId, merchantProfileId], references: [id, merchantProfileId], onDelete: Restrict)
+
+  reviewerUser User @relation("MerchantReviewReviewer", fields: [reviewerUserId], references: [id], onDelete: Restrict)
+
+  @@unique([submissionId, merchantProfileId])
+  @@index([merchantProfileId, decidedAt])
+  @@index([reviewerUserId, decidedAt])
+}
+
+// ==========================================
+// REFERENCE DATA
+// ==========================================
+
+model BusinessCategory {
+  id       String  @id @default(uuid()) @db.Uuid
+  nameAr   String  @unique
+  isActive Boolean @default(true)
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  merchantProfiles    MerchantProfile[]
+  merchantSubmissions MerchantSubmission[]
+}
+
+model Governorate {
+  id       String  @id @default(uuid()) @db.Uuid
+  nameAr   String  @unique
+  isActive Boolean @default(true)
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  districts District[]
+
+  userProfiles        UserProfile[]        @relation("UserProfileGovernorate")
+  merchantProfiles    MerchantProfile[]    @relation("MerchantProfileGovernorate")
+  merchantSubmissions MerchantSubmission[] @relation("MerchantSubmissionGovernorate")
+}
+
+model District {
+  id            String  @id @default(uuid()) @db.Uuid
+  governorateId String  @db.Uuid
+  nameAr        String
+  isActive      Boolean @default(true)
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  governorate Governorate @relation(fields: [governorateId], references: [id], onDelete: Restrict)
+
+  userProfiles        UserProfile[]        @relation("UserProfileDistrict")
+  merchantProfiles    MerchantProfile[]    @relation("MerchantProfileDistrict")
+  merchantSubmissions MerchantSubmission[] @relation("MerchantSubmissionDistrict")
+
+  @@unique([id, governorateId])
+  @@unique([governorateId, nameAr])
+  @@index([governorateId, isActive])
+}
+
+// ==========================================
+// MEDIA
+// ==========================================
+
+model MediaAsset {
+  id          String @id @default(uuid()) @db.Uuid
+  ownerUserId String @db.Uuid
+  storageKey  String @unique
+  mimeType    String
+  sizeBytes   BigInt
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+
+  ownerUser User @relation(fields: [ownerUserId], references: [id], onDelete: Restrict)
+
+  userProfiles        UserProfile[]        @relation("UserProfileAvatar")
+  merchantProfiles    MerchantProfile[]    @relation("MerchantProfileImage")
+  merchantSubmissions MerchantSubmission[] @relation("MerchantSubmissionImage")
+
+  @@index([ownerUserId, createdAt])
+}
+
+model RefreshToken {
+  id        String @id @default(uuid()) @db.Uuid
+  sessionId String @db.Uuid
+  tokenHash String @unique
+
+  expiresAt  DateTime  @db.Timestamptz(6)
+  consumedAt DateTime? @db.Timestamptz(6)
+
+  replacedById        String? @db.Uuid
+  replacedBySessionId String? @db.Uuid
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+
+  session UserSession @relation(fields: [sessionId], references: [id], onDelete: Restrict)
+
+  replacedBy RefreshToken? @relation("RefreshTokenRotation", fields: [replacedById, replacedBySessionId], references: [id, sessionId], onDelete: Restrict)
+
+  previousToken RefreshToken? @relation("RefreshTokenRotation")
+
+  @@unique([id, sessionId])
+  @@unique([replacedById, replacedBySessionId])
+  @@unique([sessionId], where: { consumedAt: null }, map: "RefreshToken_one_unconsumed_per_session_key")
+  @@index([sessionId, expiresAt])
+  @@index([sessionId, createdAt])
+}
