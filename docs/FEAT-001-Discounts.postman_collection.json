@@ -135,7 +135,7 @@
                   "value": "application/json; charset=utf-8"
                 }
               ],
-              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"message\": \"تم إرسال رابط التحقق إلى بريدك الإلكتروني\",\n    \"expiresInMinutes\": 15,\n    \"devVerification\": {\n      \"token\": \"example_dev_token_1234567890abcdef\",\n      \"verificationUrl\": \"https://tiny-phoenix-307b02.netlify.app/app/auth?token=example_dev_token_1234567890abcdef\"\n    }\n  }\n}"
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"message\": \"تم إرسال رابط التحقق إلى بريدك الإلكتروني\",\n    \"expiresInMinutes\": 15,\n    \"devVerification\": {\n      \"token\": \"example_dev_token_1234567890abcdef\",\n      \"verificationUrl\": \"https://discounts-admin-lilac.vercel.app?token=example_dev_token_1234567890abcdef\"\n    }\n  }\n}"
             },
             {
               "name": "400 Bad Request — Invalid Email",
@@ -363,7 +363,7 @@
                   "value": "application/json; charset=utf-8"
                 }
               ],
-              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"message\": \"تم إرسال رابط التحقق إلى بريدك الإلكتروني\",\n    \"expiresInMinutes\": 15,\n    \"devVerification\": {\n      \"token\": \"admin_dev_token_1234567890abcdef\",\n      \"verificationUrl\": \"https://tiny-phoenix-307b02.netlify.app/app/auth?token=admin_dev_token_1234567890abcdef\"\n    }\n  }\n}"
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"message\": \"تم إرسال رابط التحقق إلى بريدك الإلكتروني\",\n    \"expiresInMinutes\": 15,\n    \"devVerification\": {\n      \"token\": \"admin_dev_token_1234567890abcdef\",\n      \"verificationUrl\": \"https://discounts-admin-lilac.vercel.app?token=admin_dev_token_1234567890abcdef\"\n    }\n  }\n}"
             },
             {
               "name": "400 Bad Request — Invalid Email",
