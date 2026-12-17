@@ -41,6 +41,10 @@ services:
         value: https://discounts-admin-lilac.vercel.app
       - key: GOOGLE_CLIENT_IDS
         sync: false
+      - key: MAIL_WEBHOOK_URL
+        sync: false
+      - key: MAIL_WEBHOOK_SECRET
+        sync: false
       - key: BREVO_API_KEY
         sync: false
       - key: RESEND_API_KEY

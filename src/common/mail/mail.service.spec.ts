@@ -17,6 +17,39 @@ describe('MailService (Brevo / Resend HTTP API & Fallbacks)', () => {
       ),
     }) as unknown as ConfigService;
 
+  it('dispatches verification email via HTTPS Mail Webhook when MAIL_WEBHOOK_URL is set', async () => {
+    const fetchMock = jest.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      text: jest.fn().mockResolvedValue('{"ok":true}'),
+    });
+    global.fetch = fetchMock as unknown as typeof fetch;
+
+    const service = new MailService(
+      makeConfig({
+        NODE_ENV: 'production',
+        MAIL_WEBHOOK_URL: 'https://script.google.com/macros/s/test/exec',
+        MAIL_WEBHOOK_SECRET: 'my-secret-123',
+        MAIL_FROM_NAME: 'Discounts Platform',
+      }),
+    );
+
+    await service.sendMagicLink({
+      toEmail: 'user@example.com',
+      verificationUrl: 'https://discounts-admin-lilac.vercel.app?token=abc',
+      expiresInMinutes: 15,
+      roleLabelAr: 'مستهلك',
+    });
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      'https://script.google.com/macros/s/test/exec',
+      expect.objectContaining({
+        method: 'POST',
+        redirect: 'follow',
+      }),
+    );
+  });
+
   it('dispatches verification email via Brevo HTTP API when BREVO_API_KEY is set', async () => {
     const fetchMock = jest.fn().mockResolvedValue({
       ok: true,

@@ -20,6 +20,8 @@ interface SenderInfo {
 export class MailService {
   private readonly logger = new Logger(MailService.name);
   private readonly transporter: nodemailer.Transporter | null;
+  private readonly webhookUrl: string;
+  private readonly webhookSecret: string;
   private readonly brevoApiKey: string;
   private readonly resendApiKey: string;
   private readonly sender: SenderInfo;
@@ -28,6 +30,12 @@ export class MailService {
   constructor(private readonly configService: ConfigService) {
     this.isProduction =
       this.configService.get<string>('NODE_ENV', 'development') === 'production';
+    this.webhookUrl = this.configService
+      .get<string>('MAIL_WEBHOOK_URL', '')
+      .trim();
+    this.webhookSecret = this.configService
+      .get<string>('MAIL_WEBHOOK_SECRET', '')
+      .trim();
     this.brevoApiKey = this.configService.get<string>('BREVO_API_KEY', '').trim();
     this.resendApiKey = this.configService.get<string>('RESEND_API_KEY', '').trim();
     this.sender = this.resolveSender();
@@ -79,7 +87,13 @@ export class MailService {
       </div>
     `;
 
-    // 1. Brevo HTTP API (recommended on Render Free Tier — works over HTTPS port 443)
+    // 1. HTTPS Mail Webhook (e.g. Google Apps Script Web App — free, no phone/domain needed)
+    if (this.webhookUrl.length > 0) {
+      await this.sendViaWebhook(params.toEmail, subject, html, text);
+      return;
+    }
+
+    // 2. Brevo HTTP API (works over HTTPS port 443)
     if (this.brevoApiKey.length > 0) {
       await this.sendViaBrevo(params.toEmail, subject, html, text);
       return;
@@ -106,7 +120,7 @@ export class MailService {
 
     if (this.isProduction) {
       this.logger.error(
-        'No email provider configured in production (set BREVO_API_KEY or RESEND_API_KEY)',
+        'No email provider configured in production (set MAIL_WEBHOOK_URL, BREVO_API_KEY, or RESEND_API_KEY)',
       );
       throw new AppException(
         HttpStatus.SERVICE_UNAVAILABLE,
@@ -119,6 +133,51 @@ export class MailService {
     this.logger.log(
       `[DEV-MAIL-FALLBACK] Verification email prepared for ${params.toEmail} (expires in ${params.expiresInMinutes}m)`,
     );
+  }
+
+  private async sendViaWebhook(
+    toEmail: string,
+    subject: string,
+    html: string,
+    text: string,
+  ): Promise<void> {
+    const response = await fetch(this.webhookUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      redirect: 'follow',
+      body: JSON.stringify({
+        secret: this.webhookSecret,
+        to: toEmail,
+        subject,
+        html,
+        text,
+        fromName: this.sender.name,
+      }),
+    });
+
+    const rawBody = await response.text().catch(() => '');
+    let parsed: { ok?: boolean; error?: string } | null = null;
+    try {
+      parsed = JSON.parse(rawBody) as { ok?: boolean; error?: string };
+    } catch {
+      parsed = null;
+    }
+
+    if (!response.ok || parsed?.ok === false) {
+      this.logger.error(
+        `Mail webhook delivery failed with status ${response.status}: ${parsed?.error ?? rawBody.slice(0, 200)}`,
+      );
+      throw new AppException(
+        HttpStatus.BAD_GATEWAY,
+        'EMAIL_DELIVERY_FAILED',
+        'تعذر إرسال رسالة التحقق إلى البريد الإلكتروني، يرجى المحاولة لاحقاً',
+      );
+    }
+
+    this.logger.log(`Verification email dispatched via HTTPS Webhook to ${toEmail}`);
   }
 
   private async sendViaBrevo(
