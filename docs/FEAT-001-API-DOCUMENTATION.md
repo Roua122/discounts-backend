@@ -99,7 +99,7 @@
     "expiresInMinutes": 15,
     "devVerification": {
       "token": "abc123_dev_only_token",
-      "verificationUrl": "https://discounts-admin-lilac.vercel.app?token=abc123_dev_only_token"
+      "verificationUrl": "https://discounts-admin-lilac.vercel.app/app/auth?token=abc123_dev_only_token"
     }
   }
 }
@@ -130,7 +130,7 @@
     "expiresInMinutes": 15,
     "devVerification": {
       "token": "admin_dev_token...",
-      "verificationUrl": "https://discounts-admin-lilac.vercel.app?token=admin_dev_token..."
+      "verificationUrl": "https://discounts-admin-lilac.vercel.app/app/auth?token=admin_dev_token..."
     }
   }
 }

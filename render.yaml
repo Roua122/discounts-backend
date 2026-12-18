@@ -38,7 +38,7 @@ services:
       - key: SEED_ADMIN_EMAIL
         value: admin@discounts.ye
       - key: FRONTEND_VERIFY_URL
-        value: https://discounts-admin-lilac.vercel.app
+        value: https://discounts-admin-lilac.vercel.app/app/auth
       - key: GOOGLE_CLIENT_IDS
         sync: false
       - key: MAIL_WEBHOOK_URL
