@@ -10,8 +10,8 @@ services:
     runtime: node
     plan: free
     healthCheckPath: /
-    buildCommand: npm ci --include=dev && npm run prisma:generate && npm run build
-    startCommand: npm run prisma:migrate && npm run prisma:seed && npm run start:prod
+    buildCommand: npm ci --include=dev && npm run prisma:generate && npm run build && npm run prisma:migrate && npm run prisma:seed
+    startCommand: node dist/main
     envVars:
       - key: NODE_ENV
         value: production
