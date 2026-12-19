@@ -64,3 +64,57 @@ export const MerchantReviewDecision = {
 } as const
 
 export type MerchantReviewDecision = (typeof MerchantReviewDecision)[keyof typeof MerchantReviewDecision]
+
+
+export const OfferStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  CHANGES_REQUESTED: 'CHANGES_REQUESTED',
+  STOPPED: 'STOPPED',
+  EXPIRED: 'EXPIRED'
+} as const
+
+export type OfferStatus = (typeof OfferStatus)[keyof typeof OfferStatus]
+
+
+export const OfferRevisionStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  CHANGES_REQUESTED: 'CHANGES_REQUESTED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type OfferRevisionStatus = (typeof OfferRevisionStatus)[keyof typeof OfferRevisionStatus]
+
+
+export const OfferReviewDecision = {
+  APPROVE: 'APPROVE',
+  REJECT: 'REJECT',
+  REQUEST_CHANGES: 'REQUEST_CHANGES',
+  APPROVE_EDIT: 'APPROVE_EDIT',
+  REJECT_EDIT: 'REJECT_EDIT',
+  REQUEST_EDIT_CHANGES: 'REQUEST_EDIT_CHANGES',
+  ADMIN_STOP: 'ADMIN_STOP',
+  ADMIN_REACTIVATE: 'ADMIN_REACTIVATE'
+} as const
+
+export type OfferReviewDecision = (typeof OfferReviewDecision)[keyof typeof OfferReviewDecision]
+
+
+export const OfferCurrency = {
+  YER: 'YER',
+  SAR: 'SAR',
+  USD: 'USD'
+} as const
+
+export type OfferCurrency = (typeof OfferCurrency)[keyof typeof OfferCurrency]
+
+
+export const OfferStopActor = {
+  MERCHANT: 'MERCHANT',
+  ADMIN: 'ADMIN'
+} as const
+
+export type OfferStopActor = (typeof OfferStopActor)[keyof typeof OfferStopActor]

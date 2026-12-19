@@ -19,6 +19,8 @@ const PERMISSIONS = [
   { code: 'merchant.offers.manage', description: 'Manage commercial offers (requires APPROVED merchant profile)' },
   { code: 'admin.merchants.review', description: 'Review, approve, or reject merchant submissions' },
   { code: 'admin.merchants.suspend', description: 'Suspend or reactivate merchant profiles' },
+  { code: 'admin.offers.review', description: 'Review, approve, reject, or request changes on merchant offers and edits' },
+  { code: 'admin.offers.moderate', description: 'Administratively stop or reactivate merchant offers' },
   { code: 'admin.reference.manage', description: 'Manage categories, governorates, and districts' },
   { code: 'admin.reviews.read', description: 'Read administrative review audit log' },
   { code: 'admin.users.manage', description: 'Manage admin accounts and user account status' },

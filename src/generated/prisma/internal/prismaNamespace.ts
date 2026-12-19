@@ -413,7 +413,12 @@ export const ModelName = {
   Governorate: 'Governorate',
   District: 'District',
   MediaAsset: 'MediaAsset',
-  RefreshToken: 'RefreshToken'
+  RefreshToken: 'RefreshToken',
+  Offer: 'Offer',
+  OfferImage: 'OfferImage',
+  OfferRevision: 'OfferRevision',
+  OfferRevisionImage: 'OfferRevisionImage',
+  OfferReview: 'OfferReview'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -429,7 +434,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "userProfile" | "authIdentity" | "authChallenge" | "userSession" | "role" | "permission" | "userRole" | "rolePermission" | "merchantProfile" | "merchantSubmission" | "merchantReview" | "businessCategory" | "governorate" | "district" | "mediaAsset" | "refreshToken"
+    modelProps: "user" | "userProfile" | "authIdentity" | "authChallenge" | "userSession" | "role" | "permission" | "userRole" | "rolePermission" | "merchantProfile" | "merchantSubmission" | "merchantReview" | "businessCategory" | "governorate" | "district" | "mediaAsset" | "refreshToken" | "offer" | "offerImage" | "offerRevision" | "offerRevisionImage" | "offerReview"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1691,6 +1696,376 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Offer: {
+      payload: Prisma.$OfferPayload<ExtArgs>
+      fields: Prisma.OfferFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.OfferFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.OfferFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferPayload>
+        }
+        findFirst: {
+          args: Prisma.OfferFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.OfferFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferPayload>
+        }
+        findMany: {
+          args: Prisma.OfferFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferPayload>[]
+        }
+        create: {
+          args: Prisma.OfferCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferPayload>
+        }
+        createMany: {
+          args: Prisma.OfferCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.OfferCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferPayload>[]
+        }
+        delete: {
+          args: Prisma.OfferDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferPayload>
+        }
+        update: {
+          args: Prisma.OfferUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferPayload>
+        }
+        deleteMany: {
+          args: Prisma.OfferDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.OfferUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.OfferUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferPayload>[]
+        }
+        upsert: {
+          args: Prisma.OfferUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferPayload>
+        }
+        aggregate: {
+          args: Prisma.OfferAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateOffer>
+        }
+        groupBy: {
+          args: Prisma.OfferGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OfferGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.OfferCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OfferCountAggregateOutputType> | number
+        }
+      }
+    }
+    OfferImage: {
+      payload: Prisma.$OfferImagePayload<ExtArgs>
+      fields: Prisma.OfferImageFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.OfferImageFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferImagePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.OfferImageFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferImagePayload>
+        }
+        findFirst: {
+          args: Prisma.OfferImageFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferImagePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.OfferImageFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferImagePayload>
+        }
+        findMany: {
+          args: Prisma.OfferImageFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferImagePayload>[]
+        }
+        create: {
+          args: Prisma.OfferImageCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferImagePayload>
+        }
+        createMany: {
+          args: Prisma.OfferImageCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.OfferImageCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferImagePayload>[]
+        }
+        delete: {
+          args: Prisma.OfferImageDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferImagePayload>
+        }
+        update: {
+          args: Prisma.OfferImageUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferImagePayload>
+        }
+        deleteMany: {
+          args: Prisma.OfferImageDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.OfferImageUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.OfferImageUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferImagePayload>[]
+        }
+        upsert: {
+          args: Prisma.OfferImageUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferImagePayload>
+        }
+        aggregate: {
+          args: Prisma.OfferImageAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateOfferImage>
+        }
+        groupBy: {
+          args: Prisma.OfferImageGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OfferImageGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.OfferImageCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OfferImageCountAggregateOutputType> | number
+        }
+      }
+    }
+    OfferRevision: {
+      payload: Prisma.$OfferRevisionPayload<ExtArgs>
+      fields: Prisma.OfferRevisionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.OfferRevisionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferRevisionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.OfferRevisionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferRevisionPayload>
+        }
+        findFirst: {
+          args: Prisma.OfferRevisionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferRevisionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.OfferRevisionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferRevisionPayload>
+        }
+        findMany: {
+          args: Prisma.OfferRevisionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferRevisionPayload>[]
+        }
+        create: {
+          args: Prisma.OfferRevisionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferRevisionPayload>
+        }
+        createMany: {
+          args: Prisma.OfferRevisionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.OfferRevisionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferRevisionPayload>[]
+        }
+        delete: {
+          args: Prisma.OfferRevisionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferRevisionPayload>
+        }
+        update: {
+          args: Prisma.OfferRevisionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferRevisionPayload>
+        }
+        deleteMany: {
+          args: Prisma.OfferRevisionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.OfferRevisionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.OfferRevisionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferRevisionPayload>[]
+        }
+        upsert: {
+          args: Prisma.OfferRevisionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferRevisionPayload>
+        }
+        aggregate: {
+          args: Prisma.OfferRevisionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateOfferRevision>
+        }
+        groupBy: {
+          args: Prisma.OfferRevisionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OfferRevisionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.OfferRevisionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OfferRevisionCountAggregateOutputType> | number
+        }
+      }
+    }
+    OfferRevisionImage: {
+      payload: Prisma.$OfferRevisionImagePayload<ExtArgs>
+      fields: Prisma.OfferRevisionImageFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.OfferRevisionImageFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferRevisionImagePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.OfferRevisionImageFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferRevisionImagePayload>
+        }
+        findFirst: {
+          args: Prisma.OfferRevisionImageFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferRevisionImagePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.OfferRevisionImageFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferRevisionImagePayload>
+        }
+        findMany: {
+          args: Prisma.OfferRevisionImageFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferRevisionImagePayload>[]
+        }
+        create: {
+          args: Prisma.OfferRevisionImageCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferRevisionImagePayload>
+        }
+        createMany: {
+          args: Prisma.OfferRevisionImageCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.OfferRevisionImageCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferRevisionImagePayload>[]
+        }
+        delete: {
+          args: Prisma.OfferRevisionImageDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferRevisionImagePayload>
+        }
+        update: {
+          args: Prisma.OfferRevisionImageUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferRevisionImagePayload>
+        }
+        deleteMany: {
+          args: Prisma.OfferRevisionImageDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.OfferRevisionImageUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.OfferRevisionImageUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferRevisionImagePayload>[]
+        }
+        upsert: {
+          args: Prisma.OfferRevisionImageUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferRevisionImagePayload>
+        }
+        aggregate: {
+          args: Prisma.OfferRevisionImageAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateOfferRevisionImage>
+        }
+        groupBy: {
+          args: Prisma.OfferRevisionImageGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OfferRevisionImageGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.OfferRevisionImageCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OfferRevisionImageCountAggregateOutputType> | number
+        }
+      }
+    }
+    OfferReview: {
+      payload: Prisma.$OfferReviewPayload<ExtArgs>
+      fields: Prisma.OfferReviewFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.OfferReviewFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferReviewPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.OfferReviewFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferReviewPayload>
+        }
+        findFirst: {
+          args: Prisma.OfferReviewFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferReviewPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.OfferReviewFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferReviewPayload>
+        }
+        findMany: {
+          args: Prisma.OfferReviewFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferReviewPayload>[]
+        }
+        create: {
+          args: Prisma.OfferReviewCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferReviewPayload>
+        }
+        createMany: {
+          args: Prisma.OfferReviewCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.OfferReviewCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferReviewPayload>[]
+        }
+        delete: {
+          args: Prisma.OfferReviewDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferReviewPayload>
+        }
+        update: {
+          args: Prisma.OfferReviewUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferReviewPayload>
+        }
+        deleteMany: {
+          args: Prisma.OfferReviewDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.OfferReviewUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.OfferReviewUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferReviewPayload>[]
+        }
+        upsert: {
+          args: Prisma.OfferReviewUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OfferReviewPayload>
+        }
+        aggregate: {
+          args: Prisma.OfferReviewAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateOfferReview>
+        }
+        groupBy: {
+          args: Prisma.OfferReviewGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OfferReviewGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.OfferReviewCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OfferReviewCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1952,6 +2327,107 @@ export const RefreshTokenScalarFieldEnum = {
 export type RefreshTokenScalarFieldEnum = (typeof RefreshTokenScalarFieldEnum)[keyof typeof RefreshTokenScalarFieldEnum]
 
 
+export const OfferScalarFieldEnum = {
+  id: 'id',
+  merchantProfileId: 'merchantProfileId',
+  status: 'status',
+  title: 'title',
+  description: 'description',
+  originalPrice: 'originalPrice',
+  discountedPrice: 'discountedPrice',
+  discountPercentage: 'discountPercentage',
+  currency: 'currency',
+  terms: 'terms',
+  businessCategoryId: 'businessCategoryId',
+  governorateId: 'governorateId',
+  districtId: 'districtId',
+  detailedAddress: 'detailedAddress',
+  startsAt: 'startsAt',
+  endsAt: 'endsAt',
+  publishedAt: 'publishedAt',
+  rejectionReason: 'rejectionReason',
+  changeRequestNotes: 'changeRequestNotes',
+  stoppedAt: 'stoppedAt',
+  stoppedByRole: 'stoppedByRole',
+  stoppedByUserId: 'stoppedByUserId',
+  stopReason: 'stopReason',
+  expiredAt: 'expiredAt',
+  version: 'version',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OfferScalarFieldEnum = (typeof OfferScalarFieldEnum)[keyof typeof OfferScalarFieldEnum]
+
+
+export const OfferImageScalarFieldEnum = {
+  id: 'id',
+  offerId: 'offerId',
+  mediaAssetId: 'mediaAssetId',
+  isPrimary: 'isPrimary',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt'
+} as const
+
+export type OfferImageScalarFieldEnum = (typeof OfferImageScalarFieldEnum)[keyof typeof OfferImageScalarFieldEnum]
+
+
+export const OfferRevisionScalarFieldEnum = {
+  id: 'id',
+  offerId: 'offerId',
+  versionNo: 'versionNo',
+  status: 'status',
+  title: 'title',
+  description: 'description',
+  originalPrice: 'originalPrice',
+  discountedPrice: 'discountedPrice',
+  discountPercentage: 'discountPercentage',
+  currency: 'currency',
+  terms: 'terms',
+  businessCategoryId: 'businessCategoryId',
+  governorateId: 'governorateId',
+  districtId: 'districtId',
+  detailedAddress: 'detailedAddress',
+  startsAt: 'startsAt',
+  endsAt: 'endsAt',
+  rejectionReason: 'rejectionReason',
+  changeRequestNotes: 'changeRequestNotes',
+  submittedAt: 'submittedAt',
+  decidedAt: 'decidedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OfferRevisionScalarFieldEnum = (typeof OfferRevisionScalarFieldEnum)[keyof typeof OfferRevisionScalarFieldEnum]
+
+
+export const OfferRevisionImageScalarFieldEnum = {
+  id: 'id',
+  revisionId: 'revisionId',
+  mediaAssetId: 'mediaAssetId',
+  isPrimary: 'isPrimary',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt'
+} as const
+
+export type OfferRevisionImageScalarFieldEnum = (typeof OfferRevisionImageScalarFieldEnum)[keyof typeof OfferRevisionImageScalarFieldEnum]
+
+
+export const OfferReviewScalarFieldEnum = {
+  id: 'id',
+  offerId: 'offerId',
+  revisionId: 'revisionId',
+  reviewerUserId: 'reviewerUserId',
+  decision: 'decision',
+  previousStatus: 'previousStatus',
+  newStatus: 'newStatus',
+  reason: 'reason',
+  decidedAt: 'decidedAt'
+} as const
+
+export type OfferReviewScalarFieldEnum = (typeof OfferReviewScalarFieldEnum)[keyof typeof OfferReviewScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -2126,6 +2602,90 @@ export type BigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 
  * Reference to a field of type 'BigInt[]'
  */
 export type ListBigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt[]'>
+    
+
+
+/**
+ * Reference to a field of type 'OfferStatus'
+ */
+export type EnumOfferStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OfferStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'OfferStatus[]'
+ */
+export type ListEnumOfferStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OfferStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Decimal'
+ */
+export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
+    
+
+
+/**
+ * Reference to a field of type 'Decimal[]'
+ */
+export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
+    
+
+
+/**
+ * Reference to a field of type 'OfferCurrency'
+ */
+export type EnumOfferCurrencyFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OfferCurrency'>
+    
+
+
+/**
+ * Reference to a field of type 'OfferCurrency[]'
+ */
+export type ListEnumOfferCurrencyFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OfferCurrency[]'>
+    
+
+
+/**
+ * Reference to a field of type 'OfferStopActor'
+ */
+export type EnumOfferStopActorFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OfferStopActor'>
+    
+
+
+/**
+ * Reference to a field of type 'OfferStopActor[]'
+ */
+export type ListEnumOfferStopActorFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OfferStopActor[]'>
+    
+
+
+/**
+ * Reference to a field of type 'OfferRevisionStatus'
+ */
+export type EnumOfferRevisionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OfferRevisionStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'OfferRevisionStatus[]'
+ */
+export type ListEnumOfferRevisionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OfferRevisionStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'OfferReviewDecision'
+ */
+export type EnumOfferReviewDecisionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OfferReviewDecision'>
+    
+
+
+/**
+ * Reference to a field of type 'OfferReviewDecision[]'
+ */
+export type ListEnumOfferReviewDecisionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OfferReviewDecision[]'>
     
 
 
@@ -2310,6 +2870,11 @@ export type GlobalOmitConfig = {
   district?: Prisma.DistrictOmit
   mediaAsset?: Prisma.MediaAssetOmit
   refreshToken?: Prisma.RefreshTokenOmit
+  offer?: Prisma.OfferOmit
+  offerImage?: Prisma.OfferImageOmit
+  offerRevision?: Prisma.OfferRevisionOmit
+  offerRevisionImage?: Prisma.OfferRevisionImageOmit
+  offerReview?: Prisma.OfferReviewOmit
 }
 
 /* Types for Logging */

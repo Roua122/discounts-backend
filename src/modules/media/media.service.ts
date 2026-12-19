@@ -36,6 +36,48 @@ export class MediaService {
     currentUser: AuthenticatedUser,
     file: Express.Multer.File | undefined,
   ) {
+    const extension = this.validateImageFile(file);
+    return this.storeValidatedImage(currentUser, file!, extension);
+  }
+
+  async uploadImages(
+    currentUser: AuthenticatedUser,
+    files: Express.Multer.File[] | undefined,
+    maxFiles = 5,
+  ) {
+    if (!files || files.length === 0) {
+      throw new AppException(
+        HttpStatus.BAD_REQUEST,
+        'FILE_REQUIRED',
+        'يرجى إرفاق صورة واحدة على الأقل',
+      );
+    }
+
+    if (files.length > maxFiles) {
+      throw new AppException(
+        HttpStatus.BAD_REQUEST,
+        'TOO_MANY_IMAGES',
+        `الحد الأقصى للصور المسموح برفعها في المرة الواحدة هو ${maxFiles} صور`,
+      );
+    }
+
+    // Validate every file before writing anything to disk or database
+    const validated = files.map((file) => ({
+      file,
+      extension: this.validateImageFile(file),
+    }));
+
+    const uploaded = [];
+    for (const item of validated) {
+      uploaded.push(
+        await this.storeValidatedImage(currentUser, item.file, item.extension),
+      );
+    }
+
+    return uploaded;
+  }
+
+  private validateImageFile(file: Express.Multer.File | undefined): string {
     if (!file || !file.buffer || file.size === 0) {
       throw new AppException(
         HttpStatus.BAD_REQUEST,
@@ -61,6 +103,14 @@ export class MediaService {
       );
     }
 
+    return extension;
+  }
+
+  private async storeValidatedImage(
+    currentUser: AuthenticatedUser,
+    file: Express.Multer.File,
+    extension: string,
+  ) {
     const storageKey = `${randomUUID()}.${extension}`;
     await mkdir(this.uploadDir, { recursive: true });
     await writeFile(join(this.uploadDir, storageKey), file.buffer);
@@ -135,6 +185,34 @@ export class MediaService {
     }
 
     if (asset.ownerUserId !== userId) {
+      throw new AppException(
+        HttpStatus.FORBIDDEN,
+        'MEDIA_ASSET_FORBIDDEN',
+        'لا يمكنك استخدام صورة مملوكة لمستخدم آخر',
+      );
+    }
+  }
+
+  async assertAllOwnedByUser(
+    assetIds: string[],
+    userId: string,
+  ): Promise<void> {
+    const uniqueIds = Array.from(new Set(assetIds));
+    const assets = await this.prisma.mediaAsset.findMany({
+      where: { id: { in: uniqueIds } },
+      select: { id: true, ownerUserId: true },
+    });
+
+    if (assets.length !== uniqueIds.length) {
+      throw new AppException(
+        HttpStatus.BAD_REQUEST,
+        'INVALID_MEDIA_ASSET',
+        'أحد معرّفات الصور المحددة غير موجود',
+      );
+    }
+
+    const foreignAsset = assets.find((asset) => asset.ownerUserId !== userId);
+    if (foreignAsset) {
       throw new AppException(
         HttpStatus.FORBIDDEN,
         'MEDIA_ASSET_FORBIDDEN',

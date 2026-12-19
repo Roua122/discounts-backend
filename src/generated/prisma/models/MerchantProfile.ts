@@ -261,6 +261,7 @@ export type MerchantProfileWhereInput = {
   businessImage?: Prisma.XOR<Prisma.MediaAssetNullableScalarRelationFilter, Prisma.MediaAssetWhereInput> | null
   submissions?: Prisma.MerchantSubmissionListRelationFilter
   reviews?: Prisma.MerchantReviewListRelationFilter
+  offers?: Prisma.OfferListRelationFilter
 }
 
 export type MerchantProfileOrderByWithRelationInput = {
@@ -285,6 +286,7 @@ export type MerchantProfileOrderByWithRelationInput = {
   businessImage?: Prisma.MediaAssetOrderByWithRelationInput
   submissions?: Prisma.MerchantSubmissionOrderByRelationAggregateInput
   reviews?: Prisma.MerchantReviewOrderByRelationAggregateInput
+  offers?: Prisma.OfferOrderByRelationAggregateInput
 }
 
 export type MerchantProfileWhereUniqueInput = Prisma.AtLeast<{
@@ -312,6 +314,7 @@ export type MerchantProfileWhereUniqueInput = Prisma.AtLeast<{
   businessImage?: Prisma.XOR<Prisma.MediaAssetNullableScalarRelationFilter, Prisma.MediaAssetWhereInput> | null
   submissions?: Prisma.MerchantSubmissionListRelationFilter
   reviews?: Prisma.MerchantReviewListRelationFilter
+  offers?: Prisma.OfferListRelationFilter
 }, "id" | "userId">
 
 export type MerchantProfileOrderByWithAggregationInput = {
@@ -371,6 +374,7 @@ export type MerchantProfileCreateInput = {
   businessImage?: Prisma.MediaAssetCreateNestedOneWithoutMerchantProfilesInput
   submissions?: Prisma.MerchantSubmissionCreateNestedManyWithoutMerchantProfileInput
   reviews?: Prisma.MerchantReviewCreateNestedManyWithoutMerchantProfileInput
+  offers?: Prisma.OfferCreateNestedManyWithoutMerchantProfileInput
 }
 
 export type MerchantProfileUncheckedCreateInput = {
@@ -390,6 +394,7 @@ export type MerchantProfileUncheckedCreateInput = {
   updatedAt?: Date | string
   submissions?: Prisma.MerchantSubmissionUncheckedCreateNestedManyWithoutMerchantProfileInput
   reviews?: Prisma.MerchantReviewUncheckedCreateNestedManyWithoutMerchantProfileInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutMerchantProfileInput
 }
 
 export type MerchantProfileUpdateInput = {
@@ -409,6 +414,7 @@ export type MerchantProfileUpdateInput = {
   businessImage?: Prisma.MediaAssetUpdateOneWithoutMerchantProfilesNestedInput
   submissions?: Prisma.MerchantSubmissionUpdateManyWithoutMerchantProfileNestedInput
   reviews?: Prisma.MerchantReviewUpdateManyWithoutMerchantProfileNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutMerchantProfileNestedInput
 }
 
 export type MerchantProfileUncheckedUpdateInput = {
@@ -428,6 +434,7 @@ export type MerchantProfileUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   submissions?: Prisma.MerchantSubmissionUncheckedUpdateManyWithoutMerchantProfileNestedInput
   reviews?: Prisma.MerchantReviewUncheckedUpdateManyWithoutMerchantProfileNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutMerchantProfileNestedInput
 }
 
 export type MerchantProfileCreateManyInput = {
@@ -779,6 +786,20 @@ export type MerchantProfileUncheckedUpdateManyWithoutBusinessImageNestedInput = 
   deleteMany?: Prisma.MerchantProfileScalarWhereInput | Prisma.MerchantProfileScalarWhereInput[]
 }
 
+export type MerchantProfileCreateNestedOneWithoutOffersInput = {
+  create?: Prisma.XOR<Prisma.MerchantProfileCreateWithoutOffersInput, Prisma.MerchantProfileUncheckedCreateWithoutOffersInput>
+  connectOrCreate?: Prisma.MerchantProfileCreateOrConnectWithoutOffersInput
+  connect?: Prisma.MerchantProfileWhereUniqueInput
+}
+
+export type MerchantProfileUpdateOneRequiredWithoutOffersNestedInput = {
+  create?: Prisma.XOR<Prisma.MerchantProfileCreateWithoutOffersInput, Prisma.MerchantProfileUncheckedCreateWithoutOffersInput>
+  connectOrCreate?: Prisma.MerchantProfileCreateOrConnectWithoutOffersInput
+  upsert?: Prisma.MerchantProfileUpsertWithoutOffersInput
+  connect?: Prisma.MerchantProfileWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MerchantProfileUpdateToOneWithWhereWithoutOffersInput, Prisma.MerchantProfileUpdateWithoutOffersInput>, Prisma.MerchantProfileUncheckedUpdateWithoutOffersInput>
+}
+
 export type MerchantProfileCreateWithoutUserInput = {
   id?: string
   status?: $Enums.MerchantProfileStatus
@@ -795,6 +816,7 @@ export type MerchantProfileCreateWithoutUserInput = {
   businessImage?: Prisma.MediaAssetCreateNestedOneWithoutMerchantProfilesInput
   submissions?: Prisma.MerchantSubmissionCreateNestedManyWithoutMerchantProfileInput
   reviews?: Prisma.MerchantReviewCreateNestedManyWithoutMerchantProfileInput
+  offers?: Prisma.OfferCreateNestedManyWithoutMerchantProfileInput
 }
 
 export type MerchantProfileUncheckedCreateWithoutUserInput = {
@@ -813,6 +835,7 @@ export type MerchantProfileUncheckedCreateWithoutUserInput = {
   updatedAt?: Date | string
   submissions?: Prisma.MerchantSubmissionUncheckedCreateNestedManyWithoutMerchantProfileInput
   reviews?: Prisma.MerchantReviewUncheckedCreateNestedManyWithoutMerchantProfileInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutMerchantProfileInput
 }
 
 export type MerchantProfileCreateOrConnectWithoutUserInput = {
@@ -847,6 +870,7 @@ export type MerchantProfileUpdateWithoutUserInput = {
   businessImage?: Prisma.MediaAssetUpdateOneWithoutMerchantProfilesNestedInput
   submissions?: Prisma.MerchantSubmissionUpdateManyWithoutMerchantProfileNestedInput
   reviews?: Prisma.MerchantReviewUpdateManyWithoutMerchantProfileNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutMerchantProfileNestedInput
 }
 
 export type MerchantProfileUncheckedUpdateWithoutUserInput = {
@@ -865,6 +889,7 @@ export type MerchantProfileUncheckedUpdateWithoutUserInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   submissions?: Prisma.MerchantSubmissionUncheckedUpdateManyWithoutMerchantProfileNestedInput
   reviews?: Prisma.MerchantReviewUncheckedUpdateManyWithoutMerchantProfileNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutMerchantProfileNestedInput
 }
 
 export type MerchantProfileCreateWithoutSubmissionsInput = {
@@ -883,6 +908,7 @@ export type MerchantProfileCreateWithoutSubmissionsInput = {
   district?: Prisma.DistrictCreateNestedOneWithoutMerchantProfilesInput
   businessImage?: Prisma.MediaAssetCreateNestedOneWithoutMerchantProfilesInput
   reviews?: Prisma.MerchantReviewCreateNestedManyWithoutMerchantProfileInput
+  offers?: Prisma.OfferCreateNestedManyWithoutMerchantProfileInput
 }
 
 export type MerchantProfileUncheckedCreateWithoutSubmissionsInput = {
@@ -901,6 +927,7 @@ export type MerchantProfileUncheckedCreateWithoutSubmissionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   reviews?: Prisma.MerchantReviewUncheckedCreateNestedManyWithoutMerchantProfileInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutMerchantProfileInput
 }
 
 export type MerchantProfileCreateOrConnectWithoutSubmissionsInput = {
@@ -935,6 +962,7 @@ export type MerchantProfileUpdateWithoutSubmissionsInput = {
   district?: Prisma.DistrictUpdateOneWithoutMerchantProfilesNestedInput
   businessImage?: Prisma.MediaAssetUpdateOneWithoutMerchantProfilesNestedInput
   reviews?: Prisma.MerchantReviewUpdateManyWithoutMerchantProfileNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutMerchantProfileNestedInput
 }
 
 export type MerchantProfileUncheckedUpdateWithoutSubmissionsInput = {
@@ -953,6 +981,7 @@ export type MerchantProfileUncheckedUpdateWithoutSubmissionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reviews?: Prisma.MerchantReviewUncheckedUpdateManyWithoutMerchantProfileNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutMerchantProfileNestedInput
 }
 
 export type MerchantProfileCreateWithoutReviewsInput = {
@@ -971,6 +1000,7 @@ export type MerchantProfileCreateWithoutReviewsInput = {
   district?: Prisma.DistrictCreateNestedOneWithoutMerchantProfilesInput
   businessImage?: Prisma.MediaAssetCreateNestedOneWithoutMerchantProfilesInput
   submissions?: Prisma.MerchantSubmissionCreateNestedManyWithoutMerchantProfileInput
+  offers?: Prisma.OfferCreateNestedManyWithoutMerchantProfileInput
 }
 
 export type MerchantProfileUncheckedCreateWithoutReviewsInput = {
@@ -989,6 +1019,7 @@ export type MerchantProfileUncheckedCreateWithoutReviewsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   submissions?: Prisma.MerchantSubmissionUncheckedCreateNestedManyWithoutMerchantProfileInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutMerchantProfileInput
 }
 
 export type MerchantProfileCreateOrConnectWithoutReviewsInput = {
@@ -1023,6 +1054,7 @@ export type MerchantProfileUpdateWithoutReviewsInput = {
   district?: Prisma.DistrictUpdateOneWithoutMerchantProfilesNestedInput
   businessImage?: Prisma.MediaAssetUpdateOneWithoutMerchantProfilesNestedInput
   submissions?: Prisma.MerchantSubmissionUpdateManyWithoutMerchantProfileNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutMerchantProfileNestedInput
 }
 
 export type MerchantProfileUncheckedUpdateWithoutReviewsInput = {
@@ -1041,6 +1073,7 @@ export type MerchantProfileUncheckedUpdateWithoutReviewsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   submissions?: Prisma.MerchantSubmissionUncheckedUpdateManyWithoutMerchantProfileNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutMerchantProfileNestedInput
 }
 
 export type MerchantProfileCreateWithoutBusinessCategoryInput = {
@@ -1059,6 +1092,7 @@ export type MerchantProfileCreateWithoutBusinessCategoryInput = {
   businessImage?: Prisma.MediaAssetCreateNestedOneWithoutMerchantProfilesInput
   submissions?: Prisma.MerchantSubmissionCreateNestedManyWithoutMerchantProfileInput
   reviews?: Prisma.MerchantReviewCreateNestedManyWithoutMerchantProfileInput
+  offers?: Prisma.OfferCreateNestedManyWithoutMerchantProfileInput
 }
 
 export type MerchantProfileUncheckedCreateWithoutBusinessCategoryInput = {
@@ -1077,6 +1111,7 @@ export type MerchantProfileUncheckedCreateWithoutBusinessCategoryInput = {
   updatedAt?: Date | string
   submissions?: Prisma.MerchantSubmissionUncheckedCreateNestedManyWithoutMerchantProfileInput
   reviews?: Prisma.MerchantReviewUncheckedCreateNestedManyWithoutMerchantProfileInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutMerchantProfileInput
 }
 
 export type MerchantProfileCreateOrConnectWithoutBusinessCategoryInput = {
@@ -1141,6 +1176,7 @@ export type MerchantProfileCreateWithoutGovernorateInput = {
   businessImage?: Prisma.MediaAssetCreateNestedOneWithoutMerchantProfilesInput
   submissions?: Prisma.MerchantSubmissionCreateNestedManyWithoutMerchantProfileInput
   reviews?: Prisma.MerchantReviewCreateNestedManyWithoutMerchantProfileInput
+  offers?: Prisma.OfferCreateNestedManyWithoutMerchantProfileInput
 }
 
 export type MerchantProfileUncheckedCreateWithoutGovernorateInput = {
@@ -1159,6 +1195,7 @@ export type MerchantProfileUncheckedCreateWithoutGovernorateInput = {
   updatedAt?: Date | string
   submissions?: Prisma.MerchantSubmissionUncheckedCreateNestedManyWithoutMerchantProfileInput
   reviews?: Prisma.MerchantReviewUncheckedCreateNestedManyWithoutMerchantProfileInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutMerchantProfileInput
 }
 
 export type MerchantProfileCreateOrConnectWithoutGovernorateInput = {
@@ -1203,6 +1240,7 @@ export type MerchantProfileCreateWithoutDistrictInput = {
   businessImage?: Prisma.MediaAssetCreateNestedOneWithoutMerchantProfilesInput
   submissions?: Prisma.MerchantSubmissionCreateNestedManyWithoutMerchantProfileInput
   reviews?: Prisma.MerchantReviewCreateNestedManyWithoutMerchantProfileInput
+  offers?: Prisma.OfferCreateNestedManyWithoutMerchantProfileInput
 }
 
 export type MerchantProfileUncheckedCreateWithoutDistrictInput = {
@@ -1220,6 +1258,7 @@ export type MerchantProfileUncheckedCreateWithoutDistrictInput = {
   updatedAt?: Date | string
   submissions?: Prisma.MerchantSubmissionUncheckedCreateNestedManyWithoutMerchantProfileInput
   reviews?: Prisma.MerchantReviewUncheckedCreateNestedManyWithoutMerchantProfileInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutMerchantProfileInput
 }
 
 export type MerchantProfileCreateOrConnectWithoutDistrictInput = {
@@ -1264,6 +1303,7 @@ export type MerchantProfileCreateWithoutBusinessImageInput = {
   district?: Prisma.DistrictCreateNestedOneWithoutMerchantProfilesInput
   submissions?: Prisma.MerchantSubmissionCreateNestedManyWithoutMerchantProfileInput
   reviews?: Prisma.MerchantReviewCreateNestedManyWithoutMerchantProfileInput
+  offers?: Prisma.OfferCreateNestedManyWithoutMerchantProfileInput
 }
 
 export type MerchantProfileUncheckedCreateWithoutBusinessImageInput = {
@@ -1282,6 +1322,7 @@ export type MerchantProfileUncheckedCreateWithoutBusinessImageInput = {
   updatedAt?: Date | string
   submissions?: Prisma.MerchantSubmissionUncheckedCreateNestedManyWithoutMerchantProfileInput
   reviews?: Prisma.MerchantReviewUncheckedCreateNestedManyWithoutMerchantProfileInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutMerchantProfileInput
 }
 
 export type MerchantProfileCreateOrConnectWithoutBusinessImageInput = {
@@ -1308,6 +1349,98 @@ export type MerchantProfileUpdateWithWhereUniqueWithoutBusinessImageInput = {
 export type MerchantProfileUpdateManyWithWhereWithoutBusinessImageInput = {
   where: Prisma.MerchantProfileScalarWhereInput
   data: Prisma.XOR<Prisma.MerchantProfileUpdateManyMutationInput, Prisma.MerchantProfileUncheckedUpdateManyWithoutBusinessImageInput>
+}
+
+export type MerchantProfileCreateWithoutOffersInput = {
+  id?: string
+  status?: $Enums.MerchantProfileStatus
+  businessName?: string | null
+  detailedAddress?: string | null
+  contactPhone?: string | null
+  whatsappPhone?: string | null
+  websiteUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutMerchantProfileInput
+  businessCategory?: Prisma.BusinessCategoryCreateNestedOneWithoutMerchantProfilesInput
+  governorate?: Prisma.GovernorateCreateNestedOneWithoutMerchantProfilesInput
+  district?: Prisma.DistrictCreateNestedOneWithoutMerchantProfilesInput
+  businessImage?: Prisma.MediaAssetCreateNestedOneWithoutMerchantProfilesInput
+  submissions?: Prisma.MerchantSubmissionCreateNestedManyWithoutMerchantProfileInput
+  reviews?: Prisma.MerchantReviewCreateNestedManyWithoutMerchantProfileInput
+}
+
+export type MerchantProfileUncheckedCreateWithoutOffersInput = {
+  id?: string
+  userId: string
+  status?: $Enums.MerchantProfileStatus
+  businessName?: string | null
+  businessCategoryId?: string | null
+  governorateId?: string | null
+  districtId?: string | null
+  detailedAddress?: string | null
+  contactPhone?: string | null
+  whatsappPhone?: string | null
+  businessImageAssetId?: string | null
+  websiteUrl?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  submissions?: Prisma.MerchantSubmissionUncheckedCreateNestedManyWithoutMerchantProfileInput
+  reviews?: Prisma.MerchantReviewUncheckedCreateNestedManyWithoutMerchantProfileInput
+}
+
+export type MerchantProfileCreateOrConnectWithoutOffersInput = {
+  where: Prisma.MerchantProfileWhereUniqueInput
+  create: Prisma.XOR<Prisma.MerchantProfileCreateWithoutOffersInput, Prisma.MerchantProfileUncheckedCreateWithoutOffersInput>
+}
+
+export type MerchantProfileUpsertWithoutOffersInput = {
+  update: Prisma.XOR<Prisma.MerchantProfileUpdateWithoutOffersInput, Prisma.MerchantProfileUncheckedUpdateWithoutOffersInput>
+  create: Prisma.XOR<Prisma.MerchantProfileCreateWithoutOffersInput, Prisma.MerchantProfileUncheckedCreateWithoutOffersInput>
+  where?: Prisma.MerchantProfileWhereInput
+}
+
+export type MerchantProfileUpdateToOneWithWhereWithoutOffersInput = {
+  where?: Prisma.MerchantProfileWhereInput
+  data: Prisma.XOR<Prisma.MerchantProfileUpdateWithoutOffersInput, Prisma.MerchantProfileUncheckedUpdateWithoutOffersInput>
+}
+
+export type MerchantProfileUpdateWithoutOffersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumMerchantProfileStatusFieldUpdateOperationsInput | $Enums.MerchantProfileStatus
+  businessName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailedAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  websiteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutMerchantProfileNestedInput
+  businessCategory?: Prisma.BusinessCategoryUpdateOneWithoutMerchantProfilesNestedInput
+  governorate?: Prisma.GovernorateUpdateOneWithoutMerchantProfilesNestedInput
+  district?: Prisma.DistrictUpdateOneWithoutMerchantProfilesNestedInput
+  businessImage?: Prisma.MediaAssetUpdateOneWithoutMerchantProfilesNestedInput
+  submissions?: Prisma.MerchantSubmissionUpdateManyWithoutMerchantProfileNestedInput
+  reviews?: Prisma.MerchantReviewUpdateManyWithoutMerchantProfileNestedInput
+}
+
+export type MerchantProfileUncheckedUpdateWithoutOffersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumMerchantProfileStatusFieldUpdateOperationsInput | $Enums.MerchantProfileStatus
+  businessName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessCategoryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  governorateId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  districtId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  detailedAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  contactPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  whatsappPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  businessImageAssetId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  websiteUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  submissions?: Prisma.MerchantSubmissionUncheckedUpdateManyWithoutMerchantProfileNestedInput
+  reviews?: Prisma.MerchantReviewUncheckedUpdateManyWithoutMerchantProfileNestedInput
 }
 
 export type MerchantProfileCreateManyBusinessCategoryInput = {
@@ -1342,6 +1475,7 @@ export type MerchantProfileUpdateWithoutBusinessCategoryInput = {
   businessImage?: Prisma.MediaAssetUpdateOneWithoutMerchantProfilesNestedInput
   submissions?: Prisma.MerchantSubmissionUpdateManyWithoutMerchantProfileNestedInput
   reviews?: Prisma.MerchantReviewUpdateManyWithoutMerchantProfileNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutMerchantProfileNestedInput
 }
 
 export type MerchantProfileUncheckedUpdateWithoutBusinessCategoryInput = {
@@ -1360,6 +1494,7 @@ export type MerchantProfileUncheckedUpdateWithoutBusinessCategoryInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   submissions?: Prisma.MerchantSubmissionUncheckedUpdateManyWithoutMerchantProfileNestedInput
   reviews?: Prisma.MerchantReviewUncheckedUpdateManyWithoutMerchantProfileNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutMerchantProfileNestedInput
 }
 
 export type MerchantProfileUncheckedUpdateManyWithoutBusinessCategoryInput = {
@@ -1410,6 +1545,7 @@ export type MerchantProfileUpdateWithoutGovernorateInput = {
   businessImage?: Prisma.MediaAssetUpdateOneWithoutMerchantProfilesNestedInput
   submissions?: Prisma.MerchantSubmissionUpdateManyWithoutMerchantProfileNestedInput
   reviews?: Prisma.MerchantReviewUpdateManyWithoutMerchantProfileNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutMerchantProfileNestedInput
 }
 
 export type MerchantProfileUncheckedUpdateWithoutGovernorateInput = {
@@ -1428,6 +1564,7 @@ export type MerchantProfileUncheckedUpdateWithoutGovernorateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   submissions?: Prisma.MerchantSubmissionUncheckedUpdateManyWithoutMerchantProfileNestedInput
   reviews?: Prisma.MerchantReviewUncheckedUpdateManyWithoutMerchantProfileNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutMerchantProfileNestedInput
 }
 
 export type MerchantProfileUncheckedUpdateManyWithoutGovernorateInput = {
@@ -1477,6 +1614,7 @@ export type MerchantProfileUpdateWithoutDistrictInput = {
   businessImage?: Prisma.MediaAssetUpdateOneWithoutMerchantProfilesNestedInput
   submissions?: Prisma.MerchantSubmissionUpdateManyWithoutMerchantProfileNestedInput
   reviews?: Prisma.MerchantReviewUpdateManyWithoutMerchantProfileNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutMerchantProfileNestedInput
 }
 
 export type MerchantProfileUncheckedUpdateWithoutDistrictInput = {
@@ -1494,6 +1632,7 @@ export type MerchantProfileUncheckedUpdateWithoutDistrictInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   submissions?: Prisma.MerchantSubmissionUncheckedUpdateManyWithoutMerchantProfileNestedInput
   reviews?: Prisma.MerchantReviewUncheckedUpdateManyWithoutMerchantProfileNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutMerchantProfileNestedInput
 }
 
 export type MerchantProfileUncheckedUpdateManyWithoutDistrictInput = {
@@ -1543,6 +1682,7 @@ export type MerchantProfileUpdateWithoutBusinessImageInput = {
   district?: Prisma.DistrictUpdateOneWithoutMerchantProfilesNestedInput
   submissions?: Prisma.MerchantSubmissionUpdateManyWithoutMerchantProfileNestedInput
   reviews?: Prisma.MerchantReviewUpdateManyWithoutMerchantProfileNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutMerchantProfileNestedInput
 }
 
 export type MerchantProfileUncheckedUpdateWithoutBusinessImageInput = {
@@ -1561,6 +1701,7 @@ export type MerchantProfileUncheckedUpdateWithoutBusinessImageInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   submissions?: Prisma.MerchantSubmissionUncheckedUpdateManyWithoutMerchantProfileNestedInput
   reviews?: Prisma.MerchantReviewUncheckedUpdateManyWithoutMerchantProfileNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutMerchantProfileNestedInput
 }
 
 export type MerchantProfileUncheckedUpdateManyWithoutBusinessImageInput = {
@@ -1587,11 +1728,13 @@ export type MerchantProfileUncheckedUpdateManyWithoutBusinessImageInput = {
 export type MerchantProfileCountOutputType = {
   submissions: number
   reviews: number
+  offers: number
 }
 
 export type MerchantProfileCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   submissions?: boolean | MerchantProfileCountOutputTypeCountSubmissionsArgs
   reviews?: boolean | MerchantProfileCountOutputTypeCountReviewsArgs
+  offers?: boolean | MerchantProfileCountOutputTypeCountOffersArgs
 }
 
 /**
@@ -1618,6 +1761,13 @@ export type MerchantProfileCountOutputTypeCountReviewsArgs<ExtArgs extends runti
   where?: Prisma.MerchantReviewWhereInput
 }
 
+/**
+ * MerchantProfileCountOutputType without action
+ */
+export type MerchantProfileCountOutputTypeCountOffersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OfferWhereInput
+}
+
 
 export type MerchantProfileSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1641,6 +1791,7 @@ export type MerchantProfileSelect<ExtArgs extends runtime.Types.Extensions.Inter
   businessImage?: boolean | Prisma.MerchantProfile$businessImageArgs<ExtArgs>
   submissions?: boolean | Prisma.MerchantProfile$submissionsArgs<ExtArgs>
   reviews?: boolean | Prisma.MerchantProfile$reviewsArgs<ExtArgs>
+  offers?: boolean | Prisma.MerchantProfile$offersArgs<ExtArgs>
   _count?: boolean | Prisma.MerchantProfileCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["merchantProfile"]>
 
@@ -1714,6 +1865,7 @@ export type MerchantProfileInclude<ExtArgs extends runtime.Types.Extensions.Inte
   businessImage?: boolean | Prisma.MerchantProfile$businessImageArgs<ExtArgs>
   submissions?: boolean | Prisma.MerchantProfile$submissionsArgs<ExtArgs>
   reviews?: boolean | Prisma.MerchantProfile$reviewsArgs<ExtArgs>
+  offers?: boolean | Prisma.MerchantProfile$offersArgs<ExtArgs>
   _count?: boolean | Prisma.MerchantProfileCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type MerchantProfileIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1741,6 +1893,7 @@ export type $MerchantProfilePayload<ExtArgs extends runtime.Types.Extensions.Int
     businessImage: Prisma.$MediaAssetPayload<ExtArgs> | null
     submissions: Prisma.$MerchantSubmissionPayload<ExtArgs>[]
     reviews: Prisma.$MerchantReviewPayload<ExtArgs>[]
+    offers: Prisma.$OfferPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2158,6 +2311,7 @@ export interface Prisma__MerchantProfileClient<T, Null = never, ExtArgs extends 
   businessImage<T extends Prisma.MerchantProfile$businessImageArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MerchantProfile$businessImageArgs<ExtArgs>>): Prisma.Prisma__MediaAssetClient<runtime.Types.Result.GetResult<Prisma.$MediaAssetPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   submissions<T extends Prisma.MerchantProfile$submissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MerchantProfile$submissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MerchantSubmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reviews<T extends Prisma.MerchantProfile$reviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MerchantProfile$reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MerchantReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  offers<T extends Prisma.MerchantProfile$offersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MerchantProfile$offersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OfferPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2723,6 +2877,30 @@ export type MerchantProfile$reviewsArgs<ExtArgs extends runtime.Types.Extensions
   take?: number
   skip?: number
   distinct?: Prisma.MerchantReviewScalarFieldEnum | Prisma.MerchantReviewScalarFieldEnum[]
+}
+
+/**
+ * MerchantProfile.offers
+ */
+export type MerchantProfile$offersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Offer
+   */
+  select?: Prisma.OfferSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Offer
+   */
+  omit?: Prisma.OfferOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OfferInclude<ExtArgs> | null
+  where?: Prisma.OfferWhereInput
+  orderBy?: Prisma.OfferOrderByWithRelationInput | Prisma.OfferOrderByWithRelationInput[]
+  cursor?: Prisma.OfferWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OfferScalarFieldEnum | Prisma.OfferScalarFieldEnum[]
 }
 
 /**

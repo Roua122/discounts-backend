@@ -23,6 +23,8 @@ export const PermissionCode = {
   MERCHANT_OFFERS_MANAGE: 'merchant.offers.manage',
   ADMIN_MERCHANTS_REVIEW: 'admin.merchants.review',
   ADMIN_MERCHANTS_SUSPEND: 'admin.merchants.suspend',
+  ADMIN_OFFERS_REVIEW: 'admin.offers.review',
+  ADMIN_OFFERS_MODERATE: 'admin.offers.moderate',
   ADMIN_REFERENCE_MANAGE: 'admin.reference.manage',
   ADMIN_REVIEWS_READ: 'admin.reviews.read',
   ADMIN_USERS_MANAGE: 'admin.users.manage',

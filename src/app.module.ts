@@ -9,6 +9,7 @@ import { AdminModule } from './modules/admin/admin.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { MediaModule } from './modules/media/media.module';
 import { MerchantModule } from './modules/merchant/merchant.module';
+import { OffersModule } from './modules/offers/offers.module';
 import { ProfileModule } from './modules/profile/profile.module';
 import { ReferenceDataModule } from './modules/reference-data/reference-data.module';
 import { PrismaModule } from './prisma/prisma.module';
@@ -32,6 +33,7 @@ import { PrismaModule } from './prisma/prisma.module';
     ReferenceDataModule,
     MediaModule,
     MerchantModule,
+    OffersModule,
     AdminModule,
   ],
   controllers: [AppController],

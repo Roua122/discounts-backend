@@ -52,6 +52,45 @@ enum MerchantReviewDecision {
   REACTIVATE
 }
 
+enum OfferStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CHANGES_REQUESTED
+  STOPPED
+  EXPIRED
+}
+
+enum OfferRevisionStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CHANGES_REQUESTED
+  CANCELLED
+}
+
+enum OfferReviewDecision {
+  APPROVE
+  REJECT
+  REQUEST_CHANGES
+  APPROVE_EDIT
+  REJECT_EDIT
+  REQUEST_EDIT_CHANGES
+  ADMIN_STOP
+  ADMIN_REACTIVATE
+}
+
+enum OfferCurrency {
+  YER
+  SAR
+  USD
+}
+
+enum OfferStopActor {
+  MERCHANT
+  ADMIN
+}
+
 // ==========================================
 // IDENTITY
 // ==========================================
@@ -73,6 +112,8 @@ model User {
   merchantProfile           MerchantProfile?
   mediaAssets               MediaAsset[]
   reviewedMerchantDecisions MerchantReview[] @relation("MerchantReviewReviewer")
+  stoppedOffers             Offer[]          @relation("OfferStoppedByUser")
+  reviewedOfferDecisions    OfferReview[]    @relation("OfferReviewReviewer")
 
   @@index([status])
 }
@@ -238,6 +279,7 @@ model MerchantProfile {
 
   submissions MerchantSubmission[]
   reviews     MerchantReview[]
+  offers      Offer[]
 
   @@index([status])
   @@index([businessCategoryId])
@@ -320,6 +362,8 @@ model BusinessCategory {
 
   merchantProfiles    MerchantProfile[]
   merchantSubmissions MerchantSubmission[]
+  offers              Offer[]
+  offerRevisions      OfferRevision[]
 }
 
 model Governorate {
@@ -335,6 +379,8 @@ model Governorate {
   userProfiles        UserProfile[]        @relation("UserProfileGovernorate")
   merchantProfiles    MerchantProfile[]    @relation("MerchantProfileGovernorate")
   merchantSubmissions MerchantSubmission[] @relation("MerchantSubmissionGovernorate")
+  offers              Offer[]              @relation("OfferGovernorate")
+  offerRevisions      OfferRevision[]      @relation("OfferRevisionGovernorate")
 }
 
 model District {
@@ -351,6 +397,8 @@ model District {
   userProfiles        UserProfile[]        @relation("UserProfileDistrict")
   merchantProfiles    MerchantProfile[]    @relation("MerchantProfileDistrict")
   merchantSubmissions MerchantSubmission[] @relation("MerchantSubmissionDistrict")
+  offers              Offer[]              @relation("OfferDistrict")
+  offerRevisions      OfferRevision[]      @relation("OfferRevisionDistrict")
 
   @@unique([id, governorateId])
   @@unique([governorateId, nameAr])
@@ -375,6 +423,8 @@ model MediaAsset {
   userProfiles        UserProfile[]        @relation("UserProfileAvatar")
   merchantProfiles    MerchantProfile[]    @relation("MerchantProfileImage")
   merchantSubmissions MerchantSubmission[] @relation("MerchantSubmissionImage")
+  offerImages         OfferImage[]         @relation("OfferImageAsset")
+  offerRevisionImages OfferRevisionImage[] @relation("OfferRevisionImageAsset")
 
   @@index([ownerUserId, createdAt])
 }
@@ -403,4 +453,160 @@ model RefreshToken {
   @@unique([sessionId], where: { consumedAt: null }, map: "RefreshToken_one_unconsumed_per_session_key")
   @@index([sessionId, expiresAt])
   @@index([sessionId, createdAt])
+}
+
+
+// ==========================================
+// OFFERS & MODERATION (FEAT-002)
+// ==========================================
+
+model Offer {
+  id                String      @id @default(uuid()) @db.Uuid
+  merchantProfileId String      @db.Uuid
+  status            OfferStatus @default(PENDING)
+
+  title              String
+  description        String
+  originalPrice      Decimal       @db.Decimal(12, 2)
+  discountedPrice    Decimal       @db.Decimal(12, 2)
+  discountPercentage Decimal       @db.Decimal(5, 2)
+  currency           OfferCurrency @default(YER)
+  terms              String?
+
+  businessCategoryId String @db.Uuid
+  governorateId      String @db.Uuid
+  districtId         String @db.Uuid
+  detailedAddress    String
+
+  startsAt    DateTime  @db.Timestamptz(6)
+  endsAt      DateTime  @db.Timestamptz(6)
+  publishedAt DateTime? @db.Timestamptz(6)
+
+  rejectionReason    String?
+  changeRequestNotes String?
+
+  stoppedAt       DateTime?       @db.Timestamptz(6)
+  stoppedByRole   OfferStopActor?
+  stoppedByUserId String?         @db.Uuid
+  stopReason      String?
+
+  expiredAt DateTime? @db.Timestamptz(6)
+  version   Int       @default(1)
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+  updatedAt DateTime @updatedAt @db.Timestamptz(6)
+
+  merchantProfile  MerchantProfile  @relation(fields: [merchantProfileId], references: [id], onDelete: Restrict)
+  businessCategory BusinessCategory @relation(fields: [businessCategoryId], references: [id], onDelete: Restrict)
+  governorate      Governorate      @relation("OfferGovernorate", fields: [governorateId], references: [id], onDelete: Restrict)
+  district         District         @relation("OfferDistrict", fields: [districtId, governorateId], references: [id, governorateId], onDelete: Restrict)
+  stoppedByUser    User?            @relation("OfferStoppedByUser", fields: [stoppedByUserId], references: [id], onDelete: Restrict)
+
+  images    OfferImage[]
+  revisions OfferRevision[]
+  reviews   OfferReview[]
+
+  @@index([merchantProfileId, status, createdAt])
+  @@index([status, endsAt])
+  @@index([status, createdAt])
+  @@index([businessCategoryId])
+  @@index([governorateId, districtId])
+}
+
+model OfferImage {
+  id           String  @id @default(uuid()) @db.Uuid
+  offerId      String  @db.Uuid
+  mediaAssetId String  @db.Uuid
+  isPrimary    Boolean @default(false)
+  sortOrder    Int     @default(0)
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+
+  offer      Offer      @relation(fields: [offerId], references: [id], onDelete: Cascade)
+  mediaAsset MediaAsset @relation("OfferImageAsset", fields: [mediaAssetId], references: [id], onDelete: Restrict)
+
+  @@unique([offerId, mediaAssetId])
+  @@index([offerId, sortOrder])
+}
+
+model OfferRevision {
+  id        String              @id @default(uuid()) @db.Uuid
+  offerId   String              @db.Uuid
+  versionNo Int
+  status    OfferRevisionStatus @default(PENDING)
+
+  title              String
+  description        String
+  originalPrice      Decimal       @db.Decimal(12, 2)
+  discountedPrice    Decimal       @db.Decimal(12, 2)
+  discountPercentage Decimal       @db.Decimal(5, 2)
+  currency           OfferCurrency @default(YER)
+  terms              String?
+
+  businessCategoryId String @db.Uuid
+  governorateId      String @db.Uuid
+  districtId         String @db.Uuid
+  detailedAddress    String
+
+  startsAt DateTime @db.Timestamptz(6)
+  endsAt   DateTime @db.Timestamptz(6)
+
+  rejectionReason    String?
+  changeRequestNotes String?
+
+  submittedAt DateTime  @default(now()) @db.Timestamptz(6)
+  decidedAt   DateTime? @db.Timestamptz(6)
+  createdAt   DateTime  @default(now()) @db.Timestamptz(6)
+  updatedAt   DateTime  @updatedAt @db.Timestamptz(6)
+
+  offer            Offer            @relation(fields: [offerId], references: [id], onDelete: Restrict)
+  businessCategory BusinessCategory @relation(fields: [businessCategoryId], references: [id], onDelete: Restrict)
+  governorate      Governorate      @relation("OfferRevisionGovernorate", fields: [governorateId], references: [id], onDelete: Restrict)
+  district         District         @relation("OfferRevisionDistrict", fields: [districtId, governorateId], references: [id, governorateId], onDelete: Restrict)
+
+  images  OfferRevisionImage[]
+  reviews OfferReview[]
+
+  @@unique([id, offerId])
+  @@unique([offerId, versionNo])
+  @@index([offerId, status, createdAt])
+  @@index([status, createdAt])
+}
+
+model OfferRevisionImage {
+  id           String  @id @default(uuid()) @db.Uuid
+  revisionId   String  @db.Uuid
+  mediaAssetId String  @db.Uuid
+  isPrimary    Boolean @default(false)
+  sortOrder    Int     @default(0)
+
+  createdAt DateTime @default(now()) @db.Timestamptz(6)
+
+  revision   OfferRevision @relation(fields: [revisionId], references: [id], onDelete: Cascade)
+  mediaAsset MediaAsset    @relation("OfferRevisionImageAsset", fields: [mediaAssetId], references: [id], onDelete: Restrict)
+
+  @@unique([revisionId, mediaAssetId])
+  @@index([revisionId, sortOrder])
+}
+
+model OfferReview {
+  id             String  @id @default(uuid()) @db.Uuid
+  offerId        String  @db.Uuid
+  revisionId     String? @db.Uuid
+  reviewerUserId String  @db.Uuid
+
+  decision       OfferReviewDecision
+  previousStatus OfferStatus
+  newStatus      OfferStatus
+  reason         String?
+
+  decidedAt DateTime @default(now()) @db.Timestamptz(6)
+
+  offer        Offer          @relation(fields: [offerId], references: [id], onDelete: Restrict)
+  revision     OfferRevision? @relation(fields: [revisionId, offerId], references: [id, offerId], onDelete: Restrict)
+  reviewerUser User           @relation("OfferReviewReviewer", fields: [reviewerUserId], references: [id], onDelete: Restrict)
+
+  @@index([offerId, decidedAt])
+  @@index([reviewerUserId, decidedAt])
+  @@index([decision, decidedAt])
 }

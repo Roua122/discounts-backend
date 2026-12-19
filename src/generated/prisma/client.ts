@@ -124,3 +124,28 @@ export type MediaAsset = Prisma.MediaAssetModel
  * 
  */
 export type RefreshToken = Prisma.RefreshTokenModel
+/**
+ * Model Offer
+ * 
+ */
+export type Offer = Prisma.OfferModel
+/**
+ * Model OfferImage
+ * 
+ */
+export type OfferImage = Prisma.OfferImageModel
+/**
+ * Model OfferRevision
+ * 
+ */
+export type OfferRevision = Prisma.OfferRevisionModel
+/**
+ * Model OfferRevisionImage
+ * 
+ */
+export type OfferRevisionImage = Prisma.OfferRevisionImageModel
+/**
+ * Model OfferReview
+ * 
+ */
+export type OfferReview = Prisma.OfferReviewModel

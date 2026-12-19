@@ -194,6 +194,8 @@ export type DistrictWhereInput = {
   userProfiles?: Prisma.UserProfileListRelationFilter
   merchantProfiles?: Prisma.MerchantProfileListRelationFilter
   merchantSubmissions?: Prisma.MerchantSubmissionListRelationFilter
+  offers?: Prisma.OfferListRelationFilter
+  offerRevisions?: Prisma.OfferRevisionListRelationFilter
 }
 
 export type DistrictOrderByWithRelationInput = {
@@ -207,6 +209,8 @@ export type DistrictOrderByWithRelationInput = {
   userProfiles?: Prisma.UserProfileOrderByRelationAggregateInput
   merchantProfiles?: Prisma.MerchantProfileOrderByRelationAggregateInput
   merchantSubmissions?: Prisma.MerchantSubmissionOrderByRelationAggregateInput
+  offers?: Prisma.OfferOrderByRelationAggregateInput
+  offerRevisions?: Prisma.OfferRevisionOrderByRelationAggregateInput
 }
 
 export type DistrictWhereUniqueInput = Prisma.AtLeast<{
@@ -225,6 +229,8 @@ export type DistrictWhereUniqueInput = Prisma.AtLeast<{
   userProfiles?: Prisma.UserProfileListRelationFilter
   merchantProfiles?: Prisma.MerchantProfileListRelationFilter
   merchantSubmissions?: Prisma.MerchantSubmissionListRelationFilter
+  offers?: Prisma.OfferListRelationFilter
+  offerRevisions?: Prisma.OfferRevisionListRelationFilter
 }, "id" | "id_governorateId" | "governorateId_nameAr">
 
 export type DistrictOrderByWithAggregationInput = {
@@ -261,6 +267,8 @@ export type DistrictCreateInput = {
   userProfiles?: Prisma.UserProfileCreateNestedManyWithoutDistrictInput
   merchantProfiles?: Prisma.MerchantProfileCreateNestedManyWithoutDistrictInput
   merchantSubmissions?: Prisma.MerchantSubmissionCreateNestedManyWithoutDistrictInput
+  offers?: Prisma.OfferCreateNestedManyWithoutDistrictInput
+  offerRevisions?: Prisma.OfferRevisionCreateNestedManyWithoutDistrictInput
 }
 
 export type DistrictUncheckedCreateInput = {
@@ -273,6 +281,8 @@ export type DistrictUncheckedCreateInput = {
   userProfiles?: Prisma.UserProfileUncheckedCreateNestedManyWithoutDistrictInput
   merchantProfiles?: Prisma.MerchantProfileUncheckedCreateNestedManyWithoutDistrictInput
   merchantSubmissions?: Prisma.MerchantSubmissionUncheckedCreateNestedManyWithoutDistrictInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutDistrictInput
+  offerRevisions?: Prisma.OfferRevisionUncheckedCreateNestedManyWithoutDistrictInput
 }
 
 export type DistrictUpdateInput = {
@@ -285,6 +295,8 @@ export type DistrictUpdateInput = {
   userProfiles?: Prisma.UserProfileUpdateManyWithoutDistrictNestedInput
   merchantProfiles?: Prisma.MerchantProfileUpdateManyWithoutDistrictNestedInput
   merchantSubmissions?: Prisma.MerchantSubmissionUpdateManyWithoutDistrictNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutDistrictNestedInput
+  offerRevisions?: Prisma.OfferRevisionUpdateManyWithoutDistrictNestedInput
 }
 
 export type DistrictUncheckedUpdateInput = {
@@ -297,6 +309,8 @@ export type DistrictUncheckedUpdateInput = {
   userProfiles?: Prisma.UserProfileUncheckedUpdateManyWithoutDistrictNestedInput
   merchantProfiles?: Prisma.MerchantProfileUncheckedUpdateManyWithoutDistrictNestedInput
   merchantSubmissions?: Prisma.MerchantSubmissionUncheckedUpdateManyWithoutDistrictNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutDistrictNestedInput
+  offerRevisions?: Prisma.OfferRevisionUncheckedUpdateManyWithoutDistrictNestedInput
 }
 
 export type DistrictCreateManyInput = {
@@ -375,6 +389,11 @@ export type DistrictMinOrderByAggregateInput = {
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type DistrictScalarRelationFilter = {
+  is?: Prisma.DistrictWhereInput
+  isNot?: Prisma.DistrictWhereInput
 }
 
 export type DistrictCreateNestedOneWithoutUserProfilesInput = {
@@ -467,6 +486,34 @@ export type DistrictUncheckedUpdateManyWithoutGovernorateNestedInput = {
   deleteMany?: Prisma.DistrictScalarWhereInput | Prisma.DistrictScalarWhereInput[]
 }
 
+export type DistrictCreateNestedOneWithoutOffersInput = {
+  create?: Prisma.XOR<Prisma.DistrictCreateWithoutOffersInput, Prisma.DistrictUncheckedCreateWithoutOffersInput>
+  connectOrCreate?: Prisma.DistrictCreateOrConnectWithoutOffersInput
+  connect?: Prisma.DistrictWhereUniqueInput
+}
+
+export type DistrictUpdateOneRequiredWithoutOffersNestedInput = {
+  create?: Prisma.XOR<Prisma.DistrictCreateWithoutOffersInput, Prisma.DistrictUncheckedCreateWithoutOffersInput>
+  connectOrCreate?: Prisma.DistrictCreateOrConnectWithoutOffersInput
+  upsert?: Prisma.DistrictUpsertWithoutOffersInput
+  connect?: Prisma.DistrictWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DistrictUpdateToOneWithWhereWithoutOffersInput, Prisma.DistrictUpdateWithoutOffersInput>, Prisma.DistrictUncheckedUpdateWithoutOffersInput>
+}
+
+export type DistrictCreateNestedOneWithoutOfferRevisionsInput = {
+  create?: Prisma.XOR<Prisma.DistrictCreateWithoutOfferRevisionsInput, Prisma.DistrictUncheckedCreateWithoutOfferRevisionsInput>
+  connectOrCreate?: Prisma.DistrictCreateOrConnectWithoutOfferRevisionsInput
+  connect?: Prisma.DistrictWhereUniqueInput
+}
+
+export type DistrictUpdateOneRequiredWithoutOfferRevisionsNestedInput = {
+  create?: Prisma.XOR<Prisma.DistrictCreateWithoutOfferRevisionsInput, Prisma.DistrictUncheckedCreateWithoutOfferRevisionsInput>
+  connectOrCreate?: Prisma.DistrictCreateOrConnectWithoutOfferRevisionsInput
+  upsert?: Prisma.DistrictUpsertWithoutOfferRevisionsInput
+  connect?: Prisma.DistrictWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.DistrictUpdateToOneWithWhereWithoutOfferRevisionsInput, Prisma.DistrictUpdateWithoutOfferRevisionsInput>, Prisma.DistrictUncheckedUpdateWithoutOfferRevisionsInput>
+}
+
 export type DistrictCreateWithoutUserProfilesInput = {
   id?: string
   nameAr: string
@@ -476,6 +523,8 @@ export type DistrictCreateWithoutUserProfilesInput = {
   governorate: Prisma.GovernorateCreateNestedOneWithoutDistrictsInput
   merchantProfiles?: Prisma.MerchantProfileCreateNestedManyWithoutDistrictInput
   merchantSubmissions?: Prisma.MerchantSubmissionCreateNestedManyWithoutDistrictInput
+  offers?: Prisma.OfferCreateNestedManyWithoutDistrictInput
+  offerRevisions?: Prisma.OfferRevisionCreateNestedManyWithoutDistrictInput
 }
 
 export type DistrictUncheckedCreateWithoutUserProfilesInput = {
@@ -487,6 +536,8 @@ export type DistrictUncheckedCreateWithoutUserProfilesInput = {
   updatedAt?: Date | string
   merchantProfiles?: Prisma.MerchantProfileUncheckedCreateNestedManyWithoutDistrictInput
   merchantSubmissions?: Prisma.MerchantSubmissionUncheckedCreateNestedManyWithoutDistrictInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutDistrictInput
+  offerRevisions?: Prisma.OfferRevisionUncheckedCreateNestedManyWithoutDistrictInput
 }
 
 export type DistrictCreateOrConnectWithoutUserProfilesInput = {
@@ -514,6 +565,8 @@ export type DistrictUpdateWithoutUserProfilesInput = {
   governorate?: Prisma.GovernorateUpdateOneRequiredWithoutDistrictsNestedInput
   merchantProfiles?: Prisma.MerchantProfileUpdateManyWithoutDistrictNestedInput
   merchantSubmissions?: Prisma.MerchantSubmissionUpdateManyWithoutDistrictNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutDistrictNestedInput
+  offerRevisions?: Prisma.OfferRevisionUpdateManyWithoutDistrictNestedInput
 }
 
 export type DistrictUncheckedUpdateWithoutUserProfilesInput = {
@@ -525,6 +578,8 @@ export type DistrictUncheckedUpdateWithoutUserProfilesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   merchantProfiles?: Prisma.MerchantProfileUncheckedUpdateManyWithoutDistrictNestedInput
   merchantSubmissions?: Prisma.MerchantSubmissionUncheckedUpdateManyWithoutDistrictNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutDistrictNestedInput
+  offerRevisions?: Prisma.OfferRevisionUncheckedUpdateManyWithoutDistrictNestedInput
 }
 
 export type DistrictCreateWithoutMerchantProfilesInput = {
@@ -536,6 +591,8 @@ export type DistrictCreateWithoutMerchantProfilesInput = {
   governorate: Prisma.GovernorateCreateNestedOneWithoutDistrictsInput
   userProfiles?: Prisma.UserProfileCreateNestedManyWithoutDistrictInput
   merchantSubmissions?: Prisma.MerchantSubmissionCreateNestedManyWithoutDistrictInput
+  offers?: Prisma.OfferCreateNestedManyWithoutDistrictInput
+  offerRevisions?: Prisma.OfferRevisionCreateNestedManyWithoutDistrictInput
 }
 
 export type DistrictUncheckedCreateWithoutMerchantProfilesInput = {
@@ -547,6 +604,8 @@ export type DistrictUncheckedCreateWithoutMerchantProfilesInput = {
   updatedAt?: Date | string
   userProfiles?: Prisma.UserProfileUncheckedCreateNestedManyWithoutDistrictInput
   merchantSubmissions?: Prisma.MerchantSubmissionUncheckedCreateNestedManyWithoutDistrictInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutDistrictInput
+  offerRevisions?: Prisma.OfferRevisionUncheckedCreateNestedManyWithoutDistrictInput
 }
 
 export type DistrictCreateOrConnectWithoutMerchantProfilesInput = {
@@ -574,6 +633,8 @@ export type DistrictUpdateWithoutMerchantProfilesInput = {
   governorate?: Prisma.GovernorateUpdateOneRequiredWithoutDistrictsNestedInput
   userProfiles?: Prisma.UserProfileUpdateManyWithoutDistrictNestedInput
   merchantSubmissions?: Prisma.MerchantSubmissionUpdateManyWithoutDistrictNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutDistrictNestedInput
+  offerRevisions?: Prisma.OfferRevisionUpdateManyWithoutDistrictNestedInput
 }
 
 export type DistrictUncheckedUpdateWithoutMerchantProfilesInput = {
@@ -585,6 +646,8 @@ export type DistrictUncheckedUpdateWithoutMerchantProfilesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   userProfiles?: Prisma.UserProfileUncheckedUpdateManyWithoutDistrictNestedInput
   merchantSubmissions?: Prisma.MerchantSubmissionUncheckedUpdateManyWithoutDistrictNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutDistrictNestedInput
+  offerRevisions?: Prisma.OfferRevisionUncheckedUpdateManyWithoutDistrictNestedInput
 }
 
 export type DistrictCreateWithoutMerchantSubmissionsInput = {
@@ -596,6 +659,8 @@ export type DistrictCreateWithoutMerchantSubmissionsInput = {
   governorate: Prisma.GovernorateCreateNestedOneWithoutDistrictsInput
   userProfiles?: Prisma.UserProfileCreateNestedManyWithoutDistrictInput
   merchantProfiles?: Prisma.MerchantProfileCreateNestedManyWithoutDistrictInput
+  offers?: Prisma.OfferCreateNestedManyWithoutDistrictInput
+  offerRevisions?: Prisma.OfferRevisionCreateNestedManyWithoutDistrictInput
 }
 
 export type DistrictUncheckedCreateWithoutMerchantSubmissionsInput = {
@@ -607,6 +672,8 @@ export type DistrictUncheckedCreateWithoutMerchantSubmissionsInput = {
   updatedAt?: Date | string
   userProfiles?: Prisma.UserProfileUncheckedCreateNestedManyWithoutDistrictInput
   merchantProfiles?: Prisma.MerchantProfileUncheckedCreateNestedManyWithoutDistrictInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutDistrictInput
+  offerRevisions?: Prisma.OfferRevisionUncheckedCreateNestedManyWithoutDistrictInput
 }
 
 export type DistrictCreateOrConnectWithoutMerchantSubmissionsInput = {
@@ -634,6 +701,8 @@ export type DistrictUpdateWithoutMerchantSubmissionsInput = {
   governorate?: Prisma.GovernorateUpdateOneRequiredWithoutDistrictsNestedInput
   userProfiles?: Prisma.UserProfileUpdateManyWithoutDistrictNestedInput
   merchantProfiles?: Prisma.MerchantProfileUpdateManyWithoutDistrictNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutDistrictNestedInput
+  offerRevisions?: Prisma.OfferRevisionUpdateManyWithoutDistrictNestedInput
 }
 
 export type DistrictUncheckedUpdateWithoutMerchantSubmissionsInput = {
@@ -645,6 +714,8 @@ export type DistrictUncheckedUpdateWithoutMerchantSubmissionsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   userProfiles?: Prisma.UserProfileUncheckedUpdateManyWithoutDistrictNestedInput
   merchantProfiles?: Prisma.MerchantProfileUncheckedUpdateManyWithoutDistrictNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutDistrictNestedInput
+  offerRevisions?: Prisma.OfferRevisionUncheckedUpdateManyWithoutDistrictNestedInput
 }
 
 export type DistrictCreateWithoutGovernorateInput = {
@@ -656,6 +727,8 @@ export type DistrictCreateWithoutGovernorateInput = {
   userProfiles?: Prisma.UserProfileCreateNestedManyWithoutDistrictInput
   merchantProfiles?: Prisma.MerchantProfileCreateNestedManyWithoutDistrictInput
   merchantSubmissions?: Prisma.MerchantSubmissionCreateNestedManyWithoutDistrictInput
+  offers?: Prisma.OfferCreateNestedManyWithoutDistrictInput
+  offerRevisions?: Prisma.OfferRevisionCreateNestedManyWithoutDistrictInput
 }
 
 export type DistrictUncheckedCreateWithoutGovernorateInput = {
@@ -667,6 +740,8 @@ export type DistrictUncheckedCreateWithoutGovernorateInput = {
   userProfiles?: Prisma.UserProfileUncheckedCreateNestedManyWithoutDistrictInput
   merchantProfiles?: Prisma.MerchantProfileUncheckedCreateNestedManyWithoutDistrictInput
   merchantSubmissions?: Prisma.MerchantSubmissionUncheckedCreateNestedManyWithoutDistrictInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutDistrictInput
+  offerRevisions?: Prisma.OfferRevisionUncheckedCreateNestedManyWithoutDistrictInput
 }
 
 export type DistrictCreateOrConnectWithoutGovernorateInput = {
@@ -707,6 +782,142 @@ export type DistrictScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"District"> | Date | string
 }
 
+export type DistrictCreateWithoutOffersInput = {
+  id?: string
+  nameAr: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  governorate: Prisma.GovernorateCreateNestedOneWithoutDistrictsInput
+  userProfiles?: Prisma.UserProfileCreateNestedManyWithoutDistrictInput
+  merchantProfiles?: Prisma.MerchantProfileCreateNestedManyWithoutDistrictInput
+  merchantSubmissions?: Prisma.MerchantSubmissionCreateNestedManyWithoutDistrictInput
+  offerRevisions?: Prisma.OfferRevisionCreateNestedManyWithoutDistrictInput
+}
+
+export type DistrictUncheckedCreateWithoutOffersInput = {
+  id?: string
+  governorateId: string
+  nameAr: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  userProfiles?: Prisma.UserProfileUncheckedCreateNestedManyWithoutDistrictInput
+  merchantProfiles?: Prisma.MerchantProfileUncheckedCreateNestedManyWithoutDistrictInput
+  merchantSubmissions?: Prisma.MerchantSubmissionUncheckedCreateNestedManyWithoutDistrictInput
+  offerRevisions?: Prisma.OfferRevisionUncheckedCreateNestedManyWithoutDistrictInput
+}
+
+export type DistrictCreateOrConnectWithoutOffersInput = {
+  where: Prisma.DistrictWhereUniqueInput
+  create: Prisma.XOR<Prisma.DistrictCreateWithoutOffersInput, Prisma.DistrictUncheckedCreateWithoutOffersInput>
+}
+
+export type DistrictUpsertWithoutOffersInput = {
+  update: Prisma.XOR<Prisma.DistrictUpdateWithoutOffersInput, Prisma.DistrictUncheckedUpdateWithoutOffersInput>
+  create: Prisma.XOR<Prisma.DistrictCreateWithoutOffersInput, Prisma.DistrictUncheckedCreateWithoutOffersInput>
+  where?: Prisma.DistrictWhereInput
+}
+
+export type DistrictUpdateToOneWithWhereWithoutOffersInput = {
+  where?: Prisma.DistrictWhereInput
+  data: Prisma.XOR<Prisma.DistrictUpdateWithoutOffersInput, Prisma.DistrictUncheckedUpdateWithoutOffersInput>
+}
+
+export type DistrictUpdateWithoutOffersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nameAr?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  governorate?: Prisma.GovernorateUpdateOneRequiredWithoutDistrictsNestedInput
+  userProfiles?: Prisma.UserProfileUpdateManyWithoutDistrictNestedInput
+  merchantProfiles?: Prisma.MerchantProfileUpdateManyWithoutDistrictNestedInput
+  merchantSubmissions?: Prisma.MerchantSubmissionUpdateManyWithoutDistrictNestedInput
+  offerRevisions?: Prisma.OfferRevisionUpdateManyWithoutDistrictNestedInput
+}
+
+export type DistrictUncheckedUpdateWithoutOffersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  governorateId?: Prisma.StringFieldUpdateOperationsInput | string
+  nameAr?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userProfiles?: Prisma.UserProfileUncheckedUpdateManyWithoutDistrictNestedInput
+  merchantProfiles?: Prisma.MerchantProfileUncheckedUpdateManyWithoutDistrictNestedInput
+  merchantSubmissions?: Prisma.MerchantSubmissionUncheckedUpdateManyWithoutDistrictNestedInput
+  offerRevisions?: Prisma.OfferRevisionUncheckedUpdateManyWithoutDistrictNestedInput
+}
+
+export type DistrictCreateWithoutOfferRevisionsInput = {
+  id?: string
+  nameAr: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  governorate: Prisma.GovernorateCreateNestedOneWithoutDistrictsInput
+  userProfiles?: Prisma.UserProfileCreateNestedManyWithoutDistrictInput
+  merchantProfiles?: Prisma.MerchantProfileCreateNestedManyWithoutDistrictInput
+  merchantSubmissions?: Prisma.MerchantSubmissionCreateNestedManyWithoutDistrictInput
+  offers?: Prisma.OfferCreateNestedManyWithoutDistrictInput
+}
+
+export type DistrictUncheckedCreateWithoutOfferRevisionsInput = {
+  id?: string
+  governorateId: string
+  nameAr: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  userProfiles?: Prisma.UserProfileUncheckedCreateNestedManyWithoutDistrictInput
+  merchantProfiles?: Prisma.MerchantProfileUncheckedCreateNestedManyWithoutDistrictInput
+  merchantSubmissions?: Prisma.MerchantSubmissionUncheckedCreateNestedManyWithoutDistrictInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutDistrictInput
+}
+
+export type DistrictCreateOrConnectWithoutOfferRevisionsInput = {
+  where: Prisma.DistrictWhereUniqueInput
+  create: Prisma.XOR<Prisma.DistrictCreateWithoutOfferRevisionsInput, Prisma.DistrictUncheckedCreateWithoutOfferRevisionsInput>
+}
+
+export type DistrictUpsertWithoutOfferRevisionsInput = {
+  update: Prisma.XOR<Prisma.DistrictUpdateWithoutOfferRevisionsInput, Prisma.DistrictUncheckedUpdateWithoutOfferRevisionsInput>
+  create: Prisma.XOR<Prisma.DistrictCreateWithoutOfferRevisionsInput, Prisma.DistrictUncheckedCreateWithoutOfferRevisionsInput>
+  where?: Prisma.DistrictWhereInput
+}
+
+export type DistrictUpdateToOneWithWhereWithoutOfferRevisionsInput = {
+  where?: Prisma.DistrictWhereInput
+  data: Prisma.XOR<Prisma.DistrictUpdateWithoutOfferRevisionsInput, Prisma.DistrictUncheckedUpdateWithoutOfferRevisionsInput>
+}
+
+export type DistrictUpdateWithoutOfferRevisionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nameAr?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  governorate?: Prisma.GovernorateUpdateOneRequiredWithoutDistrictsNestedInput
+  userProfiles?: Prisma.UserProfileUpdateManyWithoutDistrictNestedInput
+  merchantProfiles?: Prisma.MerchantProfileUpdateManyWithoutDistrictNestedInput
+  merchantSubmissions?: Prisma.MerchantSubmissionUpdateManyWithoutDistrictNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutDistrictNestedInput
+}
+
+export type DistrictUncheckedUpdateWithoutOfferRevisionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  governorateId?: Prisma.StringFieldUpdateOperationsInput | string
+  nameAr?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userProfiles?: Prisma.UserProfileUncheckedUpdateManyWithoutDistrictNestedInput
+  merchantProfiles?: Prisma.MerchantProfileUncheckedUpdateManyWithoutDistrictNestedInput
+  merchantSubmissions?: Prisma.MerchantSubmissionUncheckedUpdateManyWithoutDistrictNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutDistrictNestedInput
+}
+
 export type DistrictCreateManyGovernorateInput = {
   id?: string
   nameAr: string
@@ -724,6 +935,8 @@ export type DistrictUpdateWithoutGovernorateInput = {
   userProfiles?: Prisma.UserProfileUpdateManyWithoutDistrictNestedInput
   merchantProfiles?: Prisma.MerchantProfileUpdateManyWithoutDistrictNestedInput
   merchantSubmissions?: Prisma.MerchantSubmissionUpdateManyWithoutDistrictNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutDistrictNestedInput
+  offerRevisions?: Prisma.OfferRevisionUpdateManyWithoutDistrictNestedInput
 }
 
 export type DistrictUncheckedUpdateWithoutGovernorateInput = {
@@ -735,6 +948,8 @@ export type DistrictUncheckedUpdateWithoutGovernorateInput = {
   userProfiles?: Prisma.UserProfileUncheckedUpdateManyWithoutDistrictNestedInput
   merchantProfiles?: Prisma.MerchantProfileUncheckedUpdateManyWithoutDistrictNestedInput
   merchantSubmissions?: Prisma.MerchantSubmissionUncheckedUpdateManyWithoutDistrictNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutDistrictNestedInput
+  offerRevisions?: Prisma.OfferRevisionUncheckedUpdateManyWithoutDistrictNestedInput
 }
 
 export type DistrictUncheckedUpdateManyWithoutGovernorateInput = {
@@ -754,12 +969,16 @@ export type DistrictCountOutputType = {
   userProfiles: number
   merchantProfiles: number
   merchantSubmissions: number
+  offers: number
+  offerRevisions: number
 }
 
 export type DistrictCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   userProfiles?: boolean | DistrictCountOutputTypeCountUserProfilesArgs
   merchantProfiles?: boolean | DistrictCountOutputTypeCountMerchantProfilesArgs
   merchantSubmissions?: boolean | DistrictCountOutputTypeCountMerchantSubmissionsArgs
+  offers?: boolean | DistrictCountOutputTypeCountOffersArgs
+  offerRevisions?: boolean | DistrictCountOutputTypeCountOfferRevisionsArgs
 }
 
 /**
@@ -793,6 +1012,20 @@ export type DistrictCountOutputTypeCountMerchantSubmissionsArgs<ExtArgs extends 
   where?: Prisma.MerchantSubmissionWhereInput
 }
 
+/**
+ * DistrictCountOutputType without action
+ */
+export type DistrictCountOutputTypeCountOffersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OfferWhereInput
+}
+
+/**
+ * DistrictCountOutputType without action
+ */
+export type DistrictCountOutputTypeCountOfferRevisionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OfferRevisionWhereInput
+}
+
 
 export type DistrictSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -805,6 +1038,8 @@ export type DistrictSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   userProfiles?: boolean | Prisma.District$userProfilesArgs<ExtArgs>
   merchantProfiles?: boolean | Prisma.District$merchantProfilesArgs<ExtArgs>
   merchantSubmissions?: boolean | Prisma.District$merchantSubmissionsArgs<ExtArgs>
+  offers?: boolean | Prisma.District$offersArgs<ExtArgs>
+  offerRevisions?: boolean | Prisma.District$offerRevisionsArgs<ExtArgs>
   _count?: boolean | Prisma.DistrictCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["district"]>
 
@@ -843,6 +1078,8 @@ export type DistrictInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   userProfiles?: boolean | Prisma.District$userProfilesArgs<ExtArgs>
   merchantProfiles?: boolean | Prisma.District$merchantProfilesArgs<ExtArgs>
   merchantSubmissions?: boolean | Prisma.District$merchantSubmissionsArgs<ExtArgs>
+  offers?: boolean | Prisma.District$offersArgs<ExtArgs>
+  offerRevisions?: boolean | Prisma.District$offerRevisionsArgs<ExtArgs>
   _count?: boolean | Prisma.DistrictCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type DistrictIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -859,6 +1096,8 @@ export type $DistrictPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     userProfiles: Prisma.$UserProfilePayload<ExtArgs>[]
     merchantProfiles: Prisma.$MerchantProfilePayload<ExtArgs>[]
     merchantSubmissions: Prisma.$MerchantSubmissionPayload<ExtArgs>[]
+    offers: Prisma.$OfferPayload<ExtArgs>[]
+    offerRevisions: Prisma.$OfferRevisionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1265,6 +1504,8 @@ export interface Prisma__DistrictClient<T, Null = never, ExtArgs extends runtime
   userProfiles<T extends Prisma.District$userProfilesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.District$userProfilesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   merchantProfiles<T extends Prisma.District$merchantProfilesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.District$merchantProfilesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MerchantProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   merchantSubmissions<T extends Prisma.District$merchantSubmissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.District$merchantSubmissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MerchantSubmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  offers<T extends Prisma.District$offersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.District$offersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OfferPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  offerRevisions<T extends Prisma.District$offerRevisionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.District$offerRevisionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OfferRevisionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1770,6 +2011,54 @@ export type District$merchantSubmissionsArgs<ExtArgs extends runtime.Types.Exten
   take?: number
   skip?: number
   distinct?: Prisma.MerchantSubmissionScalarFieldEnum | Prisma.MerchantSubmissionScalarFieldEnum[]
+}
+
+/**
+ * District.offers
+ */
+export type District$offersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Offer
+   */
+  select?: Prisma.OfferSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Offer
+   */
+  omit?: Prisma.OfferOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OfferInclude<ExtArgs> | null
+  where?: Prisma.OfferWhereInput
+  orderBy?: Prisma.OfferOrderByWithRelationInput | Prisma.OfferOrderByWithRelationInput[]
+  cursor?: Prisma.OfferWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OfferScalarFieldEnum | Prisma.OfferScalarFieldEnum[]
+}
+
+/**
+ * District.offerRevisions
+ */
+export type District$offerRevisionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OfferRevision
+   */
+  select?: Prisma.OfferRevisionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OfferRevision
+   */
+  omit?: Prisma.OfferRevisionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OfferRevisionInclude<ExtArgs> | null
+  where?: Prisma.OfferRevisionWhereInput
+  orderBy?: Prisma.OfferRevisionOrderByWithRelationInput | Prisma.OfferRevisionOrderByWithRelationInput[]
+  cursor?: Prisma.OfferRevisionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OfferRevisionScalarFieldEnum | Prisma.OfferRevisionScalarFieldEnum[]
 }
 
 /**

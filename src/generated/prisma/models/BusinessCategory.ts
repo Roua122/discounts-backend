@@ -184,6 +184,8 @@ export type BusinessCategoryWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"BusinessCategory"> | Date | string
   merchantProfiles?: Prisma.MerchantProfileListRelationFilter
   merchantSubmissions?: Prisma.MerchantSubmissionListRelationFilter
+  offers?: Prisma.OfferListRelationFilter
+  offerRevisions?: Prisma.OfferRevisionListRelationFilter
 }
 
 export type BusinessCategoryOrderByWithRelationInput = {
@@ -194,6 +196,8 @@ export type BusinessCategoryOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   merchantProfiles?: Prisma.MerchantProfileOrderByRelationAggregateInput
   merchantSubmissions?: Prisma.MerchantSubmissionOrderByRelationAggregateInput
+  offers?: Prisma.OfferOrderByRelationAggregateInput
+  offerRevisions?: Prisma.OfferRevisionOrderByRelationAggregateInput
 }
 
 export type BusinessCategoryWhereUniqueInput = Prisma.AtLeast<{
@@ -207,6 +211,8 @@ export type BusinessCategoryWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"BusinessCategory"> | Date | string
   merchantProfiles?: Prisma.MerchantProfileListRelationFilter
   merchantSubmissions?: Prisma.MerchantSubmissionListRelationFilter
+  offers?: Prisma.OfferListRelationFilter
+  offerRevisions?: Prisma.OfferRevisionListRelationFilter
 }, "id" | "nameAr">
 
 export type BusinessCategoryOrderByWithAggregationInput = {
@@ -239,6 +245,8 @@ export type BusinessCategoryCreateInput = {
   updatedAt?: Date | string
   merchantProfiles?: Prisma.MerchantProfileCreateNestedManyWithoutBusinessCategoryInput
   merchantSubmissions?: Prisma.MerchantSubmissionCreateNestedManyWithoutBusinessCategoryInput
+  offers?: Prisma.OfferCreateNestedManyWithoutBusinessCategoryInput
+  offerRevisions?: Prisma.OfferRevisionCreateNestedManyWithoutBusinessCategoryInput
 }
 
 export type BusinessCategoryUncheckedCreateInput = {
@@ -249,6 +257,8 @@ export type BusinessCategoryUncheckedCreateInput = {
   updatedAt?: Date | string
   merchantProfiles?: Prisma.MerchantProfileUncheckedCreateNestedManyWithoutBusinessCategoryInput
   merchantSubmissions?: Prisma.MerchantSubmissionUncheckedCreateNestedManyWithoutBusinessCategoryInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutBusinessCategoryInput
+  offerRevisions?: Prisma.OfferRevisionUncheckedCreateNestedManyWithoutBusinessCategoryInput
 }
 
 export type BusinessCategoryUpdateInput = {
@@ -259,6 +269,8 @@ export type BusinessCategoryUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   merchantProfiles?: Prisma.MerchantProfileUpdateManyWithoutBusinessCategoryNestedInput
   merchantSubmissions?: Prisma.MerchantSubmissionUpdateManyWithoutBusinessCategoryNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutBusinessCategoryNestedInput
+  offerRevisions?: Prisma.OfferRevisionUpdateManyWithoutBusinessCategoryNestedInput
 }
 
 export type BusinessCategoryUncheckedUpdateInput = {
@@ -269,6 +281,8 @@ export type BusinessCategoryUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   merchantProfiles?: Prisma.MerchantProfileUncheckedUpdateManyWithoutBusinessCategoryNestedInput
   merchantSubmissions?: Prisma.MerchantSubmissionUncheckedUpdateManyWithoutBusinessCategoryNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutBusinessCategoryNestedInput
+  offerRevisions?: Prisma.OfferRevisionUncheckedUpdateManyWithoutBusinessCategoryNestedInput
 }
 
 export type BusinessCategoryCreateManyInput = {
@@ -324,6 +338,11 @@ export type BusinessCategoryMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
+export type BusinessCategoryScalarRelationFilter = {
+  is?: Prisma.BusinessCategoryWhereInput
+  isNot?: Prisma.BusinessCategoryWhereInput
+}
+
 export type BusinessCategoryCreateNestedOneWithoutMerchantProfilesInput = {
   create?: Prisma.XOR<Prisma.BusinessCategoryCreateWithoutMerchantProfilesInput, Prisma.BusinessCategoryUncheckedCreateWithoutMerchantProfilesInput>
   connectOrCreate?: Prisma.BusinessCategoryCreateOrConnectWithoutMerchantProfilesInput
@@ -360,6 +379,34 @@ export type BoolFieldUpdateOperationsInput = {
   set?: boolean
 }
 
+export type BusinessCategoryCreateNestedOneWithoutOffersInput = {
+  create?: Prisma.XOR<Prisma.BusinessCategoryCreateWithoutOffersInput, Prisma.BusinessCategoryUncheckedCreateWithoutOffersInput>
+  connectOrCreate?: Prisma.BusinessCategoryCreateOrConnectWithoutOffersInput
+  connect?: Prisma.BusinessCategoryWhereUniqueInput
+}
+
+export type BusinessCategoryUpdateOneRequiredWithoutOffersNestedInput = {
+  create?: Prisma.XOR<Prisma.BusinessCategoryCreateWithoutOffersInput, Prisma.BusinessCategoryUncheckedCreateWithoutOffersInput>
+  connectOrCreate?: Prisma.BusinessCategoryCreateOrConnectWithoutOffersInput
+  upsert?: Prisma.BusinessCategoryUpsertWithoutOffersInput
+  connect?: Prisma.BusinessCategoryWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BusinessCategoryUpdateToOneWithWhereWithoutOffersInput, Prisma.BusinessCategoryUpdateWithoutOffersInput>, Prisma.BusinessCategoryUncheckedUpdateWithoutOffersInput>
+}
+
+export type BusinessCategoryCreateNestedOneWithoutOfferRevisionsInput = {
+  create?: Prisma.XOR<Prisma.BusinessCategoryCreateWithoutOfferRevisionsInput, Prisma.BusinessCategoryUncheckedCreateWithoutOfferRevisionsInput>
+  connectOrCreate?: Prisma.BusinessCategoryCreateOrConnectWithoutOfferRevisionsInput
+  connect?: Prisma.BusinessCategoryWhereUniqueInput
+}
+
+export type BusinessCategoryUpdateOneRequiredWithoutOfferRevisionsNestedInput = {
+  create?: Prisma.XOR<Prisma.BusinessCategoryCreateWithoutOfferRevisionsInput, Prisma.BusinessCategoryUncheckedCreateWithoutOfferRevisionsInput>
+  connectOrCreate?: Prisma.BusinessCategoryCreateOrConnectWithoutOfferRevisionsInput
+  upsert?: Prisma.BusinessCategoryUpsertWithoutOfferRevisionsInput
+  connect?: Prisma.BusinessCategoryWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BusinessCategoryUpdateToOneWithWhereWithoutOfferRevisionsInput, Prisma.BusinessCategoryUpdateWithoutOfferRevisionsInput>, Prisma.BusinessCategoryUncheckedUpdateWithoutOfferRevisionsInput>
+}
+
 export type BusinessCategoryCreateWithoutMerchantProfilesInput = {
   id?: string
   nameAr: string
@@ -367,6 +414,8 @@ export type BusinessCategoryCreateWithoutMerchantProfilesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   merchantSubmissions?: Prisma.MerchantSubmissionCreateNestedManyWithoutBusinessCategoryInput
+  offers?: Prisma.OfferCreateNestedManyWithoutBusinessCategoryInput
+  offerRevisions?: Prisma.OfferRevisionCreateNestedManyWithoutBusinessCategoryInput
 }
 
 export type BusinessCategoryUncheckedCreateWithoutMerchantProfilesInput = {
@@ -376,6 +425,8 @@ export type BusinessCategoryUncheckedCreateWithoutMerchantProfilesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   merchantSubmissions?: Prisma.MerchantSubmissionUncheckedCreateNestedManyWithoutBusinessCategoryInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutBusinessCategoryInput
+  offerRevisions?: Prisma.OfferRevisionUncheckedCreateNestedManyWithoutBusinessCategoryInput
 }
 
 export type BusinessCategoryCreateOrConnectWithoutMerchantProfilesInput = {
@@ -401,6 +452,8 @@ export type BusinessCategoryUpdateWithoutMerchantProfilesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   merchantSubmissions?: Prisma.MerchantSubmissionUpdateManyWithoutBusinessCategoryNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutBusinessCategoryNestedInput
+  offerRevisions?: Prisma.OfferRevisionUpdateManyWithoutBusinessCategoryNestedInput
 }
 
 export type BusinessCategoryUncheckedUpdateWithoutMerchantProfilesInput = {
@@ -410,6 +463,8 @@ export type BusinessCategoryUncheckedUpdateWithoutMerchantProfilesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   merchantSubmissions?: Prisma.MerchantSubmissionUncheckedUpdateManyWithoutBusinessCategoryNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutBusinessCategoryNestedInput
+  offerRevisions?: Prisma.OfferRevisionUncheckedUpdateManyWithoutBusinessCategoryNestedInput
 }
 
 export type BusinessCategoryCreateWithoutMerchantSubmissionsInput = {
@@ -419,6 +474,8 @@ export type BusinessCategoryCreateWithoutMerchantSubmissionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   merchantProfiles?: Prisma.MerchantProfileCreateNestedManyWithoutBusinessCategoryInput
+  offers?: Prisma.OfferCreateNestedManyWithoutBusinessCategoryInput
+  offerRevisions?: Prisma.OfferRevisionCreateNestedManyWithoutBusinessCategoryInput
 }
 
 export type BusinessCategoryUncheckedCreateWithoutMerchantSubmissionsInput = {
@@ -428,6 +485,8 @@ export type BusinessCategoryUncheckedCreateWithoutMerchantSubmissionsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   merchantProfiles?: Prisma.MerchantProfileUncheckedCreateNestedManyWithoutBusinessCategoryInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutBusinessCategoryInput
+  offerRevisions?: Prisma.OfferRevisionUncheckedCreateNestedManyWithoutBusinessCategoryInput
 }
 
 export type BusinessCategoryCreateOrConnectWithoutMerchantSubmissionsInput = {
@@ -453,6 +512,8 @@ export type BusinessCategoryUpdateWithoutMerchantSubmissionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   merchantProfiles?: Prisma.MerchantProfileUpdateManyWithoutBusinessCategoryNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutBusinessCategoryNestedInput
+  offerRevisions?: Prisma.OfferRevisionUpdateManyWithoutBusinessCategoryNestedInput
 }
 
 export type BusinessCategoryUncheckedUpdateWithoutMerchantSubmissionsInput = {
@@ -462,6 +523,128 @@ export type BusinessCategoryUncheckedUpdateWithoutMerchantSubmissionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   merchantProfiles?: Prisma.MerchantProfileUncheckedUpdateManyWithoutBusinessCategoryNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutBusinessCategoryNestedInput
+  offerRevisions?: Prisma.OfferRevisionUncheckedUpdateManyWithoutBusinessCategoryNestedInput
+}
+
+export type BusinessCategoryCreateWithoutOffersInput = {
+  id?: string
+  nameAr: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  merchantProfiles?: Prisma.MerchantProfileCreateNestedManyWithoutBusinessCategoryInput
+  merchantSubmissions?: Prisma.MerchantSubmissionCreateNestedManyWithoutBusinessCategoryInput
+  offerRevisions?: Prisma.OfferRevisionCreateNestedManyWithoutBusinessCategoryInput
+}
+
+export type BusinessCategoryUncheckedCreateWithoutOffersInput = {
+  id?: string
+  nameAr: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  merchantProfiles?: Prisma.MerchantProfileUncheckedCreateNestedManyWithoutBusinessCategoryInput
+  merchantSubmissions?: Prisma.MerchantSubmissionUncheckedCreateNestedManyWithoutBusinessCategoryInput
+  offerRevisions?: Prisma.OfferRevisionUncheckedCreateNestedManyWithoutBusinessCategoryInput
+}
+
+export type BusinessCategoryCreateOrConnectWithoutOffersInput = {
+  where: Prisma.BusinessCategoryWhereUniqueInput
+  create: Prisma.XOR<Prisma.BusinessCategoryCreateWithoutOffersInput, Prisma.BusinessCategoryUncheckedCreateWithoutOffersInput>
+}
+
+export type BusinessCategoryUpsertWithoutOffersInput = {
+  update: Prisma.XOR<Prisma.BusinessCategoryUpdateWithoutOffersInput, Prisma.BusinessCategoryUncheckedUpdateWithoutOffersInput>
+  create: Prisma.XOR<Prisma.BusinessCategoryCreateWithoutOffersInput, Prisma.BusinessCategoryUncheckedCreateWithoutOffersInput>
+  where?: Prisma.BusinessCategoryWhereInput
+}
+
+export type BusinessCategoryUpdateToOneWithWhereWithoutOffersInput = {
+  where?: Prisma.BusinessCategoryWhereInput
+  data: Prisma.XOR<Prisma.BusinessCategoryUpdateWithoutOffersInput, Prisma.BusinessCategoryUncheckedUpdateWithoutOffersInput>
+}
+
+export type BusinessCategoryUpdateWithoutOffersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nameAr?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  merchantProfiles?: Prisma.MerchantProfileUpdateManyWithoutBusinessCategoryNestedInput
+  merchantSubmissions?: Prisma.MerchantSubmissionUpdateManyWithoutBusinessCategoryNestedInput
+  offerRevisions?: Prisma.OfferRevisionUpdateManyWithoutBusinessCategoryNestedInput
+}
+
+export type BusinessCategoryUncheckedUpdateWithoutOffersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nameAr?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  merchantProfiles?: Prisma.MerchantProfileUncheckedUpdateManyWithoutBusinessCategoryNestedInput
+  merchantSubmissions?: Prisma.MerchantSubmissionUncheckedUpdateManyWithoutBusinessCategoryNestedInput
+  offerRevisions?: Prisma.OfferRevisionUncheckedUpdateManyWithoutBusinessCategoryNestedInput
+}
+
+export type BusinessCategoryCreateWithoutOfferRevisionsInput = {
+  id?: string
+  nameAr: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  merchantProfiles?: Prisma.MerchantProfileCreateNestedManyWithoutBusinessCategoryInput
+  merchantSubmissions?: Prisma.MerchantSubmissionCreateNestedManyWithoutBusinessCategoryInput
+  offers?: Prisma.OfferCreateNestedManyWithoutBusinessCategoryInput
+}
+
+export type BusinessCategoryUncheckedCreateWithoutOfferRevisionsInput = {
+  id?: string
+  nameAr: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  merchantProfiles?: Prisma.MerchantProfileUncheckedCreateNestedManyWithoutBusinessCategoryInput
+  merchantSubmissions?: Prisma.MerchantSubmissionUncheckedCreateNestedManyWithoutBusinessCategoryInput
+  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutBusinessCategoryInput
+}
+
+export type BusinessCategoryCreateOrConnectWithoutOfferRevisionsInput = {
+  where: Prisma.BusinessCategoryWhereUniqueInput
+  create: Prisma.XOR<Prisma.BusinessCategoryCreateWithoutOfferRevisionsInput, Prisma.BusinessCategoryUncheckedCreateWithoutOfferRevisionsInput>
+}
+
+export type BusinessCategoryUpsertWithoutOfferRevisionsInput = {
+  update: Prisma.XOR<Prisma.BusinessCategoryUpdateWithoutOfferRevisionsInput, Prisma.BusinessCategoryUncheckedUpdateWithoutOfferRevisionsInput>
+  create: Prisma.XOR<Prisma.BusinessCategoryCreateWithoutOfferRevisionsInput, Prisma.BusinessCategoryUncheckedCreateWithoutOfferRevisionsInput>
+  where?: Prisma.BusinessCategoryWhereInput
+}
+
+export type BusinessCategoryUpdateToOneWithWhereWithoutOfferRevisionsInput = {
+  where?: Prisma.BusinessCategoryWhereInput
+  data: Prisma.XOR<Prisma.BusinessCategoryUpdateWithoutOfferRevisionsInput, Prisma.BusinessCategoryUncheckedUpdateWithoutOfferRevisionsInput>
+}
+
+export type BusinessCategoryUpdateWithoutOfferRevisionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nameAr?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  merchantProfiles?: Prisma.MerchantProfileUpdateManyWithoutBusinessCategoryNestedInput
+  merchantSubmissions?: Prisma.MerchantSubmissionUpdateManyWithoutBusinessCategoryNestedInput
+  offers?: Prisma.OfferUpdateManyWithoutBusinessCategoryNestedInput
+}
+
+export type BusinessCategoryUncheckedUpdateWithoutOfferRevisionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nameAr?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  merchantProfiles?: Prisma.MerchantProfileUncheckedUpdateManyWithoutBusinessCategoryNestedInput
+  merchantSubmissions?: Prisma.MerchantSubmissionUncheckedUpdateManyWithoutBusinessCategoryNestedInput
+  offers?: Prisma.OfferUncheckedUpdateManyWithoutBusinessCategoryNestedInput
 }
 
 
@@ -472,11 +655,15 @@ export type BusinessCategoryUncheckedUpdateWithoutMerchantSubmissionsInput = {
 export type BusinessCategoryCountOutputType = {
   merchantProfiles: number
   merchantSubmissions: number
+  offers: number
+  offerRevisions: number
 }
 
 export type BusinessCategoryCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   merchantProfiles?: boolean | BusinessCategoryCountOutputTypeCountMerchantProfilesArgs
   merchantSubmissions?: boolean | BusinessCategoryCountOutputTypeCountMerchantSubmissionsArgs
+  offers?: boolean | BusinessCategoryCountOutputTypeCountOffersArgs
+  offerRevisions?: boolean | BusinessCategoryCountOutputTypeCountOfferRevisionsArgs
 }
 
 /**
@@ -503,6 +690,20 @@ export type BusinessCategoryCountOutputTypeCountMerchantSubmissionsArgs<ExtArgs 
   where?: Prisma.MerchantSubmissionWhereInput
 }
 
+/**
+ * BusinessCategoryCountOutputType without action
+ */
+export type BusinessCategoryCountOutputTypeCountOffersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OfferWhereInput
+}
+
+/**
+ * BusinessCategoryCountOutputType without action
+ */
+export type BusinessCategoryCountOutputTypeCountOfferRevisionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OfferRevisionWhereInput
+}
+
 
 export type BusinessCategorySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -512,6 +713,8 @@ export type BusinessCategorySelect<ExtArgs extends runtime.Types.Extensions.Inte
   updatedAt?: boolean
   merchantProfiles?: boolean | Prisma.BusinessCategory$merchantProfilesArgs<ExtArgs>
   merchantSubmissions?: boolean | Prisma.BusinessCategory$merchantSubmissionsArgs<ExtArgs>
+  offers?: boolean | Prisma.BusinessCategory$offersArgs<ExtArgs>
+  offerRevisions?: boolean | Prisma.BusinessCategory$offerRevisionsArgs<ExtArgs>
   _count?: boolean | Prisma.BusinessCategoryCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["businessCategory"]>
 
@@ -543,6 +746,8 @@ export type BusinessCategoryOmit<ExtArgs extends runtime.Types.Extensions.Intern
 export type BusinessCategoryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   merchantProfiles?: boolean | Prisma.BusinessCategory$merchantProfilesArgs<ExtArgs>
   merchantSubmissions?: boolean | Prisma.BusinessCategory$merchantSubmissionsArgs<ExtArgs>
+  offers?: boolean | Prisma.BusinessCategory$offersArgs<ExtArgs>
+  offerRevisions?: boolean | Prisma.BusinessCategory$offerRevisionsArgs<ExtArgs>
   _count?: boolean | Prisma.BusinessCategoryCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type BusinessCategoryIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -553,6 +758,8 @@ export type $BusinessCategoryPayload<ExtArgs extends runtime.Types.Extensions.In
   objects: {
     merchantProfiles: Prisma.$MerchantProfilePayload<ExtArgs>[]
     merchantSubmissions: Prisma.$MerchantSubmissionPayload<ExtArgs>[]
+    offers: Prisma.$OfferPayload<ExtArgs>[]
+    offerRevisions: Prisma.$OfferRevisionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -956,6 +1163,8 @@ export interface Prisma__BusinessCategoryClient<T, Null = never, ExtArgs extends
   readonly [Symbol.toStringTag]: "PrismaPromise"
   merchantProfiles<T extends Prisma.BusinessCategory$merchantProfilesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BusinessCategory$merchantProfilesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MerchantProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   merchantSubmissions<T extends Prisma.BusinessCategory$merchantSubmissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BusinessCategory$merchantSubmissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MerchantSubmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  offers<T extends Prisma.BusinessCategory$offersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BusinessCategory$offersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OfferPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  offerRevisions<T extends Prisma.BusinessCategory$offerRevisionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.BusinessCategory$offerRevisionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OfferRevisionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1428,6 +1637,54 @@ export type BusinessCategory$merchantSubmissionsArgs<ExtArgs extends runtime.Typ
   take?: number
   skip?: number
   distinct?: Prisma.MerchantSubmissionScalarFieldEnum | Prisma.MerchantSubmissionScalarFieldEnum[]
+}
+
+/**
+ * BusinessCategory.offers
+ */
+export type BusinessCategory$offersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Offer
+   */
+  select?: Prisma.OfferSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Offer
+   */
+  omit?: Prisma.OfferOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OfferInclude<ExtArgs> | null
+  where?: Prisma.OfferWhereInput
+  orderBy?: Prisma.OfferOrderByWithRelationInput | Prisma.OfferOrderByWithRelationInput[]
+  cursor?: Prisma.OfferWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OfferScalarFieldEnum | Prisma.OfferScalarFieldEnum[]
+}
+
+/**
+ * BusinessCategory.offerRevisions
+ */
+export type BusinessCategory$offerRevisionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OfferRevision
+   */
+  select?: Prisma.OfferRevisionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OfferRevision
+   */
+  omit?: Prisma.OfferRevisionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OfferRevisionInclude<ExtArgs> | null
+  where?: Prisma.OfferRevisionWhereInput
+  orderBy?: Prisma.OfferRevisionOrderByWithRelationInput | Prisma.OfferRevisionOrderByWithRelationInput[]
+  cursor?: Prisma.OfferRevisionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OfferRevisionScalarFieldEnum | Prisma.OfferRevisionScalarFieldEnum[]
 }
 
 /**

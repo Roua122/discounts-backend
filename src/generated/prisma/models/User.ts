@@ -205,6 +205,8 @@ export type UserWhereInput = {
   merchantProfile?: Prisma.XOR<Prisma.MerchantProfileNullableScalarRelationFilter, Prisma.MerchantProfileWhereInput> | null
   mediaAssets?: Prisma.MediaAssetListRelationFilter
   reviewedMerchantDecisions?: Prisma.MerchantReviewListRelationFilter
+  stoppedOffers?: Prisma.OfferListRelationFilter
+  reviewedOfferDecisions?: Prisma.OfferReviewListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -222,6 +224,8 @@ export type UserOrderByWithRelationInput = {
   merchantProfile?: Prisma.MerchantProfileOrderByWithRelationInput
   mediaAssets?: Prisma.MediaAssetOrderByRelationAggregateInput
   reviewedMerchantDecisions?: Prisma.MerchantReviewOrderByRelationAggregateInput
+  stoppedOffers?: Prisma.OfferOrderByRelationAggregateInput
+  reviewedOfferDecisions?: Prisma.OfferReviewOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -242,6 +246,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   merchantProfile?: Prisma.XOR<Prisma.MerchantProfileNullableScalarRelationFilter, Prisma.MerchantProfileWhereInput> | null
   mediaAssets?: Prisma.MediaAssetListRelationFilter
   reviewedMerchantDecisions?: Prisma.MerchantReviewListRelationFilter
+  stoppedOffers?: Prisma.OfferListRelationFilter
+  reviewedOfferDecisions?: Prisma.OfferReviewListRelationFilter
 }, "id" | "emailNormalized">
 
 export type UserOrderByWithAggregationInput = {
@@ -285,6 +291,8 @@ export type UserCreateInput = {
   merchantProfile?: Prisma.MerchantProfileCreateNestedOneWithoutUserInput
   mediaAssets?: Prisma.MediaAssetCreateNestedManyWithoutOwnerUserInput
   reviewedMerchantDecisions?: Prisma.MerchantReviewCreateNestedManyWithoutReviewerUserInput
+  stoppedOffers?: Prisma.OfferCreateNestedManyWithoutStoppedByUserInput
+  reviewedOfferDecisions?: Prisma.OfferReviewCreateNestedManyWithoutReviewerUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -302,6 +310,8 @@ export type UserUncheckedCreateInput = {
   merchantProfile?: Prisma.MerchantProfileUncheckedCreateNestedOneWithoutUserInput
   mediaAssets?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutOwnerUserInput
   reviewedMerchantDecisions?: Prisma.MerchantReviewUncheckedCreateNestedManyWithoutReviewerUserInput
+  stoppedOffers?: Prisma.OfferUncheckedCreateNestedManyWithoutStoppedByUserInput
+  reviewedOfferDecisions?: Prisma.OfferReviewUncheckedCreateNestedManyWithoutReviewerUserInput
 }
 
 export type UserUpdateInput = {
@@ -319,6 +329,8 @@ export type UserUpdateInput = {
   merchantProfile?: Prisma.MerchantProfileUpdateOneWithoutUserNestedInput
   mediaAssets?: Prisma.MediaAssetUpdateManyWithoutOwnerUserNestedInput
   reviewedMerchantDecisions?: Prisma.MerchantReviewUpdateManyWithoutReviewerUserNestedInput
+  stoppedOffers?: Prisma.OfferUpdateManyWithoutStoppedByUserNestedInput
+  reviewedOfferDecisions?: Prisma.OfferReviewUpdateManyWithoutReviewerUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -336,6 +348,8 @@ export type UserUncheckedUpdateInput = {
   merchantProfile?: Prisma.MerchantProfileUncheckedUpdateOneWithoutUserNestedInput
   mediaAssets?: Prisma.MediaAssetUncheckedUpdateManyWithoutOwnerUserNestedInput
   reviewedMerchantDecisions?: Prisma.MerchantReviewUncheckedUpdateManyWithoutReviewerUserNestedInput
+  stoppedOffers?: Prisma.OfferUncheckedUpdateManyWithoutStoppedByUserNestedInput
+  reviewedOfferDecisions?: Prisma.OfferReviewUncheckedUpdateManyWithoutReviewerUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -524,6 +538,36 @@ export type UserUpdateOneRequiredWithoutMediaAssetsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMediaAssetsInput, Prisma.UserUpdateWithoutMediaAssetsInput>, Prisma.UserUncheckedUpdateWithoutMediaAssetsInput>
 }
 
+export type UserCreateNestedOneWithoutStoppedOffersInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutStoppedOffersInput, Prisma.UserUncheckedCreateWithoutStoppedOffersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutStoppedOffersInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutStoppedOffersNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutStoppedOffersInput, Prisma.UserUncheckedCreateWithoutStoppedOffersInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutStoppedOffersInput
+  upsert?: Prisma.UserUpsertWithoutStoppedOffersInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutStoppedOffersInput, Prisma.UserUpdateWithoutStoppedOffersInput>, Prisma.UserUncheckedUpdateWithoutStoppedOffersInput>
+}
+
+export type UserCreateNestedOneWithoutReviewedOfferDecisionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReviewedOfferDecisionsInput, Prisma.UserUncheckedCreateWithoutReviewedOfferDecisionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReviewedOfferDecisionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutReviewedOfferDecisionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReviewedOfferDecisionsInput, Prisma.UserUncheckedCreateWithoutReviewedOfferDecisionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReviewedOfferDecisionsInput
+  upsert?: Prisma.UserUpsertWithoutReviewedOfferDecisionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReviewedOfferDecisionsInput, Prisma.UserUpdateWithoutReviewedOfferDecisionsInput>, Prisma.UserUncheckedUpdateWithoutReviewedOfferDecisionsInput>
+}
+
 export type UserCreateWithoutProfileInput = {
   id?: string
   email: string
@@ -538,6 +582,8 @@ export type UserCreateWithoutProfileInput = {
   merchantProfile?: Prisma.MerchantProfileCreateNestedOneWithoutUserInput
   mediaAssets?: Prisma.MediaAssetCreateNestedManyWithoutOwnerUserInput
   reviewedMerchantDecisions?: Prisma.MerchantReviewCreateNestedManyWithoutReviewerUserInput
+  stoppedOffers?: Prisma.OfferCreateNestedManyWithoutStoppedByUserInput
+  reviewedOfferDecisions?: Prisma.OfferReviewCreateNestedManyWithoutReviewerUserInput
 }
 
 export type UserUncheckedCreateWithoutProfileInput = {
@@ -554,6 +600,8 @@ export type UserUncheckedCreateWithoutProfileInput = {
   merchantProfile?: Prisma.MerchantProfileUncheckedCreateNestedOneWithoutUserInput
   mediaAssets?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutOwnerUserInput
   reviewedMerchantDecisions?: Prisma.MerchantReviewUncheckedCreateNestedManyWithoutReviewerUserInput
+  stoppedOffers?: Prisma.OfferUncheckedCreateNestedManyWithoutStoppedByUserInput
+  reviewedOfferDecisions?: Prisma.OfferReviewUncheckedCreateNestedManyWithoutReviewerUserInput
 }
 
 export type UserCreateOrConnectWithoutProfileInput = {
@@ -586,6 +634,8 @@ export type UserUpdateWithoutProfileInput = {
   merchantProfile?: Prisma.MerchantProfileUpdateOneWithoutUserNestedInput
   mediaAssets?: Prisma.MediaAssetUpdateManyWithoutOwnerUserNestedInput
   reviewedMerchantDecisions?: Prisma.MerchantReviewUpdateManyWithoutReviewerUserNestedInput
+  stoppedOffers?: Prisma.OfferUpdateManyWithoutStoppedByUserNestedInput
+  reviewedOfferDecisions?: Prisma.OfferReviewUpdateManyWithoutReviewerUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProfileInput = {
@@ -602,6 +652,8 @@ export type UserUncheckedUpdateWithoutProfileInput = {
   merchantProfile?: Prisma.MerchantProfileUncheckedUpdateOneWithoutUserNestedInput
   mediaAssets?: Prisma.MediaAssetUncheckedUpdateManyWithoutOwnerUserNestedInput
   reviewedMerchantDecisions?: Prisma.MerchantReviewUncheckedUpdateManyWithoutReviewerUserNestedInput
+  stoppedOffers?: Prisma.OfferUncheckedUpdateManyWithoutStoppedByUserNestedInput
+  reviewedOfferDecisions?: Prisma.OfferReviewUncheckedUpdateManyWithoutReviewerUserNestedInput
 }
 
 export type UserCreateWithoutIdentitiesInput = {
@@ -618,6 +670,8 @@ export type UserCreateWithoutIdentitiesInput = {
   merchantProfile?: Prisma.MerchantProfileCreateNestedOneWithoutUserInput
   mediaAssets?: Prisma.MediaAssetCreateNestedManyWithoutOwnerUserInput
   reviewedMerchantDecisions?: Prisma.MerchantReviewCreateNestedManyWithoutReviewerUserInput
+  stoppedOffers?: Prisma.OfferCreateNestedManyWithoutStoppedByUserInput
+  reviewedOfferDecisions?: Prisma.OfferReviewCreateNestedManyWithoutReviewerUserInput
 }
 
 export type UserUncheckedCreateWithoutIdentitiesInput = {
@@ -634,6 +688,8 @@ export type UserUncheckedCreateWithoutIdentitiesInput = {
   merchantProfile?: Prisma.MerchantProfileUncheckedCreateNestedOneWithoutUserInput
   mediaAssets?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutOwnerUserInput
   reviewedMerchantDecisions?: Prisma.MerchantReviewUncheckedCreateNestedManyWithoutReviewerUserInput
+  stoppedOffers?: Prisma.OfferUncheckedCreateNestedManyWithoutStoppedByUserInput
+  reviewedOfferDecisions?: Prisma.OfferReviewUncheckedCreateNestedManyWithoutReviewerUserInput
 }
 
 export type UserCreateOrConnectWithoutIdentitiesInput = {
@@ -666,6 +722,8 @@ export type UserUpdateWithoutIdentitiesInput = {
   merchantProfile?: Prisma.MerchantProfileUpdateOneWithoutUserNestedInput
   mediaAssets?: Prisma.MediaAssetUpdateManyWithoutOwnerUserNestedInput
   reviewedMerchantDecisions?: Prisma.MerchantReviewUpdateManyWithoutReviewerUserNestedInput
+  stoppedOffers?: Prisma.OfferUpdateManyWithoutStoppedByUserNestedInput
+  reviewedOfferDecisions?: Prisma.OfferReviewUpdateManyWithoutReviewerUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutIdentitiesInput = {
@@ -682,6 +740,8 @@ export type UserUncheckedUpdateWithoutIdentitiesInput = {
   merchantProfile?: Prisma.MerchantProfileUncheckedUpdateOneWithoutUserNestedInput
   mediaAssets?: Prisma.MediaAssetUncheckedUpdateManyWithoutOwnerUserNestedInput
   reviewedMerchantDecisions?: Prisma.MerchantReviewUncheckedUpdateManyWithoutReviewerUserNestedInput
+  stoppedOffers?: Prisma.OfferUncheckedUpdateManyWithoutStoppedByUserNestedInput
+  reviewedOfferDecisions?: Prisma.OfferReviewUncheckedUpdateManyWithoutReviewerUserNestedInput
 }
 
 export type UserCreateWithoutAuthChallengesInput = {
@@ -698,6 +758,8 @@ export type UserCreateWithoutAuthChallengesInput = {
   merchantProfile?: Prisma.MerchantProfileCreateNestedOneWithoutUserInput
   mediaAssets?: Prisma.MediaAssetCreateNestedManyWithoutOwnerUserInput
   reviewedMerchantDecisions?: Prisma.MerchantReviewCreateNestedManyWithoutReviewerUserInput
+  stoppedOffers?: Prisma.OfferCreateNestedManyWithoutStoppedByUserInput
+  reviewedOfferDecisions?: Prisma.OfferReviewCreateNestedManyWithoutReviewerUserInput
 }
 
 export type UserUncheckedCreateWithoutAuthChallengesInput = {
@@ -714,6 +776,8 @@ export type UserUncheckedCreateWithoutAuthChallengesInput = {
   merchantProfile?: Prisma.MerchantProfileUncheckedCreateNestedOneWithoutUserInput
   mediaAssets?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutOwnerUserInput
   reviewedMerchantDecisions?: Prisma.MerchantReviewUncheckedCreateNestedManyWithoutReviewerUserInput
+  stoppedOffers?: Prisma.OfferUncheckedCreateNestedManyWithoutStoppedByUserInput
+  reviewedOfferDecisions?: Prisma.OfferReviewUncheckedCreateNestedManyWithoutReviewerUserInput
 }
 
 export type UserCreateOrConnectWithoutAuthChallengesInput = {
@@ -746,6 +810,8 @@ export type UserUpdateWithoutAuthChallengesInput = {
   merchantProfile?: Prisma.MerchantProfileUpdateOneWithoutUserNestedInput
   mediaAssets?: Prisma.MediaAssetUpdateManyWithoutOwnerUserNestedInput
   reviewedMerchantDecisions?: Prisma.MerchantReviewUpdateManyWithoutReviewerUserNestedInput
+  stoppedOffers?: Prisma.OfferUpdateManyWithoutStoppedByUserNestedInput
+  reviewedOfferDecisions?: Prisma.OfferReviewUpdateManyWithoutReviewerUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuthChallengesInput = {
@@ -762,6 +828,8 @@ export type UserUncheckedUpdateWithoutAuthChallengesInput = {
   merchantProfile?: Prisma.MerchantProfileUncheckedUpdateOneWithoutUserNestedInput
   mediaAssets?: Prisma.MediaAssetUncheckedUpdateManyWithoutOwnerUserNestedInput
   reviewedMerchantDecisions?: Prisma.MerchantReviewUncheckedUpdateManyWithoutReviewerUserNestedInput
+  stoppedOffers?: Prisma.OfferUncheckedUpdateManyWithoutStoppedByUserNestedInput
+  reviewedOfferDecisions?: Prisma.OfferReviewUncheckedUpdateManyWithoutReviewerUserNestedInput
 }
 
 export type UserCreateWithoutUserRolesInput = {
@@ -778,6 +846,8 @@ export type UserCreateWithoutUserRolesInput = {
   merchantProfile?: Prisma.MerchantProfileCreateNestedOneWithoutUserInput
   mediaAssets?: Prisma.MediaAssetCreateNestedManyWithoutOwnerUserInput
   reviewedMerchantDecisions?: Prisma.MerchantReviewCreateNestedManyWithoutReviewerUserInput
+  stoppedOffers?: Prisma.OfferCreateNestedManyWithoutStoppedByUserInput
+  reviewedOfferDecisions?: Prisma.OfferReviewCreateNestedManyWithoutReviewerUserInput
 }
 
 export type UserUncheckedCreateWithoutUserRolesInput = {
@@ -794,6 +864,8 @@ export type UserUncheckedCreateWithoutUserRolesInput = {
   merchantProfile?: Prisma.MerchantProfileUncheckedCreateNestedOneWithoutUserInput
   mediaAssets?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutOwnerUserInput
   reviewedMerchantDecisions?: Prisma.MerchantReviewUncheckedCreateNestedManyWithoutReviewerUserInput
+  stoppedOffers?: Prisma.OfferUncheckedCreateNestedManyWithoutStoppedByUserInput
+  reviewedOfferDecisions?: Prisma.OfferReviewUncheckedCreateNestedManyWithoutReviewerUserInput
 }
 
 export type UserCreateOrConnectWithoutUserRolesInput = {
@@ -826,6 +898,8 @@ export type UserUpdateWithoutUserRolesInput = {
   merchantProfile?: Prisma.MerchantProfileUpdateOneWithoutUserNestedInput
   mediaAssets?: Prisma.MediaAssetUpdateManyWithoutOwnerUserNestedInput
   reviewedMerchantDecisions?: Prisma.MerchantReviewUpdateManyWithoutReviewerUserNestedInput
+  stoppedOffers?: Prisma.OfferUpdateManyWithoutStoppedByUserNestedInput
+  reviewedOfferDecisions?: Prisma.OfferReviewUpdateManyWithoutReviewerUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutUserRolesInput = {
@@ -842,6 +916,8 @@ export type UserUncheckedUpdateWithoutUserRolesInput = {
   merchantProfile?: Prisma.MerchantProfileUncheckedUpdateOneWithoutUserNestedInput
   mediaAssets?: Prisma.MediaAssetUncheckedUpdateManyWithoutOwnerUserNestedInput
   reviewedMerchantDecisions?: Prisma.MerchantReviewUncheckedUpdateManyWithoutReviewerUserNestedInput
+  stoppedOffers?: Prisma.OfferUncheckedUpdateManyWithoutStoppedByUserNestedInput
+  reviewedOfferDecisions?: Prisma.OfferReviewUncheckedUpdateManyWithoutReviewerUserNestedInput
 }
 
 export type UserCreateWithoutMerchantProfileInput = {
@@ -858,6 +934,8 @@ export type UserCreateWithoutMerchantProfileInput = {
   userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   mediaAssets?: Prisma.MediaAssetCreateNestedManyWithoutOwnerUserInput
   reviewedMerchantDecisions?: Prisma.MerchantReviewCreateNestedManyWithoutReviewerUserInput
+  stoppedOffers?: Prisma.OfferCreateNestedManyWithoutStoppedByUserInput
+  reviewedOfferDecisions?: Prisma.OfferReviewCreateNestedManyWithoutReviewerUserInput
 }
 
 export type UserUncheckedCreateWithoutMerchantProfileInput = {
@@ -874,6 +952,8 @@ export type UserUncheckedCreateWithoutMerchantProfileInput = {
   userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   mediaAssets?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutOwnerUserInput
   reviewedMerchantDecisions?: Prisma.MerchantReviewUncheckedCreateNestedManyWithoutReviewerUserInput
+  stoppedOffers?: Prisma.OfferUncheckedCreateNestedManyWithoutStoppedByUserInput
+  reviewedOfferDecisions?: Prisma.OfferReviewUncheckedCreateNestedManyWithoutReviewerUserInput
 }
 
 export type UserCreateOrConnectWithoutMerchantProfileInput = {
@@ -906,6 +986,8 @@ export type UserUpdateWithoutMerchantProfileInput = {
   userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   mediaAssets?: Prisma.MediaAssetUpdateManyWithoutOwnerUserNestedInput
   reviewedMerchantDecisions?: Prisma.MerchantReviewUpdateManyWithoutReviewerUserNestedInput
+  stoppedOffers?: Prisma.OfferUpdateManyWithoutStoppedByUserNestedInput
+  reviewedOfferDecisions?: Prisma.OfferReviewUpdateManyWithoutReviewerUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMerchantProfileInput = {
@@ -922,6 +1004,8 @@ export type UserUncheckedUpdateWithoutMerchantProfileInput = {
   userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   mediaAssets?: Prisma.MediaAssetUncheckedUpdateManyWithoutOwnerUserNestedInput
   reviewedMerchantDecisions?: Prisma.MerchantReviewUncheckedUpdateManyWithoutReviewerUserNestedInput
+  stoppedOffers?: Prisma.OfferUncheckedUpdateManyWithoutStoppedByUserNestedInput
+  reviewedOfferDecisions?: Prisma.OfferReviewUncheckedUpdateManyWithoutReviewerUserNestedInput
 }
 
 export type UserCreateWithoutReviewedMerchantDecisionsInput = {
@@ -938,6 +1022,8 @@ export type UserCreateWithoutReviewedMerchantDecisionsInput = {
   userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   merchantProfile?: Prisma.MerchantProfileCreateNestedOneWithoutUserInput
   mediaAssets?: Prisma.MediaAssetCreateNestedManyWithoutOwnerUserInput
+  stoppedOffers?: Prisma.OfferCreateNestedManyWithoutStoppedByUserInput
+  reviewedOfferDecisions?: Prisma.OfferReviewCreateNestedManyWithoutReviewerUserInput
 }
 
 export type UserUncheckedCreateWithoutReviewedMerchantDecisionsInput = {
@@ -954,6 +1040,8 @@ export type UserUncheckedCreateWithoutReviewedMerchantDecisionsInput = {
   userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   merchantProfile?: Prisma.MerchantProfileUncheckedCreateNestedOneWithoutUserInput
   mediaAssets?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutOwnerUserInput
+  stoppedOffers?: Prisma.OfferUncheckedCreateNestedManyWithoutStoppedByUserInput
+  reviewedOfferDecisions?: Prisma.OfferReviewUncheckedCreateNestedManyWithoutReviewerUserInput
 }
 
 export type UserCreateOrConnectWithoutReviewedMerchantDecisionsInput = {
@@ -986,6 +1074,8 @@ export type UserUpdateWithoutReviewedMerchantDecisionsInput = {
   userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   merchantProfile?: Prisma.MerchantProfileUpdateOneWithoutUserNestedInput
   mediaAssets?: Prisma.MediaAssetUpdateManyWithoutOwnerUserNestedInput
+  stoppedOffers?: Prisma.OfferUpdateManyWithoutStoppedByUserNestedInput
+  reviewedOfferDecisions?: Prisma.OfferReviewUpdateManyWithoutReviewerUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutReviewedMerchantDecisionsInput = {
@@ -1002,6 +1092,8 @@ export type UserUncheckedUpdateWithoutReviewedMerchantDecisionsInput = {
   userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   merchantProfile?: Prisma.MerchantProfileUncheckedUpdateOneWithoutUserNestedInput
   mediaAssets?: Prisma.MediaAssetUncheckedUpdateManyWithoutOwnerUserNestedInput
+  stoppedOffers?: Prisma.OfferUncheckedUpdateManyWithoutStoppedByUserNestedInput
+  reviewedOfferDecisions?: Prisma.OfferReviewUncheckedUpdateManyWithoutReviewerUserNestedInput
 }
 
 export type UserCreateWithoutMediaAssetsInput = {
@@ -1018,6 +1110,8 @@ export type UserCreateWithoutMediaAssetsInput = {
   userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
   merchantProfile?: Prisma.MerchantProfileCreateNestedOneWithoutUserInput
   reviewedMerchantDecisions?: Prisma.MerchantReviewCreateNestedManyWithoutReviewerUserInput
+  stoppedOffers?: Prisma.OfferCreateNestedManyWithoutStoppedByUserInput
+  reviewedOfferDecisions?: Prisma.OfferReviewCreateNestedManyWithoutReviewerUserInput
 }
 
 export type UserUncheckedCreateWithoutMediaAssetsInput = {
@@ -1034,6 +1128,8 @@ export type UserUncheckedCreateWithoutMediaAssetsInput = {
   userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
   merchantProfile?: Prisma.MerchantProfileUncheckedCreateNestedOneWithoutUserInput
   reviewedMerchantDecisions?: Prisma.MerchantReviewUncheckedCreateNestedManyWithoutReviewerUserInput
+  stoppedOffers?: Prisma.OfferUncheckedCreateNestedManyWithoutStoppedByUserInput
+  reviewedOfferDecisions?: Prisma.OfferReviewUncheckedCreateNestedManyWithoutReviewerUserInput
 }
 
 export type UserCreateOrConnectWithoutMediaAssetsInput = {
@@ -1066,6 +1162,8 @@ export type UserUpdateWithoutMediaAssetsInput = {
   userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
   merchantProfile?: Prisma.MerchantProfileUpdateOneWithoutUserNestedInput
   reviewedMerchantDecisions?: Prisma.MerchantReviewUpdateManyWithoutReviewerUserNestedInput
+  stoppedOffers?: Prisma.OfferUpdateManyWithoutStoppedByUserNestedInput
+  reviewedOfferDecisions?: Prisma.OfferReviewUpdateManyWithoutReviewerUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMediaAssetsInput = {
@@ -1082,6 +1180,184 @@ export type UserUncheckedUpdateWithoutMediaAssetsInput = {
   userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
   merchantProfile?: Prisma.MerchantProfileUncheckedUpdateOneWithoutUserNestedInput
   reviewedMerchantDecisions?: Prisma.MerchantReviewUncheckedUpdateManyWithoutReviewerUserNestedInput
+  stoppedOffers?: Prisma.OfferUncheckedUpdateManyWithoutStoppedByUserNestedInput
+  reviewedOfferDecisions?: Prisma.OfferReviewUncheckedUpdateManyWithoutReviewerUserNestedInput
+}
+
+export type UserCreateWithoutStoppedOffersInput = {
+  id?: string
+  email: string
+  emailNormalized: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.UserProfileCreateNestedOneWithoutUserInput
+  identities?: Prisma.AuthIdentityCreateNestedManyWithoutUserInput
+  authChallenges?: Prisma.AuthChallengeCreateNestedManyWithoutUserInput
+  userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  merchantProfile?: Prisma.MerchantProfileCreateNestedOneWithoutUserInput
+  mediaAssets?: Prisma.MediaAssetCreateNestedManyWithoutOwnerUserInput
+  reviewedMerchantDecisions?: Prisma.MerchantReviewCreateNestedManyWithoutReviewerUserInput
+  reviewedOfferDecisions?: Prisma.OfferReviewCreateNestedManyWithoutReviewerUserInput
+}
+
+export type UserUncheckedCreateWithoutStoppedOffersInput = {
+  id?: string
+  email: string
+  emailNormalized: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.UserProfileUncheckedCreateNestedOneWithoutUserInput
+  identities?: Prisma.AuthIdentityUncheckedCreateNestedManyWithoutUserInput
+  authChallenges?: Prisma.AuthChallengeUncheckedCreateNestedManyWithoutUserInput
+  userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  merchantProfile?: Prisma.MerchantProfileUncheckedCreateNestedOneWithoutUserInput
+  mediaAssets?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutOwnerUserInput
+  reviewedMerchantDecisions?: Prisma.MerchantReviewUncheckedCreateNestedManyWithoutReviewerUserInput
+  reviewedOfferDecisions?: Prisma.OfferReviewUncheckedCreateNestedManyWithoutReviewerUserInput
+}
+
+export type UserCreateOrConnectWithoutStoppedOffersInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutStoppedOffersInput, Prisma.UserUncheckedCreateWithoutStoppedOffersInput>
+}
+
+export type UserUpsertWithoutStoppedOffersInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutStoppedOffersInput, Prisma.UserUncheckedUpdateWithoutStoppedOffersInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutStoppedOffersInput, Prisma.UserUncheckedCreateWithoutStoppedOffersInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutStoppedOffersInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutStoppedOffersInput, Prisma.UserUncheckedUpdateWithoutStoppedOffersInput>
+}
+
+export type UserUpdateWithoutStoppedOffersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailNormalized?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.UserProfileUpdateOneWithoutUserNestedInput
+  identities?: Prisma.AuthIdentityUpdateManyWithoutUserNestedInput
+  authChallenges?: Prisma.AuthChallengeUpdateManyWithoutUserNestedInput
+  userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  merchantProfile?: Prisma.MerchantProfileUpdateOneWithoutUserNestedInput
+  mediaAssets?: Prisma.MediaAssetUpdateManyWithoutOwnerUserNestedInput
+  reviewedMerchantDecisions?: Prisma.MerchantReviewUpdateManyWithoutReviewerUserNestedInput
+  reviewedOfferDecisions?: Prisma.OfferReviewUpdateManyWithoutReviewerUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutStoppedOffersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailNormalized?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.UserProfileUncheckedUpdateOneWithoutUserNestedInput
+  identities?: Prisma.AuthIdentityUncheckedUpdateManyWithoutUserNestedInput
+  authChallenges?: Prisma.AuthChallengeUncheckedUpdateManyWithoutUserNestedInput
+  userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  merchantProfile?: Prisma.MerchantProfileUncheckedUpdateOneWithoutUserNestedInput
+  mediaAssets?: Prisma.MediaAssetUncheckedUpdateManyWithoutOwnerUserNestedInput
+  reviewedMerchantDecisions?: Prisma.MerchantReviewUncheckedUpdateManyWithoutReviewerUserNestedInput
+  reviewedOfferDecisions?: Prisma.OfferReviewUncheckedUpdateManyWithoutReviewerUserNestedInput
+}
+
+export type UserCreateWithoutReviewedOfferDecisionsInput = {
+  id?: string
+  email: string
+  emailNormalized: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.UserProfileCreateNestedOneWithoutUserInput
+  identities?: Prisma.AuthIdentityCreateNestedManyWithoutUserInput
+  authChallenges?: Prisma.AuthChallengeCreateNestedManyWithoutUserInput
+  userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  merchantProfile?: Prisma.MerchantProfileCreateNestedOneWithoutUserInput
+  mediaAssets?: Prisma.MediaAssetCreateNestedManyWithoutOwnerUserInput
+  reviewedMerchantDecisions?: Prisma.MerchantReviewCreateNestedManyWithoutReviewerUserInput
+  stoppedOffers?: Prisma.OfferCreateNestedManyWithoutStoppedByUserInput
+}
+
+export type UserUncheckedCreateWithoutReviewedOfferDecisionsInput = {
+  id?: string
+  email: string
+  emailNormalized: string
+  status?: $Enums.UserStatus
+  emailVerifiedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  profile?: Prisma.UserProfileUncheckedCreateNestedOneWithoutUserInput
+  identities?: Prisma.AuthIdentityUncheckedCreateNestedManyWithoutUserInput
+  authChallenges?: Prisma.AuthChallengeUncheckedCreateNestedManyWithoutUserInput
+  userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  merchantProfile?: Prisma.MerchantProfileUncheckedCreateNestedOneWithoutUserInput
+  mediaAssets?: Prisma.MediaAssetUncheckedCreateNestedManyWithoutOwnerUserInput
+  reviewedMerchantDecisions?: Prisma.MerchantReviewUncheckedCreateNestedManyWithoutReviewerUserInput
+  stoppedOffers?: Prisma.OfferUncheckedCreateNestedManyWithoutStoppedByUserInput
+}
+
+export type UserCreateOrConnectWithoutReviewedOfferDecisionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutReviewedOfferDecisionsInput, Prisma.UserUncheckedCreateWithoutReviewedOfferDecisionsInput>
+}
+
+export type UserUpsertWithoutReviewedOfferDecisionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutReviewedOfferDecisionsInput, Prisma.UserUncheckedUpdateWithoutReviewedOfferDecisionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutReviewedOfferDecisionsInput, Prisma.UserUncheckedCreateWithoutReviewedOfferDecisionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutReviewedOfferDecisionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutReviewedOfferDecisionsInput, Prisma.UserUncheckedUpdateWithoutReviewedOfferDecisionsInput>
+}
+
+export type UserUpdateWithoutReviewedOfferDecisionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailNormalized?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.UserProfileUpdateOneWithoutUserNestedInput
+  identities?: Prisma.AuthIdentityUpdateManyWithoutUserNestedInput
+  authChallenges?: Prisma.AuthChallengeUpdateManyWithoutUserNestedInput
+  userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  merchantProfile?: Prisma.MerchantProfileUpdateOneWithoutUserNestedInput
+  mediaAssets?: Prisma.MediaAssetUpdateManyWithoutOwnerUserNestedInput
+  reviewedMerchantDecisions?: Prisma.MerchantReviewUpdateManyWithoutReviewerUserNestedInput
+  stoppedOffers?: Prisma.OfferUpdateManyWithoutStoppedByUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutReviewedOfferDecisionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailNormalized?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  profile?: Prisma.UserProfileUncheckedUpdateOneWithoutUserNestedInput
+  identities?: Prisma.AuthIdentityUncheckedUpdateManyWithoutUserNestedInput
+  authChallenges?: Prisma.AuthChallengeUncheckedUpdateManyWithoutUserNestedInput
+  userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  merchantProfile?: Prisma.MerchantProfileUncheckedUpdateOneWithoutUserNestedInput
+  mediaAssets?: Prisma.MediaAssetUncheckedUpdateManyWithoutOwnerUserNestedInput
+  reviewedMerchantDecisions?: Prisma.MerchantReviewUncheckedUpdateManyWithoutReviewerUserNestedInput
+  stoppedOffers?: Prisma.OfferUncheckedUpdateManyWithoutStoppedByUserNestedInput
 }
 
 
@@ -1095,6 +1371,8 @@ export type UserCountOutputType = {
   userRoles: number
   mediaAssets: number
   reviewedMerchantDecisions: number
+  stoppedOffers: number
+  reviewedOfferDecisions: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1103,6 +1381,8 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   userRoles?: boolean | UserCountOutputTypeCountUserRolesArgs
   mediaAssets?: boolean | UserCountOutputTypeCountMediaAssetsArgs
   reviewedMerchantDecisions?: boolean | UserCountOutputTypeCountReviewedMerchantDecisionsArgs
+  stoppedOffers?: boolean | UserCountOutputTypeCountStoppedOffersArgs
+  reviewedOfferDecisions?: boolean | UserCountOutputTypeCountReviewedOfferDecisionsArgs
 }
 
 /**
@@ -1150,6 +1430,20 @@ export type UserCountOutputTypeCountReviewedMerchantDecisionsArgs<ExtArgs extend
   where?: Prisma.MerchantReviewWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountStoppedOffersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OfferWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountReviewedOfferDecisionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OfferReviewWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1166,6 +1460,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   merchantProfile?: boolean | Prisma.User$merchantProfileArgs<ExtArgs>
   mediaAssets?: boolean | Prisma.User$mediaAssetsArgs<ExtArgs>
   reviewedMerchantDecisions?: boolean | Prisma.User$reviewedMerchantDecisionsArgs<ExtArgs>
+  stoppedOffers?: boolean | Prisma.User$stoppedOffersArgs<ExtArgs>
+  reviewedOfferDecisions?: boolean | Prisma.User$reviewedOfferDecisionsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -1208,6 +1504,8 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   merchantProfile?: boolean | Prisma.User$merchantProfileArgs<ExtArgs>
   mediaAssets?: boolean | Prisma.User$mediaAssetsArgs<ExtArgs>
   reviewedMerchantDecisions?: boolean | Prisma.User$reviewedMerchantDecisionsArgs<ExtArgs>
+  stoppedOffers?: boolean | Prisma.User$stoppedOffersArgs<ExtArgs>
+  reviewedOfferDecisions?: boolean | Prisma.User$reviewedOfferDecisionsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1223,6 +1521,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     merchantProfile: Prisma.$MerchantProfilePayload<ExtArgs> | null
     mediaAssets: Prisma.$MediaAssetPayload<ExtArgs>[]
     reviewedMerchantDecisions: Prisma.$MerchantReviewPayload<ExtArgs>[]
+    stoppedOffers: Prisma.$OfferPayload<ExtArgs>[]
+    reviewedOfferDecisions: Prisma.$OfferReviewPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1633,6 +1933,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   merchantProfile<T extends Prisma.User$merchantProfileArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$merchantProfileArgs<ExtArgs>>): Prisma.Prisma__MerchantProfileClient<runtime.Types.Result.GetResult<Prisma.$MerchantProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   mediaAssets<T extends Prisma.User$mediaAssetsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$mediaAssetsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MediaAssetPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reviewedMerchantDecisions<T extends Prisma.User$reviewedMerchantDecisionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewedMerchantDecisionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MerchantReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  stoppedOffers<T extends Prisma.User$stoppedOffersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$stoppedOffersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OfferPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  reviewedOfferDecisions<T extends Prisma.User$reviewedOfferDecisionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$reviewedOfferDecisionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OfferReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2217,6 +2519,54 @@ export type User$reviewedMerchantDecisionsArgs<ExtArgs extends runtime.Types.Ext
   take?: number
   skip?: number
   distinct?: Prisma.MerchantReviewScalarFieldEnum | Prisma.MerchantReviewScalarFieldEnum[]
+}
+
+/**
+ * User.stoppedOffers
+ */
+export type User$stoppedOffersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Offer
+   */
+  select?: Prisma.OfferSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Offer
+   */
+  omit?: Prisma.OfferOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OfferInclude<ExtArgs> | null
+  where?: Prisma.OfferWhereInput
+  orderBy?: Prisma.OfferOrderByWithRelationInput | Prisma.OfferOrderByWithRelationInput[]
+  cursor?: Prisma.OfferWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OfferScalarFieldEnum | Prisma.OfferScalarFieldEnum[]
+}
+
+/**
+ * User.reviewedOfferDecisions
+ */
+export type User$reviewedOfferDecisionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OfferReview
+   */
+  select?: Prisma.OfferReviewSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OfferReview
+   */
+  omit?: Prisma.OfferReviewOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OfferReviewInclude<ExtArgs> | null
+  where?: Prisma.OfferReviewWhereInput
+  orderBy?: Prisma.OfferReviewOrderByWithRelationInput | Prisma.OfferReviewOrderByWithRelationInput[]
+  cursor?: Prisma.OfferReviewWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OfferReviewScalarFieldEnum | Prisma.OfferReviewScalarFieldEnum[]
 }
 
 /**

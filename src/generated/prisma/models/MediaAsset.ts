@@ -228,6 +228,8 @@ export type MediaAssetWhereInput = {
   userProfiles?: Prisma.UserProfileListRelationFilter
   merchantProfiles?: Prisma.MerchantProfileListRelationFilter
   merchantSubmissions?: Prisma.MerchantSubmissionListRelationFilter
+  offerImages?: Prisma.OfferImageListRelationFilter
+  offerRevisionImages?: Prisma.OfferRevisionImageListRelationFilter
 }
 
 export type MediaAssetOrderByWithRelationInput = {
@@ -241,6 +243,8 @@ export type MediaAssetOrderByWithRelationInput = {
   userProfiles?: Prisma.UserProfileOrderByRelationAggregateInput
   merchantProfiles?: Prisma.MerchantProfileOrderByRelationAggregateInput
   merchantSubmissions?: Prisma.MerchantSubmissionOrderByRelationAggregateInput
+  offerImages?: Prisma.OfferImageOrderByRelationAggregateInput
+  offerRevisionImages?: Prisma.OfferRevisionImageOrderByRelationAggregateInput
 }
 
 export type MediaAssetWhereUniqueInput = Prisma.AtLeast<{
@@ -257,6 +261,8 @@ export type MediaAssetWhereUniqueInput = Prisma.AtLeast<{
   userProfiles?: Prisma.UserProfileListRelationFilter
   merchantProfiles?: Prisma.MerchantProfileListRelationFilter
   merchantSubmissions?: Prisma.MerchantSubmissionListRelationFilter
+  offerImages?: Prisma.OfferImageListRelationFilter
+  offerRevisionImages?: Prisma.OfferRevisionImageListRelationFilter
 }, "id" | "storageKey">
 
 export type MediaAssetOrderByWithAggregationInput = {
@@ -295,6 +301,8 @@ export type MediaAssetCreateInput = {
   userProfiles?: Prisma.UserProfileCreateNestedManyWithoutAvatarAssetInput
   merchantProfiles?: Prisma.MerchantProfileCreateNestedManyWithoutBusinessImageInput
   merchantSubmissions?: Prisma.MerchantSubmissionCreateNestedManyWithoutBusinessImageInput
+  offerImages?: Prisma.OfferImageCreateNestedManyWithoutMediaAssetInput
+  offerRevisionImages?: Prisma.OfferRevisionImageCreateNestedManyWithoutMediaAssetInput
 }
 
 export type MediaAssetUncheckedCreateInput = {
@@ -307,6 +315,8 @@ export type MediaAssetUncheckedCreateInput = {
   userProfiles?: Prisma.UserProfileUncheckedCreateNestedManyWithoutAvatarAssetInput
   merchantProfiles?: Prisma.MerchantProfileUncheckedCreateNestedManyWithoutBusinessImageInput
   merchantSubmissions?: Prisma.MerchantSubmissionUncheckedCreateNestedManyWithoutBusinessImageInput
+  offerImages?: Prisma.OfferImageUncheckedCreateNestedManyWithoutMediaAssetInput
+  offerRevisionImages?: Prisma.OfferRevisionImageUncheckedCreateNestedManyWithoutMediaAssetInput
 }
 
 export type MediaAssetUpdateInput = {
@@ -319,6 +329,8 @@ export type MediaAssetUpdateInput = {
   userProfiles?: Prisma.UserProfileUpdateManyWithoutAvatarAssetNestedInput
   merchantProfiles?: Prisma.MerchantProfileUpdateManyWithoutBusinessImageNestedInput
   merchantSubmissions?: Prisma.MerchantSubmissionUpdateManyWithoutBusinessImageNestedInput
+  offerImages?: Prisma.OfferImageUpdateManyWithoutMediaAssetNestedInput
+  offerRevisionImages?: Prisma.OfferRevisionImageUpdateManyWithoutMediaAssetNestedInput
 }
 
 export type MediaAssetUncheckedUpdateInput = {
@@ -331,6 +343,8 @@ export type MediaAssetUncheckedUpdateInput = {
   userProfiles?: Prisma.UserProfileUncheckedUpdateManyWithoutAvatarAssetNestedInput
   merchantProfiles?: Prisma.MerchantProfileUncheckedUpdateManyWithoutBusinessImageNestedInput
   merchantSubmissions?: Prisma.MerchantSubmissionUncheckedUpdateManyWithoutBusinessImageNestedInput
+  offerImages?: Prisma.OfferImageUncheckedUpdateManyWithoutMediaAssetNestedInput
+  offerRevisionImages?: Prisma.OfferRevisionImageUncheckedUpdateManyWithoutMediaAssetNestedInput
 }
 
 export type MediaAssetCreateManyInput = {
@@ -407,6 +421,11 @@ export type MediaAssetMinOrderByAggregateInput = {
 
 export type MediaAssetSumOrderByAggregateInput = {
   sizeBytes?: Prisma.SortOrder
+}
+
+export type MediaAssetScalarRelationFilter = {
+  is?: Prisma.MediaAssetWhereInput
+  isNot?: Prisma.MediaAssetWhereInput
 }
 
 export type MediaAssetCreateNestedManyWithoutOwnerUserInput = {
@@ -507,6 +526,34 @@ export type BigIntFieldUpdateOperationsInput = {
   divide?: bigint | number
 }
 
+export type MediaAssetCreateNestedOneWithoutOfferImagesInput = {
+  create?: Prisma.XOR<Prisma.MediaAssetCreateWithoutOfferImagesInput, Prisma.MediaAssetUncheckedCreateWithoutOfferImagesInput>
+  connectOrCreate?: Prisma.MediaAssetCreateOrConnectWithoutOfferImagesInput
+  connect?: Prisma.MediaAssetWhereUniqueInput
+}
+
+export type MediaAssetUpdateOneRequiredWithoutOfferImagesNestedInput = {
+  create?: Prisma.XOR<Prisma.MediaAssetCreateWithoutOfferImagesInput, Prisma.MediaAssetUncheckedCreateWithoutOfferImagesInput>
+  connectOrCreate?: Prisma.MediaAssetCreateOrConnectWithoutOfferImagesInput
+  upsert?: Prisma.MediaAssetUpsertWithoutOfferImagesInput
+  connect?: Prisma.MediaAssetWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MediaAssetUpdateToOneWithWhereWithoutOfferImagesInput, Prisma.MediaAssetUpdateWithoutOfferImagesInput>, Prisma.MediaAssetUncheckedUpdateWithoutOfferImagesInput>
+}
+
+export type MediaAssetCreateNestedOneWithoutOfferRevisionImagesInput = {
+  create?: Prisma.XOR<Prisma.MediaAssetCreateWithoutOfferRevisionImagesInput, Prisma.MediaAssetUncheckedCreateWithoutOfferRevisionImagesInput>
+  connectOrCreate?: Prisma.MediaAssetCreateOrConnectWithoutOfferRevisionImagesInput
+  connect?: Prisma.MediaAssetWhereUniqueInput
+}
+
+export type MediaAssetUpdateOneRequiredWithoutOfferRevisionImagesNestedInput = {
+  create?: Prisma.XOR<Prisma.MediaAssetCreateWithoutOfferRevisionImagesInput, Prisma.MediaAssetUncheckedCreateWithoutOfferRevisionImagesInput>
+  connectOrCreate?: Prisma.MediaAssetCreateOrConnectWithoutOfferRevisionImagesInput
+  upsert?: Prisma.MediaAssetUpsertWithoutOfferRevisionImagesInput
+  connect?: Prisma.MediaAssetWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MediaAssetUpdateToOneWithWhereWithoutOfferRevisionImagesInput, Prisma.MediaAssetUpdateWithoutOfferRevisionImagesInput>, Prisma.MediaAssetUncheckedUpdateWithoutOfferRevisionImagesInput>
+}
+
 export type MediaAssetCreateWithoutOwnerUserInput = {
   id?: string
   storageKey: string
@@ -516,6 +563,8 @@ export type MediaAssetCreateWithoutOwnerUserInput = {
   userProfiles?: Prisma.UserProfileCreateNestedManyWithoutAvatarAssetInput
   merchantProfiles?: Prisma.MerchantProfileCreateNestedManyWithoutBusinessImageInput
   merchantSubmissions?: Prisma.MerchantSubmissionCreateNestedManyWithoutBusinessImageInput
+  offerImages?: Prisma.OfferImageCreateNestedManyWithoutMediaAssetInput
+  offerRevisionImages?: Prisma.OfferRevisionImageCreateNestedManyWithoutMediaAssetInput
 }
 
 export type MediaAssetUncheckedCreateWithoutOwnerUserInput = {
@@ -527,6 +576,8 @@ export type MediaAssetUncheckedCreateWithoutOwnerUserInput = {
   userProfiles?: Prisma.UserProfileUncheckedCreateNestedManyWithoutAvatarAssetInput
   merchantProfiles?: Prisma.MerchantProfileUncheckedCreateNestedManyWithoutBusinessImageInput
   merchantSubmissions?: Prisma.MerchantSubmissionUncheckedCreateNestedManyWithoutBusinessImageInput
+  offerImages?: Prisma.OfferImageUncheckedCreateNestedManyWithoutMediaAssetInput
+  offerRevisionImages?: Prisma.OfferRevisionImageUncheckedCreateNestedManyWithoutMediaAssetInput
 }
 
 export type MediaAssetCreateOrConnectWithoutOwnerUserInput = {
@@ -576,6 +627,8 @@ export type MediaAssetCreateWithoutUserProfilesInput = {
   ownerUser: Prisma.UserCreateNestedOneWithoutMediaAssetsInput
   merchantProfiles?: Prisma.MerchantProfileCreateNestedManyWithoutBusinessImageInput
   merchantSubmissions?: Prisma.MerchantSubmissionCreateNestedManyWithoutBusinessImageInput
+  offerImages?: Prisma.OfferImageCreateNestedManyWithoutMediaAssetInput
+  offerRevisionImages?: Prisma.OfferRevisionImageCreateNestedManyWithoutMediaAssetInput
 }
 
 export type MediaAssetUncheckedCreateWithoutUserProfilesInput = {
@@ -587,6 +640,8 @@ export type MediaAssetUncheckedCreateWithoutUserProfilesInput = {
   createdAt?: Date | string
   merchantProfiles?: Prisma.MerchantProfileUncheckedCreateNestedManyWithoutBusinessImageInput
   merchantSubmissions?: Prisma.MerchantSubmissionUncheckedCreateNestedManyWithoutBusinessImageInput
+  offerImages?: Prisma.OfferImageUncheckedCreateNestedManyWithoutMediaAssetInput
+  offerRevisionImages?: Prisma.OfferRevisionImageUncheckedCreateNestedManyWithoutMediaAssetInput
 }
 
 export type MediaAssetCreateOrConnectWithoutUserProfilesInput = {
@@ -614,6 +669,8 @@ export type MediaAssetUpdateWithoutUserProfilesInput = {
   ownerUser?: Prisma.UserUpdateOneRequiredWithoutMediaAssetsNestedInput
   merchantProfiles?: Prisma.MerchantProfileUpdateManyWithoutBusinessImageNestedInput
   merchantSubmissions?: Prisma.MerchantSubmissionUpdateManyWithoutBusinessImageNestedInput
+  offerImages?: Prisma.OfferImageUpdateManyWithoutMediaAssetNestedInput
+  offerRevisionImages?: Prisma.OfferRevisionImageUpdateManyWithoutMediaAssetNestedInput
 }
 
 export type MediaAssetUncheckedUpdateWithoutUserProfilesInput = {
@@ -625,6 +682,8 @@ export type MediaAssetUncheckedUpdateWithoutUserProfilesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   merchantProfiles?: Prisma.MerchantProfileUncheckedUpdateManyWithoutBusinessImageNestedInput
   merchantSubmissions?: Prisma.MerchantSubmissionUncheckedUpdateManyWithoutBusinessImageNestedInput
+  offerImages?: Prisma.OfferImageUncheckedUpdateManyWithoutMediaAssetNestedInput
+  offerRevisionImages?: Prisma.OfferRevisionImageUncheckedUpdateManyWithoutMediaAssetNestedInput
 }
 
 export type MediaAssetCreateWithoutMerchantProfilesInput = {
@@ -636,6 +695,8 @@ export type MediaAssetCreateWithoutMerchantProfilesInput = {
   ownerUser: Prisma.UserCreateNestedOneWithoutMediaAssetsInput
   userProfiles?: Prisma.UserProfileCreateNestedManyWithoutAvatarAssetInput
   merchantSubmissions?: Prisma.MerchantSubmissionCreateNestedManyWithoutBusinessImageInput
+  offerImages?: Prisma.OfferImageCreateNestedManyWithoutMediaAssetInput
+  offerRevisionImages?: Prisma.OfferRevisionImageCreateNestedManyWithoutMediaAssetInput
 }
 
 export type MediaAssetUncheckedCreateWithoutMerchantProfilesInput = {
@@ -647,6 +708,8 @@ export type MediaAssetUncheckedCreateWithoutMerchantProfilesInput = {
   createdAt?: Date | string
   userProfiles?: Prisma.UserProfileUncheckedCreateNestedManyWithoutAvatarAssetInput
   merchantSubmissions?: Prisma.MerchantSubmissionUncheckedCreateNestedManyWithoutBusinessImageInput
+  offerImages?: Prisma.OfferImageUncheckedCreateNestedManyWithoutMediaAssetInput
+  offerRevisionImages?: Prisma.OfferRevisionImageUncheckedCreateNestedManyWithoutMediaAssetInput
 }
 
 export type MediaAssetCreateOrConnectWithoutMerchantProfilesInput = {
@@ -674,6 +737,8 @@ export type MediaAssetUpdateWithoutMerchantProfilesInput = {
   ownerUser?: Prisma.UserUpdateOneRequiredWithoutMediaAssetsNestedInput
   userProfiles?: Prisma.UserProfileUpdateManyWithoutAvatarAssetNestedInput
   merchantSubmissions?: Prisma.MerchantSubmissionUpdateManyWithoutBusinessImageNestedInput
+  offerImages?: Prisma.OfferImageUpdateManyWithoutMediaAssetNestedInput
+  offerRevisionImages?: Prisma.OfferRevisionImageUpdateManyWithoutMediaAssetNestedInput
 }
 
 export type MediaAssetUncheckedUpdateWithoutMerchantProfilesInput = {
@@ -685,6 +750,8 @@ export type MediaAssetUncheckedUpdateWithoutMerchantProfilesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   userProfiles?: Prisma.UserProfileUncheckedUpdateManyWithoutAvatarAssetNestedInput
   merchantSubmissions?: Prisma.MerchantSubmissionUncheckedUpdateManyWithoutBusinessImageNestedInput
+  offerImages?: Prisma.OfferImageUncheckedUpdateManyWithoutMediaAssetNestedInput
+  offerRevisionImages?: Prisma.OfferRevisionImageUncheckedUpdateManyWithoutMediaAssetNestedInput
 }
 
 export type MediaAssetCreateWithoutMerchantSubmissionsInput = {
@@ -696,6 +763,8 @@ export type MediaAssetCreateWithoutMerchantSubmissionsInput = {
   ownerUser: Prisma.UserCreateNestedOneWithoutMediaAssetsInput
   userProfiles?: Prisma.UserProfileCreateNestedManyWithoutAvatarAssetInput
   merchantProfiles?: Prisma.MerchantProfileCreateNestedManyWithoutBusinessImageInput
+  offerImages?: Prisma.OfferImageCreateNestedManyWithoutMediaAssetInput
+  offerRevisionImages?: Prisma.OfferRevisionImageCreateNestedManyWithoutMediaAssetInput
 }
 
 export type MediaAssetUncheckedCreateWithoutMerchantSubmissionsInput = {
@@ -707,6 +776,8 @@ export type MediaAssetUncheckedCreateWithoutMerchantSubmissionsInput = {
   createdAt?: Date | string
   userProfiles?: Prisma.UserProfileUncheckedCreateNestedManyWithoutAvatarAssetInput
   merchantProfiles?: Prisma.MerchantProfileUncheckedCreateNestedManyWithoutBusinessImageInput
+  offerImages?: Prisma.OfferImageUncheckedCreateNestedManyWithoutMediaAssetInput
+  offerRevisionImages?: Prisma.OfferRevisionImageUncheckedCreateNestedManyWithoutMediaAssetInput
 }
 
 export type MediaAssetCreateOrConnectWithoutMerchantSubmissionsInput = {
@@ -734,6 +805,8 @@ export type MediaAssetUpdateWithoutMerchantSubmissionsInput = {
   ownerUser?: Prisma.UserUpdateOneRequiredWithoutMediaAssetsNestedInput
   userProfiles?: Prisma.UserProfileUpdateManyWithoutAvatarAssetNestedInput
   merchantProfiles?: Prisma.MerchantProfileUpdateManyWithoutBusinessImageNestedInput
+  offerImages?: Prisma.OfferImageUpdateManyWithoutMediaAssetNestedInput
+  offerRevisionImages?: Prisma.OfferRevisionImageUpdateManyWithoutMediaAssetNestedInput
 }
 
 export type MediaAssetUncheckedUpdateWithoutMerchantSubmissionsInput = {
@@ -745,6 +818,144 @@ export type MediaAssetUncheckedUpdateWithoutMerchantSubmissionsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   userProfiles?: Prisma.UserProfileUncheckedUpdateManyWithoutAvatarAssetNestedInput
   merchantProfiles?: Prisma.MerchantProfileUncheckedUpdateManyWithoutBusinessImageNestedInput
+  offerImages?: Prisma.OfferImageUncheckedUpdateManyWithoutMediaAssetNestedInput
+  offerRevisionImages?: Prisma.OfferRevisionImageUncheckedUpdateManyWithoutMediaAssetNestedInput
+}
+
+export type MediaAssetCreateWithoutOfferImagesInput = {
+  id?: string
+  storageKey: string
+  mimeType: string
+  sizeBytes: bigint | number
+  createdAt?: Date | string
+  ownerUser: Prisma.UserCreateNestedOneWithoutMediaAssetsInput
+  userProfiles?: Prisma.UserProfileCreateNestedManyWithoutAvatarAssetInput
+  merchantProfiles?: Prisma.MerchantProfileCreateNestedManyWithoutBusinessImageInput
+  merchantSubmissions?: Prisma.MerchantSubmissionCreateNestedManyWithoutBusinessImageInput
+  offerRevisionImages?: Prisma.OfferRevisionImageCreateNestedManyWithoutMediaAssetInput
+}
+
+export type MediaAssetUncheckedCreateWithoutOfferImagesInput = {
+  id?: string
+  ownerUserId: string
+  storageKey: string
+  mimeType: string
+  sizeBytes: bigint | number
+  createdAt?: Date | string
+  userProfiles?: Prisma.UserProfileUncheckedCreateNestedManyWithoutAvatarAssetInput
+  merchantProfiles?: Prisma.MerchantProfileUncheckedCreateNestedManyWithoutBusinessImageInput
+  merchantSubmissions?: Prisma.MerchantSubmissionUncheckedCreateNestedManyWithoutBusinessImageInput
+  offerRevisionImages?: Prisma.OfferRevisionImageUncheckedCreateNestedManyWithoutMediaAssetInput
+}
+
+export type MediaAssetCreateOrConnectWithoutOfferImagesInput = {
+  where: Prisma.MediaAssetWhereUniqueInput
+  create: Prisma.XOR<Prisma.MediaAssetCreateWithoutOfferImagesInput, Prisma.MediaAssetUncheckedCreateWithoutOfferImagesInput>
+}
+
+export type MediaAssetUpsertWithoutOfferImagesInput = {
+  update: Prisma.XOR<Prisma.MediaAssetUpdateWithoutOfferImagesInput, Prisma.MediaAssetUncheckedUpdateWithoutOfferImagesInput>
+  create: Prisma.XOR<Prisma.MediaAssetCreateWithoutOfferImagesInput, Prisma.MediaAssetUncheckedCreateWithoutOfferImagesInput>
+  where?: Prisma.MediaAssetWhereInput
+}
+
+export type MediaAssetUpdateToOneWithWhereWithoutOfferImagesInput = {
+  where?: Prisma.MediaAssetWhereInput
+  data: Prisma.XOR<Prisma.MediaAssetUpdateWithoutOfferImagesInput, Prisma.MediaAssetUncheckedUpdateWithoutOfferImagesInput>
+}
+
+export type MediaAssetUpdateWithoutOfferImagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  sizeBytes?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ownerUser?: Prisma.UserUpdateOneRequiredWithoutMediaAssetsNestedInput
+  userProfiles?: Prisma.UserProfileUpdateManyWithoutAvatarAssetNestedInput
+  merchantProfiles?: Prisma.MerchantProfileUpdateManyWithoutBusinessImageNestedInput
+  merchantSubmissions?: Prisma.MerchantSubmissionUpdateManyWithoutBusinessImageNestedInput
+  offerRevisionImages?: Prisma.OfferRevisionImageUpdateManyWithoutMediaAssetNestedInput
+}
+
+export type MediaAssetUncheckedUpdateWithoutOfferImagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  sizeBytes?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userProfiles?: Prisma.UserProfileUncheckedUpdateManyWithoutAvatarAssetNestedInput
+  merchantProfiles?: Prisma.MerchantProfileUncheckedUpdateManyWithoutBusinessImageNestedInput
+  merchantSubmissions?: Prisma.MerchantSubmissionUncheckedUpdateManyWithoutBusinessImageNestedInput
+  offerRevisionImages?: Prisma.OfferRevisionImageUncheckedUpdateManyWithoutMediaAssetNestedInput
+}
+
+export type MediaAssetCreateWithoutOfferRevisionImagesInput = {
+  id?: string
+  storageKey: string
+  mimeType: string
+  sizeBytes: bigint | number
+  createdAt?: Date | string
+  ownerUser: Prisma.UserCreateNestedOneWithoutMediaAssetsInput
+  userProfiles?: Prisma.UserProfileCreateNestedManyWithoutAvatarAssetInput
+  merchantProfiles?: Prisma.MerchantProfileCreateNestedManyWithoutBusinessImageInput
+  merchantSubmissions?: Prisma.MerchantSubmissionCreateNestedManyWithoutBusinessImageInput
+  offerImages?: Prisma.OfferImageCreateNestedManyWithoutMediaAssetInput
+}
+
+export type MediaAssetUncheckedCreateWithoutOfferRevisionImagesInput = {
+  id?: string
+  ownerUserId: string
+  storageKey: string
+  mimeType: string
+  sizeBytes: bigint | number
+  createdAt?: Date | string
+  userProfiles?: Prisma.UserProfileUncheckedCreateNestedManyWithoutAvatarAssetInput
+  merchantProfiles?: Prisma.MerchantProfileUncheckedCreateNestedManyWithoutBusinessImageInput
+  merchantSubmissions?: Prisma.MerchantSubmissionUncheckedCreateNestedManyWithoutBusinessImageInput
+  offerImages?: Prisma.OfferImageUncheckedCreateNestedManyWithoutMediaAssetInput
+}
+
+export type MediaAssetCreateOrConnectWithoutOfferRevisionImagesInput = {
+  where: Prisma.MediaAssetWhereUniqueInput
+  create: Prisma.XOR<Prisma.MediaAssetCreateWithoutOfferRevisionImagesInput, Prisma.MediaAssetUncheckedCreateWithoutOfferRevisionImagesInput>
+}
+
+export type MediaAssetUpsertWithoutOfferRevisionImagesInput = {
+  update: Prisma.XOR<Prisma.MediaAssetUpdateWithoutOfferRevisionImagesInput, Prisma.MediaAssetUncheckedUpdateWithoutOfferRevisionImagesInput>
+  create: Prisma.XOR<Prisma.MediaAssetCreateWithoutOfferRevisionImagesInput, Prisma.MediaAssetUncheckedCreateWithoutOfferRevisionImagesInput>
+  where?: Prisma.MediaAssetWhereInput
+}
+
+export type MediaAssetUpdateToOneWithWhereWithoutOfferRevisionImagesInput = {
+  where?: Prisma.MediaAssetWhereInput
+  data: Prisma.XOR<Prisma.MediaAssetUpdateWithoutOfferRevisionImagesInput, Prisma.MediaAssetUncheckedUpdateWithoutOfferRevisionImagesInput>
+}
+
+export type MediaAssetUpdateWithoutOfferRevisionImagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  sizeBytes?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  ownerUser?: Prisma.UserUpdateOneRequiredWithoutMediaAssetsNestedInput
+  userProfiles?: Prisma.UserProfileUpdateManyWithoutAvatarAssetNestedInput
+  merchantProfiles?: Prisma.MerchantProfileUpdateManyWithoutBusinessImageNestedInput
+  merchantSubmissions?: Prisma.MerchantSubmissionUpdateManyWithoutBusinessImageNestedInput
+  offerImages?: Prisma.OfferImageUpdateManyWithoutMediaAssetNestedInput
+}
+
+export type MediaAssetUncheckedUpdateWithoutOfferRevisionImagesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerUserId?: Prisma.StringFieldUpdateOperationsInput | string
+  storageKey?: Prisma.StringFieldUpdateOperationsInput | string
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  sizeBytes?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userProfiles?: Prisma.UserProfileUncheckedUpdateManyWithoutAvatarAssetNestedInput
+  merchantProfiles?: Prisma.MerchantProfileUncheckedUpdateManyWithoutBusinessImageNestedInput
+  merchantSubmissions?: Prisma.MerchantSubmissionUncheckedUpdateManyWithoutBusinessImageNestedInput
+  offerImages?: Prisma.OfferImageUncheckedUpdateManyWithoutMediaAssetNestedInput
 }
 
 export type MediaAssetCreateManyOwnerUserInput = {
@@ -764,6 +975,8 @@ export type MediaAssetUpdateWithoutOwnerUserInput = {
   userProfiles?: Prisma.UserProfileUpdateManyWithoutAvatarAssetNestedInput
   merchantProfiles?: Prisma.MerchantProfileUpdateManyWithoutBusinessImageNestedInput
   merchantSubmissions?: Prisma.MerchantSubmissionUpdateManyWithoutBusinessImageNestedInput
+  offerImages?: Prisma.OfferImageUpdateManyWithoutMediaAssetNestedInput
+  offerRevisionImages?: Prisma.OfferRevisionImageUpdateManyWithoutMediaAssetNestedInput
 }
 
 export type MediaAssetUncheckedUpdateWithoutOwnerUserInput = {
@@ -775,6 +988,8 @@ export type MediaAssetUncheckedUpdateWithoutOwnerUserInput = {
   userProfiles?: Prisma.UserProfileUncheckedUpdateManyWithoutAvatarAssetNestedInput
   merchantProfiles?: Prisma.MerchantProfileUncheckedUpdateManyWithoutBusinessImageNestedInput
   merchantSubmissions?: Prisma.MerchantSubmissionUncheckedUpdateManyWithoutBusinessImageNestedInput
+  offerImages?: Prisma.OfferImageUncheckedUpdateManyWithoutMediaAssetNestedInput
+  offerRevisionImages?: Prisma.OfferRevisionImageUncheckedUpdateManyWithoutMediaAssetNestedInput
 }
 
 export type MediaAssetUncheckedUpdateManyWithoutOwnerUserInput = {
@@ -794,12 +1009,16 @@ export type MediaAssetCountOutputType = {
   userProfiles: number
   merchantProfiles: number
   merchantSubmissions: number
+  offerImages: number
+  offerRevisionImages: number
 }
 
 export type MediaAssetCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   userProfiles?: boolean | MediaAssetCountOutputTypeCountUserProfilesArgs
   merchantProfiles?: boolean | MediaAssetCountOutputTypeCountMerchantProfilesArgs
   merchantSubmissions?: boolean | MediaAssetCountOutputTypeCountMerchantSubmissionsArgs
+  offerImages?: boolean | MediaAssetCountOutputTypeCountOfferImagesArgs
+  offerRevisionImages?: boolean | MediaAssetCountOutputTypeCountOfferRevisionImagesArgs
 }
 
 /**
@@ -833,6 +1052,20 @@ export type MediaAssetCountOutputTypeCountMerchantSubmissionsArgs<ExtArgs extend
   where?: Prisma.MerchantSubmissionWhereInput
 }
 
+/**
+ * MediaAssetCountOutputType without action
+ */
+export type MediaAssetCountOutputTypeCountOfferImagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OfferImageWhereInput
+}
+
+/**
+ * MediaAssetCountOutputType without action
+ */
+export type MediaAssetCountOutputTypeCountOfferRevisionImagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OfferRevisionImageWhereInput
+}
+
 
 export type MediaAssetSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -845,6 +1078,8 @@ export type MediaAssetSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   userProfiles?: boolean | Prisma.MediaAsset$userProfilesArgs<ExtArgs>
   merchantProfiles?: boolean | Prisma.MediaAsset$merchantProfilesArgs<ExtArgs>
   merchantSubmissions?: boolean | Prisma.MediaAsset$merchantSubmissionsArgs<ExtArgs>
+  offerImages?: boolean | Prisma.MediaAsset$offerImagesArgs<ExtArgs>
+  offerRevisionImages?: boolean | Prisma.MediaAsset$offerRevisionImagesArgs<ExtArgs>
   _count?: boolean | Prisma.MediaAssetCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["mediaAsset"]>
 
@@ -883,6 +1118,8 @@ export type MediaAssetInclude<ExtArgs extends runtime.Types.Extensions.InternalA
   userProfiles?: boolean | Prisma.MediaAsset$userProfilesArgs<ExtArgs>
   merchantProfiles?: boolean | Prisma.MediaAsset$merchantProfilesArgs<ExtArgs>
   merchantSubmissions?: boolean | Prisma.MediaAsset$merchantSubmissionsArgs<ExtArgs>
+  offerImages?: boolean | Prisma.MediaAsset$offerImagesArgs<ExtArgs>
+  offerRevisionImages?: boolean | Prisma.MediaAsset$offerRevisionImagesArgs<ExtArgs>
   _count?: boolean | Prisma.MediaAssetCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type MediaAssetIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -899,6 +1136,8 @@ export type $MediaAssetPayload<ExtArgs extends runtime.Types.Extensions.Internal
     userProfiles: Prisma.$UserProfilePayload<ExtArgs>[]
     merchantProfiles: Prisma.$MerchantProfilePayload<ExtArgs>[]
     merchantSubmissions: Prisma.$MerchantSubmissionPayload<ExtArgs>[]
+    offerImages: Prisma.$OfferImagePayload<ExtArgs>[]
+    offerRevisionImages: Prisma.$OfferRevisionImagePayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1305,6 +1544,8 @@ export interface Prisma__MediaAssetClient<T, Null = never, ExtArgs extends runti
   userProfiles<T extends Prisma.MediaAsset$userProfilesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MediaAsset$userProfilesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   merchantProfiles<T extends Prisma.MediaAsset$merchantProfilesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MediaAsset$merchantProfilesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MerchantProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   merchantSubmissions<T extends Prisma.MediaAsset$merchantSubmissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MediaAsset$merchantSubmissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MerchantSubmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  offerImages<T extends Prisma.MediaAsset$offerImagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MediaAsset$offerImagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OfferImagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  offerRevisionImages<T extends Prisma.MediaAsset$offerRevisionImagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.MediaAsset$offerRevisionImagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OfferRevisionImagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1810,6 +2051,54 @@ export type MediaAsset$merchantSubmissionsArgs<ExtArgs extends runtime.Types.Ext
   take?: number
   skip?: number
   distinct?: Prisma.MerchantSubmissionScalarFieldEnum | Prisma.MerchantSubmissionScalarFieldEnum[]
+}
+
+/**
+ * MediaAsset.offerImages
+ */
+export type MediaAsset$offerImagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OfferImage
+   */
+  select?: Prisma.OfferImageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OfferImage
+   */
+  omit?: Prisma.OfferImageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OfferImageInclude<ExtArgs> | null
+  where?: Prisma.OfferImageWhereInput
+  orderBy?: Prisma.OfferImageOrderByWithRelationInput | Prisma.OfferImageOrderByWithRelationInput[]
+  cursor?: Prisma.OfferImageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OfferImageScalarFieldEnum | Prisma.OfferImageScalarFieldEnum[]
+}
+
+/**
+ * MediaAsset.offerRevisionImages
+ */
+export type MediaAsset$offerRevisionImagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OfferRevisionImage
+   */
+  select?: Prisma.OfferRevisionImageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OfferRevisionImage
+   */
+  omit?: Prisma.OfferRevisionImageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OfferRevisionImageInclude<ExtArgs> | null
+  where?: Prisma.OfferRevisionImageWhereInput
+  orderBy?: Prisma.OfferRevisionImageOrderByWithRelationInput | Prisma.OfferRevisionImageOrderByWithRelationInput[]
+  cursor?: Prisma.OfferRevisionImageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OfferRevisionImageScalarFieldEnum | Prisma.OfferRevisionImageScalarFieldEnum[]
 }
 
 /**
