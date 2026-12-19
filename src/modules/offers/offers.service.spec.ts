@@ -254,23 +254,23 @@ describe('OffersService (Unit)', () => {
     });
   });
 
-  it('forbids merchant from reactivating an ADMIN-stopped offer (OPEN-06)', async () => {
+  it('rejects editing a STOPPED offer because merchant stop is final (OPEN-06)', async () => {
     prismaMock.merchantProfile.findUnique.mockResolvedValue(
       approvedMerchantProfile,
     );
-    prismaMock.offer.findUnique.mockResolvedValue({
-      id: 'offer-1',
-      merchantProfileId: 'mp-1',
-      status: OfferStatus.STOPPED,
-      stoppedByRole: OfferStopActor.ADMIN,
-      endsAt: new Date(Date.now() + 86400_000),
-      publishedAt: new Date(),
-    });
+    prismaMock.offer.findUnique.mockResolvedValue(
+      buildSerializedDbOffer({
+        status: OfferStatus.STOPPED,
+        stoppedByRole: OfferStopActor.MERCHANT,
+      }),
+    );
 
     await expect(
-      service.reactivateMerchantOffer(merchantUser, 'offer-1'),
+      service.updateMerchantOffer(merchantUser, 'offer-1', {
+        title: 'محاولة تعديل عرض متوقف',
+      }),
     ).rejects.toMatchObject({
-      code: 'OFFER_STOPPED_BY_ADMIN',
+      code: 'OFFER_NOT_EDITABLE',
     });
   });
 

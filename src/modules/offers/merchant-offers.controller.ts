@@ -117,19 +117,6 @@ export class MerchantOffersController {
     @Body() dto: StopOfferDto,
   ) {
     const data = await this.offersService.stopMerchantOffer(user, offerId, dto);
-    return ok(data, 'تم إيقاف العرض بنجاح');
-  }
-
-  @Post(':offerId/reactivate')
-  @HttpCode(HttpStatus.OK)
-  async reactivateOwnOffer(
-    @CurrentUser() user: AuthenticatedUser,
-    @Param('offerId', new ParseUUIDPipe({ version: '4' })) offerId: string,
-  ) {
-    const data = await this.offersService.reactivateMerchantOffer(
-      user,
-      offerId,
-    );
-    return ok(data, 'تم إعادة تفعيل العرض بنجاح');
+    return ok(data, 'تم إيقاف العرض نهائياً بنجاح');
   }
 }

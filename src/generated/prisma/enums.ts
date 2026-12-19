@@ -105,6 +105,8 @@ export type OfferReviewDecision = (typeof OfferReviewDecision)[keyof typeof Offe
 
 export const OfferCurrency = {
   YER: 'YER',
+  YER_OLD: 'YER_OLD',
+  YER_NEW: 'YER_NEW',
   SAR: 'SAR',
   USD: 'USD'
 } as const

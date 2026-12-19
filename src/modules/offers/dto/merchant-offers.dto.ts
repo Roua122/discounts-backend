@@ -73,7 +73,7 @@ export class CreateOfferDto {
 
   @IsOptional()
   @IsEnum(OfferCurrency, {
-    message: 'العملة المدعومة هي YER أو SAR أو USD فقط',
+    message: 'العملة المدعومة هي YER أو YER_OLD أو YER_NEW أو SAR أو USD فقط',
   })
   currency?: OfferCurrency;
 
@@ -174,7 +174,7 @@ export class UpdateOfferDto {
 
   @IsOptional()
   @IsEnum(OfferCurrency, {
-    message: 'العملة المدعومة هي YER أو SAR أو USD فقط',
+    message: 'العملة المدعومة هي YER أو YER_OLD أو YER_NEW أو SAR أو USD فقط',
   })
   currency?: OfferCurrency;
 

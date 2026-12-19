@@ -79,7 +79,7 @@ Content-Type: application/json
   - `NOT_PUBLISHED`: غير معتمد أو متوقف أو منتهي (`isPublished = false`).
 - **قرارات سجل المراجعة (`OfferReviewDecision`):**
   `APPROVE` | `REJECT` | `REQUEST_CHANGES` | `APPROVE_EDIT` | `REJECT_EDIT` | `REQUEST_EDIT_CHANGES` | `ADMIN_STOP` | `ADMIN_REACTIVATE`
-- **العملات المدعومة (`OfferCurrency`):** `YER` (افتراضي) | `SAR` | `USD`
+- **العملات المدعومة (`OfferCurrency` — قرار `OPEN-09`):** `YER` (افتراضي) | `YER_OLD` (ريال يمني قديم) | `YER_NEW` (ريال يمني جديد) | `SAR` (ريال سعودي) | `USD` (دولار أمريكي)
 - **حدود الصور والنصوص (`OPEN-08`, `OPEN-13`):**
   - الصور: من `1` إلى `5` صور لكل عرض، الصيغ `image/jpeg` / `image/png` / `image/webp`، الحد الأقصى `5MB` للصورة، صورة رئيسية واحدة (`isPrimary`).
   - النصوص: العنوان `3–120` حرفاً، الوصف `10–1500` حرفاً، الشروط اختيارية حتى `1000` حرف، العنوان التفصيلي `3–250` حرفاً.
@@ -168,6 +168,7 @@ Content-Type: application/json
     },
     "defaults": {
       "currency": "YER",
+      "supportedCurrencies": ["YER", "YER_OLD", "YER_NEW", "SAR", "USD"],
       "timezone": "Asia/Aden"
     },
     "limits": {
@@ -356,7 +357,7 @@ Content-Type: application/json
 
 ---
 
-### 3.7 إيقاف عرض بواسطة التاجر (`FR-OFF-07`, `AC-11`)
+### 3.7 إيقاف عرض نهائياً بواسطة التاجر (`FR-OFF-07`, `AC-11`, `OPEN-06`)
 - **Endpoint:** `POST /api/v1/merchant/offers/:offerId/stop`
 - **Request Body (اختياري):**
 ```json
@@ -364,20 +365,8 @@ Content-Type: application/json
   "reason": "نفاد الكمية المتوفرة"
 }
 ```
-- **Success (`200 OK`):** تتحول الحالة إلى `STOPPED` (`stoppedByRole = MERCHANT`, `isPublished = false`) ويُلغى أي تعديل معلّق.
+- **Success (`200 OK`):** تتحول الحالة إلى `STOPPED` بشكل نهائي بالنسبة للتاجر (`stoppedByRole = MERCHANT`, `isPublished = false`) ويُلغى أي تعديل معلّق؛ وإذا رغب التاجر بإطلاق عرض جديد يقوم بإنشاء عرض جديد.
 - **رموز الأخطاء:** `400 OFFER_ALREADY_STOPPED`, `400 OFFER_EXPIRED`, `400 OFFER_NOT_STOPPABLE`, `403 OFFER_OWNERSHIP_FORBIDDEN`, `404 OFFER_NOT_FOUND`.
-
----
-
-### 3.8 إعادة تفعيل عرض أوقفه التاجر (`OPEN-06`)
-- **Endpoint:** `POST /api/v1/merchant/offers/:offerId/reactivate`
-- **الوصف:** يسمح للتاجر بإعادة تفعيل عرضه المتوقف فقط إذا كان التاجر هو من أوقفه (`stoppedByRole = MERCHANT`) ولم ينتهِ `endsAt`.
-- **Success (`200 OK`):** يعود العرض إلى `APPROVED` (إن كان قد اعتُمد مسبقاً) أو `PENDING`.
-- **رموز الأخطاء:**
-  - `403 OFFER_STOPPED_BY_ADMIN`: العرض أوقفته الإدارة ولا يحق للتاجر إعادة تفعيله.
-  - `400 OFFER_EXPIRED`: انتهت مدة العرض.
-  - `400 OFFER_NOT_STOPPED`: العرض غير متوقف.
-  - `403 OFFER_OWNERSHIP_FORBIDDEN`.
 
 ---
 
@@ -534,7 +523,6 @@ Content-Type: application/json
 | `400` | `NO_PENDING_EDIT` | لا يوجد تعديل معلّق لإلغائه |
 | `403` | `MERCHANT_NOT_APPROVED` | الحساب ليس لتاجر نشط ومعتمد |
 | `403` | `OFFER_OWNERSHIP_FORBIDDEN` | محاولة الوصول أو تعديل أو إيقاف عرض تاجر آخر |
-| `403` | `OFFER_STOPPED_BY_ADMIN` | محاولة التاجر إعادة تفعيل عرض أوقفته الإدارة |
 | `403` | `MEDIA_ASSET_FORBIDDEN` | محاولة ربط صورة مملوكة لمستخدم آخر |
 | `404` | `OFFER_NOT_FOUND` | العرض غير موجود |
 | `409` | `OFFER_STATE_CONFLICT` | تضارب قرار متزامن على نفس العرض |

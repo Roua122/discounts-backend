@@ -241,6 +241,7 @@ export class OffersService implements OnModuleInit, OnModuleDestroy {
       },
       defaults: {
         currency: OFFER_LIMITS.DEFAULT_CURRENCY,
+        supportedCurrencies: ['YER', 'YER_OLD', 'YER_NEW', 'SAR', 'USD'],
         timezone: OFFER_LIMITS.DEFAULT_TIMEZONE,
       },
       limits: {
@@ -555,7 +556,7 @@ export class OffersService implements OnModuleInit, OnModuleDestroy {
         HttpStatus.BAD_REQUEST,
         'OFFER_NOT_EDITABLE',
         offer.status === OfferStatus.STOPPED
-          ? 'لا يمكن تعديل عرض متوقف؛ يرجى إعادة تفعيله أولاً إن أمكن'
+          ? 'لا يمكن تعديل عرض متوقف نهائياً؛ يرجى إنشاء عرض جديد'
           : 'لا يمكن تعديل عرض منتهي الصلاحية',
       );
     }
@@ -949,95 +950,6 @@ export class OffersService implements OnModuleInit, OnModuleDestroy {
         },
         include: OFFER_DETAIL_INCLUDE,
       });
-    });
-
-    return this.serializeOffer(updated);
-  }
-
-  async reactivateMerchantOffer(
-    currentUser: AuthenticatedUser,
-    offerId: string,
-  ) {
-    const merchantProfile = await this.requireApprovedMerchantProfile(
-      currentUser.userId,
-    );
-
-    const offer = await this.prisma.offer.findUnique({
-      where: { id: offerId },
-      select: {
-        id: true,
-        merchantProfileId: true,
-        status: true,
-        stoppedByRole: true,
-        endsAt: true,
-        publishedAt: true,
-      },
-    });
-
-    if (!offer) {
-      throw new AppException(
-        HttpStatus.NOT_FOUND,
-        'OFFER_NOT_FOUND',
-        'العرض المطلوب غير موجود',
-      );
-    }
-
-    if (offer.merchantProfileId !== merchantProfile.id) {
-      throw new AppException(
-        HttpStatus.FORBIDDEN,
-        'OFFER_OWNERSHIP_FORBIDDEN',
-        'لا يمكنك إعادة تفعيل عرض مملوك لتاجر آخر',
-      );
-    }
-
-    if (offer.status !== OfferStatus.STOPPED) {
-      throw new AppException(
-        HttpStatus.BAD_REQUEST,
-        'OFFER_NOT_STOPPED',
-        'لا يمكن إعادة تفعيل عرض غير متوقف',
-      );
-    }
-
-    if (offer.stoppedByRole === OfferStopActor.ADMIN) {
-      throw new AppException(
-        HttpStatus.FORBIDDEN,
-        'OFFER_STOPPED_BY_ADMIN',
-        'تم إيقاف هذا العرض بقرار إداري ولا يمكن للتاجر إعادة تفعيله بنفسه',
-      );
-    }
-
-    const now = new Date();
-    if (offer.endsAt.getTime() <= now.getTime()) {
-      await this.prisma.offer.update({
-        where: { id: offer.id },
-        data: {
-          status: OfferStatus.EXPIRED,
-          expiredAt: now,
-          version: { increment: 1 },
-        },
-      });
-      throw new AppException(
-        HttpStatus.BAD_REQUEST,
-        'OFFER_EXPIRED',
-        'انتهت مدة هذا العرض ولا يمكن إعادة تفعيله',
-      );
-    }
-
-    const restoredStatus = offer.publishedAt
-      ? OfferStatus.APPROVED
-      : OfferStatus.PENDING;
-
-    const updated = await this.prisma.offer.update({
-      where: { id: offer.id },
-      data: {
-        status: restoredStatus,
-        stoppedAt: null,
-        stoppedByRole: null,
-        stoppedByUserId: null,
-        stopReason: null,
-        version: { increment: 1 },
-      },
-      include: OFFER_DETAIL_INCLUDE,
     });
 
     return this.serializeOffer(updated);

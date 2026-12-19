@@ -82,6 +82,8 @@ enum OfferReviewDecision {
 
 enum OfferCurrency {
   YER
+  YER_OLD
+  YER_NEW
   SAR
   USD
 }

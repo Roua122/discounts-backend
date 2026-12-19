@@ -602,24 +602,34 @@ describe('FEAT-002 Full Live E2E Suite (Offers, Revisions, Moderation & Expiry)'
   // 4. STOP, ADMIN STOP, REACTIVATE, AUTO-EXPIRY & AUDIT LOG
   // ==========================================
 
-  it('AC-11 / OPEN-06: merchant stops own offer and can reactivate; admin stop blocks merchant reactivation', async () => {
-    // Merchant stops offer1
+  it('AC-11 / OPEN-06: merchant stop is permanent (cannot edit stopped offer); admin can stop and reactivate', async () => {
+    // Merchant stops offer1 permanently
     const stopRes = await request(app.getHttpServer())
       .post(`/api/v1/merchant/offers/${offer1Id}/stop`)
       .set('Authorization', `Bearer ${merchant1Token}`)
-      .send({ reason: 'نفاد الكمية مؤقتاً' })
+      .send({ reason: 'نفاد الكمية نهائياً' })
       .expect(200);
     expect((stopRes.body as ApiBody).data.status).toBe('STOPPED');
     expect((stopRes.body as ApiBody).data.isPublished).toBe(false);
 
-    // Merchant reactivates own merchant-stopped offer
-    const reactivateRes = await request(app.getHttpServer())
-      .post(`/api/v1/merchant/offers/${offer1Id}/reactivate`)
+    // Merchant cannot edit a stopped offer
+    const editStoppedRes = await request(app.getHttpServer())
+      .patch(`/api/v1/merchant/offers/${offer1Id}`)
       .set('Authorization', `Bearer ${merchant1Token}`)
-      .expect(200);
-    expect((reactivateRes.body as ApiBody).data.status).toBe('APPROVED');
+      .send({ title: 'محاولة تعديل عرض متوقف' })
+      .expect(400);
+    expect((editStoppedRes.body as ApiBody).error?.code).toBe(
+      'OFFER_NOT_EDITABLE',
+    );
 
-    // Admin force-stops offer1 with mandatory reason
+    // Admin reactivates it, then admin force-stops and reactivates
+    const adminReactivateRes1 = await request(app.getHttpServer())
+      .post(`/api/v1/admin/offers/${offer1Id}/reactivate`)
+      .set('Authorization', `Bearer ${adminToken}`)
+      .send({ reason: 'إعادة تفعيل إدارية' })
+      .expect(200);
+    expect((adminReactivateRes1.body as ApiBody).data.status).toBe('APPROVED');
+
     const adminStopRes = await request(app.getHttpServer())
       .post(`/api/v1/admin/offers/${offer1Id}/stop`)
       .set('Authorization', `Bearer ${adminToken}`)
@@ -628,16 +638,6 @@ describe('FEAT-002 Full Live E2E Suite (Offers, Revisions, Moderation & Expiry)'
     expect((adminStopRes.body as ApiBody).data.status).toBe('STOPPED');
     expect((adminStopRes.body as ApiBody).data.stoppedByRole).toBe('ADMIN');
 
-    // Merchant CANNOT bypass admin stop
-    const forbiddenReactivate = await request(app.getHttpServer())
-      .post(`/api/v1/merchant/offers/${offer1Id}/reactivate`)
-      .set('Authorization', `Bearer ${merchant1Token}`)
-      .expect(403);
-    expect((forbiddenReactivate.body as ApiBody).error?.code).toBe(
-      'OFFER_STOPPED_BY_ADMIN',
-    );
-
-    // Admin CAN reactivate it
     const adminReactivateRes = await request(app.getHttpServer())
       .post(`/api/v1/admin/offers/${offer1Id}/reactivate`)
       .set('Authorization', `Bearer ${adminToken}`)
