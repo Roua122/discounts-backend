@@ -1,4 +1,4 @@
-import { Transform, Type } from 'class-transformer';
+import { Type } from 'class-transformer';
 import {
   ArrayMaxSize,
   ArrayMinSize,
@@ -58,7 +58,9 @@ export class CreateOfferDto {
   @Type(() => Number)
   @IsNumber(
     { maxDecimalPlaces: 2 },
-    { message: 'السعر السابق يجب أن يكون رقماً صالحاً بحد أقصى خانتين عشريتين' },
+    {
+      message: 'السعر السابق يجب أن يكون رقماً صالحاً بحد أقصى خانتين عشريتين',
+    },
   )
   @Min(0.01, { message: 'السعر السابق يجب أن يكون أكبر من الصفر' })
   originalPrice!: number;
@@ -66,14 +68,16 @@ export class CreateOfferDto {
   @Type(() => Number)
   @IsNumber(
     { maxDecimalPlaces: 2 },
-    { message: 'السعر الجديد يجب أن يكون رقماً صالحاً بحد أقصى خانتين عشريتين' },
+    {
+      message: 'السعر الجديد يجب أن يكون رقماً صالحاً بحد أقصى خانتين عشريتين',
+    },
   )
   @Min(0.01, { message: 'السعر الجديد يجب أن يكون أكبر من الصفر' })
   discountedPrice!: number;
 
   @IsOptional()
   @IsEnum(OfferCurrency, {
-    message: 'العملة المدعومة هي YER أو YER_OLD أو YER_NEW أو SAR أو USD فقط',
+    message: 'العملة المدعومة هي YER أو SAR أو USD فقط',
   })
   currency?: OfferCurrency;
 
@@ -84,25 +88,34 @@ export class CreateOfferDto {
   })
   terms?: string | null;
 
+  /**
+   * Accepts YYYY-MM-DD (normalized to 00:00:00+03:00 in Asia/Aden) or ISO-8601 timestamp (OPEN-11).
+   */
   @IsDateString(
     {},
-    { message: 'تاريخ بداية العرض يجب أن يكون بصيغة ISO-8601 صالحة' },
+    {
+      message:
+        'تاريخ بداية العرض يجب أن يكون بصيغة YYYY-MM-DD أو ISO-8601 صالحة',
+    },
   )
   startsAt!: string;
 
+  /**
+   * Accepts YYYY-MM-DD (normalized to 23:59:59+03:00 in Asia/Aden) or ISO-8601 timestamp (OPEN-11).
+   */
   @IsDateString(
     {},
-    { message: 'تاريخ نهاية العرض يجب أن يكون بصيغة ISO-8601 صالحة' },
+    {
+      message:
+        'تاريخ نهاية العرض يجب أن يكون بصيغة YYYY-MM-DD أو ISO-8601 صالحة',
+    },
   )
   endsAt!: string;
 
   /**
-   * Optional overrides — auto-filled from MerchantProfile when omitted (FR-OFF-05 / AMB-05 / OPEN-10).
+   * Optional location overrides — auto-filled from MerchantProfile when omitted (FR-OFF-05 / AMB-05).
+   * Note: businessCategoryId is ALWAYS inherited automatically from MerchantProfile (OPEN-10).
    */
-  @IsOptional()
-  @IsUUID('4', { message: 'معرّف التصنيف يجب أن يكون UUID صالحاً' })
-  businessCategoryId?: string;
-
   @IsOptional()
   @IsUUID('4', { message: 'معرّف المحافظة يجب أن يكون UUID صالحاً' })
   governorateId?: string;
@@ -158,7 +171,9 @@ export class UpdateOfferDto {
   @Type(() => Number)
   @IsNumber(
     { maxDecimalPlaces: 2 },
-    { message: 'السعر السابق يجب أن يكون رقماً صالحاً بحد أقصى خانتين عشريتين' },
+    {
+      message: 'السعر السابق يجب أن يكون رقماً صالحاً بحد أقصى خانتين عشريتين',
+    },
   )
   @Min(0.01, { message: 'السعر السابق يجب أن يكون أكبر من الصفر' })
   originalPrice?: number;
@@ -167,14 +182,16 @@ export class UpdateOfferDto {
   @Type(() => Number)
   @IsNumber(
     { maxDecimalPlaces: 2 },
-    { message: 'السعر الجديد يجب أن يكون رقماً صالحاً بحد أقصى خانتين عشريتين' },
+    {
+      message: 'السعر الجديد يجب أن يكون رقماً صالحاً بحد أقصى خانتين عشريتين',
+    },
   )
   @Min(0.01, { message: 'السعر الجديد يجب أن يكون أكبر من الصفر' })
   discountedPrice?: number;
 
   @IsOptional()
   @IsEnum(OfferCurrency, {
-    message: 'العملة المدعومة هي YER أو YER_OLD أو YER_NEW أو SAR أو USD فقط',
+    message: 'العملة المدعومة هي YER أو SAR أو USD فقط',
   })
   currency?: OfferCurrency;
 
@@ -188,20 +205,22 @@ export class UpdateOfferDto {
   @IsOptional()
   @IsDateString(
     {},
-    { message: 'تاريخ بداية العرض يجب أن يكون بصيغة ISO-8601 صالحة' },
+    {
+      message:
+        'تاريخ بداية العرض يجب أن يكون بصيغة YYYY-MM-DD أو ISO-8601 صالحة',
+    },
   )
   startsAt?: string;
 
   @IsOptional()
   @IsDateString(
     {},
-    { message: 'تاريخ نهاية العرض يجب أن يكون بصيغة ISO-8601 صالحة' },
+    {
+      message:
+        'تاريخ نهاية العرض يجب أن يكون بصيغة YYYY-MM-DD أو ISO-8601 صالحة',
+    },
   )
   endsAt?: string;
-
-  @IsOptional()
-  @IsUUID('4', { message: 'معرّف التصنيف يجب أن يكون UUID صالحاً' })
-  businessCategoryId?: string;
 
   @IsOptional()
   @IsUUID('4', { message: 'معرّف المحافظة يجب أن يكون UUID صالحاً' })
@@ -247,15 +266,6 @@ export class ListMerchantOffersQueryDto {
   @IsOptional()
   @IsEnum(OfferStatus, { message: 'حالة العرض غير صالحة' })
   status?: OfferStatus;
-
-  @IsOptional()
-  @Transform(({ value }) => {
-    if (value === 'true' || value === true) return true;
-    if (value === 'false' || value === false) return false;
-    return undefined;
-  })
-  @IsBoolean()
-  hasPendingEdit?: boolean;
 
   @IsOptional()
   @IsString()

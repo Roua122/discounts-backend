@@ -436,23 +436,6 @@ export type EnumOfferStopActorNullableWithAggregatesFilter<$PrismaModel = never>
   _max?: Prisma.NestedEnumOfferStopActorNullableFilter<$PrismaModel>
 }
 
-export type EnumOfferRevisionStatusFilter<$PrismaModel = never> = {
-  equals?: $Enums.OfferRevisionStatus | Prisma.EnumOfferRevisionStatusFieldRefInput<$PrismaModel>
-  in?: $Enums.OfferRevisionStatus[] | Prisma.ListEnumOfferRevisionStatusFieldRefInput<$PrismaModel>
-  notIn?: $Enums.OfferRevisionStatus[] | Prisma.ListEnumOfferRevisionStatusFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumOfferRevisionStatusFilter<$PrismaModel> | $Enums.OfferRevisionStatus
-}
-
-export type EnumOfferRevisionStatusWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.OfferRevisionStatus | Prisma.EnumOfferRevisionStatusFieldRefInput<$PrismaModel>
-  in?: $Enums.OfferRevisionStatus[] | Prisma.ListEnumOfferRevisionStatusFieldRefInput<$PrismaModel>
-  notIn?: $Enums.OfferRevisionStatus[] | Prisma.ListEnumOfferRevisionStatusFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumOfferRevisionStatusWithAggregatesFilter<$PrismaModel> | $Enums.OfferRevisionStatus
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumOfferRevisionStatusFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumOfferRevisionStatusFilter<$PrismaModel>
-}
-
 export type EnumOfferReviewDecisionFilter<$PrismaModel = never> = {
   equals?: $Enums.OfferReviewDecision | Prisma.EnumOfferReviewDecisionFieldRefInput<$PrismaModel>
   in?: $Enums.OfferReviewDecision[] | Prisma.ListEnumOfferReviewDecisionFieldRefInput<$PrismaModel>
@@ -899,23 +882,6 @@ export type NestedEnumOfferStopActorNullableWithAggregatesFilter<$PrismaModel = 
   _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedEnumOfferStopActorNullableFilter<$PrismaModel>
   _max?: Prisma.NestedEnumOfferStopActorNullableFilter<$PrismaModel>
-}
-
-export type NestedEnumOfferRevisionStatusFilter<$PrismaModel = never> = {
-  equals?: $Enums.OfferRevisionStatus | Prisma.EnumOfferRevisionStatusFieldRefInput<$PrismaModel>
-  in?: $Enums.OfferRevisionStatus[] | Prisma.ListEnumOfferRevisionStatusFieldRefInput<$PrismaModel>
-  notIn?: $Enums.OfferRevisionStatus[] | Prisma.ListEnumOfferRevisionStatusFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumOfferRevisionStatusFilter<$PrismaModel> | $Enums.OfferRevisionStatus
-}
-
-export type NestedEnumOfferRevisionStatusWithAggregatesFilter<$PrismaModel = never> = {
-  equals?: $Enums.OfferRevisionStatus | Prisma.EnumOfferRevisionStatusFieldRefInput<$PrismaModel>
-  in?: $Enums.OfferRevisionStatus[] | Prisma.ListEnumOfferRevisionStatusFieldRefInput<$PrismaModel>
-  notIn?: $Enums.OfferRevisionStatus[] | Prisma.ListEnumOfferRevisionStatusFieldRefInput<$PrismaModel>
-  not?: Prisma.NestedEnumOfferRevisionStatusWithAggregatesFilter<$PrismaModel> | $Enums.OfferRevisionStatus
-  _count?: Prisma.NestedIntFilter<$PrismaModel>
-  _min?: Prisma.NestedEnumOfferRevisionStatusFilter<$PrismaModel>
-  _max?: Prisma.NestedEnumOfferRevisionStatusFilter<$PrismaModel>
 }
 
 export type NestedEnumOfferReviewDecisionFilter<$PrismaModel = never> = {

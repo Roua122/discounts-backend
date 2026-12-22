@@ -92,21 +92,10 @@ export class MerchantOffersController {
       offerId,
       dto,
     );
-    const message =
-      result.editMode === 'REVISION_PENDING_REVIEW'
-        ? 'تم إرسال تعديل العرض للمراجعة الإدارية، وتبقى النسخة المعتمدة الحالية سارية حتى الاعتماد'
-        : 'تم تحديث العرض وإعادة إرساله للمراجعة الإدارية بنجاح';
+    const message = result.wasApproved
+      ? 'تم تعديل العرض وإخفاؤه مؤقتاً لحين اعتماد التعديل من الإدارة'
+      : 'تم تحديث العرض وإعادة إرساله للمراجعة الإدارية بنجاح';
     return ok(result.offer, message);
-  }
-
-  @Post(':offerId/cancel-edit')
-  @HttpCode(HttpStatus.OK)
-  async cancelPendingEdit(
-    @CurrentUser() user: AuthenticatedUser,
-    @Param('offerId', new ParseUUIDPipe({ version: '4' })) offerId: string,
-  ) {
-    const data = await this.offersService.cancelPendingEdit(user, offerId);
-    return ok(data, 'تم إلغاء التعديل المعلّق بنجاح');
   }
 
   @Post(':offerId/stop')
@@ -117,6 +106,19 @@ export class MerchantOffersController {
     @Body() dto: StopOfferDto,
   ) {
     const data = await this.offersService.stopMerchantOffer(user, offerId, dto);
-    return ok(data, 'تم إيقاف العرض نهائياً بنجاح');
+    return ok(data, 'تم إيقاف العرض مؤقتاً بنجاح');
+  }
+
+  @Post(':offerId/reactivate')
+  @HttpCode(HttpStatus.OK)
+  async reactivateOwnOffer(
+    @CurrentUser() user: AuthenticatedUser,
+    @Param('offerId', new ParseUUIDPipe({ version: '4' })) offerId: string,
+  ) {
+    const data = await this.offersService.reactivateMerchantOffer(
+      user,
+      offerId,
+    );
+    return ok(data, 'تم إعادة تفعيل العرض بنجاح');
   }
 }

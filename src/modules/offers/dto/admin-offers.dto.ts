@@ -1,6 +1,5 @@
-import { Transform, Type } from 'class-transformer';
+import { Type } from 'class-transformer';
 import {
-  IsBoolean,
   IsEnum,
   IsInt,
   IsOptional,
@@ -21,15 +20,6 @@ export class ListAdminOffersQueryDto {
   @IsOptional()
   @IsEnum(OfferStatus, { message: 'حالة العرض غير صالحة' })
   status?: OfferStatus;
-
-  @IsOptional()
-  @Transform(({ value }) => {
-    if (value === 'true' || value === true) return true;
-    if (value === 'false' || value === false) return false;
-    return undefined;
-  })
-  @IsBoolean()
-  hasPendingEdit?: boolean;
 
   @IsOptional()
   @IsUUID('4')
@@ -121,13 +111,6 @@ export class AdminStopOfferDto {
     message: `سبب الإيقاف الإداري يجب ألا يتجاوز ${OFFER_LIMITS.REASON_MAX_LENGTH} حرفاً`,
   })
   reason!: string;
-}
-
-export class AdminReactivateOfferDto {
-  @IsOptional()
-  @IsString()
-  @MaxLength(OFFER_LIMITS.REASON_MAX_LENGTH)
-  reason?: string;
 }
 
 export class ListOfferReviewsQueryDto {

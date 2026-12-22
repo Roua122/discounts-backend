@@ -9,6 +9,7 @@ import type { App } from 'supertest/types';
 import { AppModule } from '../src/app.module';
 import { GlobalExceptionFilter } from '../src/common/errors/global-exception.filter';
 import { GoogleTokenVerifierService } from '../src/modules/auth/google-token-verifier.service';
+import { formatYemenDate } from '../src/modules/offers/offers.constants';
 import { PrismaService } from '../src/prisma/prisma.service';
 
 // Minimal valid 1x1 PNG binary buffer (passes PNG magic byte validation)
@@ -24,7 +25,7 @@ interface ApiBody<T = any> {
   error?: { code: string; message: string; details: unknown };
 }
 
-describe('FEAT-002 Full Live E2E Suite (Offers, Revisions, Moderation & Expiry)', () => {
+describe('FEAT-002 Full Live E2E Suite (Offers, Moderation, Decisions & Expiry)', () => {
   let app: INestApplication<App>;
   let prisma: PrismaService;
 
@@ -34,6 +35,11 @@ describe('FEAT-002 Full Live E2E Suite (Offers, Revisions, Moderation & Expiry)'
   const consumerEmail = `e2e.f2.c1.${runSuffix}@example.com`;
   const seedAdminEmail =
     process.env['SEED_ADMIN_EMAIL'] ?? 'admin@discounts.ye';
+
+  const todayYemen = formatYemenDate(new Date());
+  const nextWeekYemen = formatYemenDate(
+    new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
+  );
 
   let adminToken = '';
   let consumerToken = '';
@@ -161,7 +167,6 @@ describe('FEAT-002 Full Live E2E Suite (Offers, Revisions, Moderation & Expiry)'
 
     prisma = app.get(PrismaService);
 
-    // Fetch seeded reference data
     const cat = await prisma.businessCategory.findFirstOrThrow({
       where: { isActive: true },
     });
@@ -173,7 +178,6 @@ describe('FEAT-002 Full Live E2E Suite (Offers, Revisions, Moderation & Expiry)'
     governorateId = gov.id;
     districtId = gov.districts[0].id;
 
-    // 1. Login seeded admin
     const adminAuth = await loginViaEmailChallenge(
       seedAdminEmail,
       undefined,
@@ -181,7 +185,6 @@ describe('FEAT-002 Full Live E2E Suite (Offers, Revisions, Moderation & Expiry)'
     );
     adminToken = adminAuth.accessToken;
 
-    // 2. Register consumer
     const consumerAuth = await loginViaEmailChallenge(
       consumerEmail,
       'CONSUMER',
@@ -189,7 +192,6 @@ describe('FEAT-002 Full Live E2E Suite (Offers, Revisions, Moderation & Expiry)'
     consumerToken = consumerAuth.accessToken;
     consumerUserId = consumerAuth.userId;
 
-    // 3. Register & approve Merchant 1 and Merchant 2
     const m1Auth = await loginViaEmailChallenge(merchant1Email, 'MERCHANT');
     merchant1Token = m1Auth.accessToken;
     merchant1UserId = m1Auth.userId;
@@ -226,12 +228,6 @@ describe('FEAT-002 Full Live E2E Suite (Offers, Revisions, Moderation & Expiry)'
 
       if (offerIds.length > 0) {
         await prisma.offerReview.deleteMany({
-          where: { offerId: { in: offerIds } },
-        });
-        await prisma.offerRevisionImage.deleteMany({
-          where: { revision: { offerId: { in: offerIds } } },
-        });
-        await prisma.offerRevision.deleteMany({
           where: { offerId: { in: offerIds } },
         });
         await prisma.offerImage.deleteMany({
@@ -307,10 +303,10 @@ describe('FEAT-002 Full Live E2E Suite (Offers, Revisions, Moderation & Expiry)'
   });
 
   // ==========================================
-  // 1. ELIGIBILITY & MULTI-IMAGE UPLOAD
+  // 1. ELIGIBILITY, DEFAULTS & MULTI-IMAGE UPLOAD
   // ==========================================
 
-  it('AC-02: blocks consumer (non-approved merchant) from accessing merchant offers endpoints', async () => {
+  it('AC-02: blocks consumer (non-approved merchant) from merchant offers endpoints', async () => {
     const res = await request(app.getHttpServer())
       .get('/api/v1/merchant/offers')
       .set('Authorization', `Bearer ${consumerToken}`)
@@ -319,7 +315,7 @@ describe('FEAT-002 Full Live E2E Suite (Offers, Revisions, Moderation & Expiry)'
     expect((res.body as ApiBody).error?.code).toBe('MERCHANT_NOT_APPROVED');
   });
 
-  it('AC-03 / OPEN-08: uploads multiple images (2 images) via POST /api/v1/media/upload-multiple', async () => {
+  it('AC-03 / OPEN-08: uploads multiple images via POST /api/v1/media/upload-multiple', async () => {
     const res = await request(app.getHttpServer())
       .post('/api/v1/media/upload-multiple')
       .set('Authorization', `Bearer ${merchant1Token}`)
@@ -338,7 +334,6 @@ describe('FEAT-002 Full Live E2E Suite (Offers, Revisions, Moderation & Expiry)'
     expect(body.data).toHaveLength(2);
     merchant1AssetIds = body.data.map((a) => a.id);
 
-    // Also upload 1 image for merchant 2
     const m2Upload = await request(app.getHttpServer())
       .post('/api/v1/media/upload')
       .set('Authorization', `Bearer ${merchant2Token}`)
@@ -350,26 +345,26 @@ describe('FEAT-002 Full Live E2E Suite (Offers, Revisions, Moderation & Expiry)'
     merchant2AssetId = (m2Upload.body as ApiBody).data.id as string;
   });
 
-  it('FR-OFF-05 / AMB-05: fetches creation defaults prefilled from MerchantProfile', async () => {
+  it('FR-OFF-05 / OPEN-10 / OPEN-16: fetches creation defaults with category, location, currencies, and active quota', async () => {
     const res = await request(app.getHttpServer())
       .get('/api/v1/merchant/offers/defaults')
       .set('Authorization', `Bearer ${merchant1Token}`)
       .expect(200);
 
     const data = (res.body as ApiBody).data;
+    expect(data.businessCategory.id).toBe(categoryId);
     expect(data.location.governorate.id).toBe(governorateId);
     expect(data.location.district.id).toBe(districtId);
+    expect(data.defaults.supportedCurrencies).toEqual(['YER', 'SAR', 'USD']);
+    expect(data.quota.maxActiveOffersPerMerchant).toBe(10);
     expect(data.limits.maxImages).toBe(5);
   });
 
   // ==========================================
-  // 2. OFFER CREATION, PRICE & DISCOUNT VALIDATION
+  // 2. OFFER CREATION, PRICE, CATEGORY & DATE VALIDATION
   // ==========================================
 
-  it('AC-05: rejects discountedPrice >= originalPrice and manual discountPercentage injection', async () => {
-    const startsAt = new Date(Date.now() - 60_000).toISOString();
-    const endsAt = new Date(Date.now() + 7 * 86400_000).toISOString();
-
+  it('AC-05 / OPEN-09 / OPEN-10: rejects invalid prices, manual discountPercentage, and manual businessCategoryId', async () => {
     const equalPriceRes = await request(app.getHttpServer())
       .post('/api/v1/merchant/offers')
       .set('Authorization', `Bearer ${merchant1Token}`)
@@ -378,8 +373,8 @@ describe('FEAT-002 Full Live E2E Suite (Offers, Revisions, Moderation & Expiry)'
         description: 'وصف اختبار لرفض السعر المساوي للسعر السابق',
         originalPrice: 10000,
         discountedPrice: 10000,
-        startsAt,
-        endsAt,
+        startsAt: todayYemen,
+        endsAt: nextWeekYemen,
         images: [{ mediaAssetId: merchant1AssetIds[0] }],
       })
       .expect(400);
@@ -388,7 +383,6 @@ describe('FEAT-002 Full Live E2E Suite (Offers, Revisions, Moderation & Expiry)'
       'DISCOUNTED_PRICE_MUST_BE_LOWER',
     );
 
-    // Manual discountPercentage must be rejected by forbidNonWhitelisted
     await request(app.getHttpServer())
       .post('/api/v1/merchant/offers')
       .set('Authorization', `Bearer ${merchant1Token}`)
@@ -398,17 +392,30 @@ describe('FEAT-002 Full Live E2E Suite (Offers, Revisions, Moderation & Expiry)'
         originalPrice: 10000,
         discountedPrice: 7500,
         discountPercentage: 90,
-        startsAt,
-        endsAt,
+        startsAt: todayYemen,
+        endsAt: nextWeekYemen,
+        images: [{ mediaAssetId: merchant1AssetIds[0] }],
+      })
+      .expect(400);
+
+    // OPEN-10: businessCategoryId is not accepted from client (inherited from merchant)
+    await request(app.getHttpServer())
+      .post('/api/v1/merchant/offers')
+      .set('Authorization', `Bearer ${merchant1Token}`)
+      .send({
+        title: 'عرض يحاول تمرير تصنيف يدوياً',
+        description: 'وصف اختبار للالتزام التلقائي بتصنيف التاجر',
+        originalPrice: 10000,
+        discountedPrice: 7500,
+        businessCategoryId: categoryId,
+        startsAt: todayYemen,
+        endsAt: nextWeekYemen,
         images: [{ mediaAssetId: merchant1AssetIds[0] }],
       })
       .expect(400);
   });
 
-  it('AC-01, AC-03, AC-04, AC-12: creates offer in PENDING status with auto-filled location & 25% discount', async () => {
-    const startsAt = new Date(Date.now() - 60_000).toISOString();
-    const endsAt = new Date(Date.now() + 7 * 86400_000).toISOString();
-
+  it('AC-01, AC-03, AC-04, AC-12, OPEN-11: creates offer using YYYY-MM-DD in PENDING status with integer 25% discount', async () => {
     const res = await request(app.getHttpServer())
       .post('/api/v1/merchant/offers')
       .set('Authorization', `Bearer ${merchant1Token}`)
@@ -419,8 +426,8 @@ describe('FEAT-002 Full Live E2E Suite (Offers, Revisions, Moderation & Expiry)'
         originalPrice: 10000,
         discountedPrice: 7500,
         terms: 'العرض ساري للطلبات داخل المطعم فقط',
-        startsAt,
-        endsAt,
+        startsAt: todayYemen,
+        endsAt: nextWeekYemen,
         images: [
           { mediaAssetId: merchant1AssetIds[0], isPrimary: true, sortOrder: 0 },
           {
@@ -439,6 +446,9 @@ describe('FEAT-002 Full Live E2E Suite (Offers, Revisions, Moderation & Expiry)'
     expect(offer.isPublished).toBe(false);
     expect(offer.discountPercentage).toBe(25);
     expect(offer.currency).toBe('YER');
+    expect(offer.startDate).toBe(todayYemen);
+    expect(offer.endDate).toBe(nextWeekYemen);
+    expect(offer.category.id).toBe(categoryId);
     expect(offer.images).toHaveLength(2);
     expect(offer.location.governorate.id).toBe(governorateId);
     expect(offer.location.district.id).toBe(districtId);
@@ -467,7 +477,7 @@ describe('FEAT-002 Full Live E2E Suite (Offers, Revisions, Moderation & Expiry)'
   });
 
   // ==========================================
-  // 3. ADMIN MODERATION (REQUEST CHANGES, APPROVE, REJECT, EDIT REVISIONS)
+  // 3. ADMIN MODERATION (REQUEST CHANGES, APPROVE, REJECT, OPEN-03 EDIT)
   // ==========================================
 
   it('AC-14: blocks non-admin from calling admin offer moderation endpoints', async () => {
@@ -478,7 +488,7 @@ describe('FEAT-002 Full Live E2E Suite (Offers, Revisions, Moderation & Expiry)'
       .expect(403);
   });
 
-  it('AC-09 / OPEN-05: admin requests changes -> status CHANGES_REQUESTED -> merchant edits & resubmits -> PENDING', async () => {
+  it('AC-09 / OPEN-05: admin requests changes -> CHANGES_REQUESTED -> merchant edits & resubmits -> PENDING', async () => {
     const reqChangesRes = await request(app.getHttpServer())
       .post(`/api/v1/admin/offers/${offer1Id}/request-changes`)
       .set('Authorization', `Bearer ${adminToken}`)
@@ -517,7 +527,7 @@ describe('FEAT-002 Full Live E2E Suite (Offers, Revisions, Moderation & Expiry)'
     expect(offer.visibilityStatus).toBe('LIVE');
   });
 
-  it('AC-10 / OPEN-03: editing APPROVED offer keeps original live while revision awaits Admin review, then admin approves edit', async () => {
+  it('AC-10 / OPEN-03: editing APPROVED offer hides it temporarily (PENDING) until Admin approves again', async () => {
     const editRes = await request(app.getHttpServer())
       .patch(`/api/v1/merchant/offers/${offer1Id}`)
       .set('Authorization', `Bearer ${merchant1Token}`)
@@ -528,35 +538,25 @@ describe('FEAT-002 Full Live E2E Suite (Offers, Revisions, Moderation & Expiry)'
       .expect(200);
 
     const offerDuringReview = (editRes.body as ApiBody).data;
-    // Live offer stays APPROVED with old price 7500 (25%)
-    expect(offerDuringReview.status).toBe('APPROVED');
-    expect(offerDuringReview.isPublished).toBe(true);
-    expect(offerDuringReview.discountedPrice).toBe(7500);
-    expect(offerDuringReview.discountPercentage).toBe(25);
-    expect(offerDuringReview.hasPendingEdit).toBe(true);
-    // Pending revision carries new price 6000 (40%)
-    expect(offerDuringReview.pendingRevision.status).toBe('PENDING');
-    expect(offerDuringReview.pendingRevision.discountedPrice).toBe(6000);
-    expect(offerDuringReview.pendingRevision.discountPercentage).toBe(40);
+    expect(offerDuringReview.status).toBe('PENDING');
+    expect(offerDuringReview.isPublished).toBe(false);
+    expect(offerDuringReview.discountedPrice).toBe(6000);
+    expect(offerDuringReview.discountPercentage).toBe(40);
 
-    // Admin approves the pending edit
-    const approveEditRes = await request(app.getHttpServer())
+    const approveAgainRes = await request(app.getHttpServer())
       .post(`/api/v1/admin/offers/${offer1Id}/approve`)
       .set('Authorization', `Bearer ${adminToken}`)
-      .send({ note: 'اعتماد تعديل السعر' })
+      .send({ note: 'اعتماد التعديل' })
       .expect(200);
 
-    const offerAfterEditApproval = (approveEditRes.body as ApiBody).data;
-    expect(offerAfterEditApproval.status).toBe('APPROVED');
-    expect(offerAfterEditApproval.discountedPrice).toBe(6000);
-    expect(offerAfterEditApproval.discountPercentage).toBe(40);
-    expect(offerAfterEditApproval.hasPendingEdit).toBe(false);
+    const offerAfterReApproval = (approveAgainRes.body as ApiBody).data;
+    expect(offerAfterReApproval.status).toBe('APPROVED');
+    expect(offerAfterReApproval.isPublished).toBe(true);
+    expect(offerAfterReApproval.discountedPrice).toBe(6000);
+    expect(offerAfterReApproval.discountPercentage).toBe(40);
   });
 
-  it('AC-08: admin rejects a second offer with mandatory reason and merchant sees it in details', async () => {
-    const startsAt = new Date(Date.now() - 60_000).toISOString();
-    const endsAt = new Date(Date.now() + 5 * 86400_000).toISOString();
-
+  it('AC-08: admin rejects a second offer with mandatory reason and merchant sees it', async () => {
     const createRes = await request(app.getHttpServer())
       .post('/api/v1/merchant/offers')
       .set('Authorization', `Bearer ${merchant2Token}`)
@@ -566,15 +566,15 @@ describe('FEAT-002 Full Live E2E Suite (Offers, Revisions, Moderation & Expiry)'
           'هذا العرض مخصص للتحقق من مسار الرفض الإداري وإظهار السبب للتاجر',
         originalPrice: 5000,
         discountedPrice: 4000,
-        startsAt,
-        endsAt,
+        currency: 'SAR',
+        startsAt: todayYemen,
+        endsAt: nextWeekYemen,
         images: [{ mediaAssetId: merchant2AssetId }],
       })
       .expect(201);
 
     offer2Id = (createRes.body as ApiBody).data.id as string;
 
-    // Missing reason must fail 400
     await request(app.getHttpServer())
       .post(`/api/v1/admin/offers/${offer2Id}/reject`)
       .set('Authorization', `Bearer ${adminToken}`)
@@ -599,57 +599,51 @@ describe('FEAT-002 Full Live E2E Suite (Offers, Revisions, Moderation & Expiry)'
   });
 
   // ==========================================
-  // 4. STOP, ADMIN STOP, REACTIVATE, AUTO-EXPIRY & AUDIT LOG
+  // 4. STOP & REACTIVATE (OPEN-06), AUTO-EXPIRY & AUDIT LOG
   // ==========================================
 
-  it('AC-11 / OPEN-06: merchant stop is permanent (cannot edit stopped offer); admin can stop and reactivate', async () => {
-    // Merchant stops offer1 permanently
+  it('AC-11 / OPEN-06: merchant stop allows merchant reactivation; admin stop is permanent (stoppedBy=ADMIN)', async () => {
+    // Merchant stops offer1 temporarily
     const stopRes = await request(app.getHttpServer())
       .post(`/api/v1/merchant/offers/${offer1Id}/stop`)
       .set('Authorization', `Bearer ${merchant1Token}`)
-      .send({ reason: 'نفاد الكمية نهائياً' })
+      .send({ reason: 'نفاد الكمية مؤقتاً' })
       .expect(200);
     expect((stopRes.body as ApiBody).data.status).toBe('STOPPED');
-    expect((stopRes.body as ApiBody).data.isPublished).toBe(false);
+    expect((stopRes.body as ApiBody).data.stoppedBy).toBe('MERCHANT');
+    expect((stopRes.body as ApiBody).data.canMerchantReactivate).toBe(true);
 
-    // Merchant cannot edit a stopped offer
-    const editStoppedRes = await request(app.getHttpServer())
-      .patch(`/api/v1/merchant/offers/${offer1Id}`)
+    // Merchant reactivates own merchant-stopped offer
+    const reactivateRes = await request(app.getHttpServer())
+      .post(`/api/v1/merchant/offers/${offer1Id}/reactivate`)
       .set('Authorization', `Bearer ${merchant1Token}`)
-      .send({ title: 'محاولة تعديل عرض متوقف' })
-      .expect(400);
-    expect((editStoppedRes.body as ApiBody).error?.code).toBe(
-      'OFFER_NOT_EDITABLE',
-    );
-
-    // Admin reactivates it, then admin force-stops and reactivates
-    const adminReactivateRes1 = await request(app.getHttpServer())
-      .post(`/api/v1/admin/offers/${offer1Id}/reactivate`)
-      .set('Authorization', `Bearer ${adminToken}`)
-      .send({ reason: 'إعادة تفعيل إدارية' })
       .expect(200);
-    expect((adminReactivateRes1.body as ApiBody).data.status).toBe('APPROVED');
+    expect((reactivateRes.body as ApiBody).data.status).toBe('APPROVED');
+    expect((reactivateRes.body as ApiBody).data.isPublished).toBe(true);
 
+    // Admin permanently stops offer1 with mandatory reason
     const adminStopRes = await request(app.getHttpServer())
       .post(`/api/v1/admin/offers/${offer1Id}/stop`)
       .set('Authorization', `Bearer ${adminToken}`)
-      .send({ reason: 'مراجعة إدارية للأسعار' })
+      .send({ reason: 'مخالفة سياسة المحتوى التجاري' })
       .expect(200);
     expect((adminStopRes.body as ApiBody).data.status).toBe('STOPPED');
-    expect((adminStopRes.body as ApiBody).data.stoppedByRole).toBe('ADMIN');
+    expect((adminStopRes.body as ApiBody).data.stoppedBy).toBe('ADMIN');
+    expect((adminStopRes.body as ApiBody).data.canMerchantReactivate).toBe(
+      false,
+    );
 
-    const adminReactivateRes = await request(app.getHttpServer())
-      .post(`/api/v1/admin/offers/${offer1Id}/reactivate`)
-      .set('Authorization', `Bearer ${adminToken}`)
-      .send({ reason: 'انتهت المراجعة والأسعار سليمة' })
-      .expect(200);
-    expect((adminReactivateRes.body as ApiBody).data.status).toBe('APPROVED');
+    // Merchant CANNOT bypass admin stop
+    const forbiddenReactivate = await request(app.getHttpServer())
+      .post(`/api/v1/merchant/offers/${offer1Id}/reactivate`)
+      .set('Authorization', `Bearer ${merchant1Token}`)
+      .expect(403);
+    expect((forbiddenReactivate.body as ApiBody).error?.code).toBe(
+      'OFFER_STOPPED_BY_ADMIN',
+    );
   });
 
   it('AC-13 / FR-PUB-03: auto-expires offers once endsAt has passed', async () => {
-    const startsAt = new Date(Date.now() - 60_000).toISOString();
-    const endsAt = new Date(Date.now() + 2 * 86400_000).toISOString();
-
     const createRes = await request(app.getHttpServer())
       .post('/api/v1/merchant/offers')
       .set('Authorization', `Bearer ${merchant1Token}`)
@@ -659,8 +653,8 @@ describe('FEAT-002 Full Live E2E Suite (Offers, Revisions, Moderation & Expiry)'
           'عرض مخصص لاختبار الانتهاء التلقائي فور بلوغ تاريخ النهاية',
         originalPrice: 8000,
         discountedPrice: 6000,
-        startsAt,
-        endsAt,
+        startsAt: todayYemen,
+        endsAt: nextWeekYemen,
         images: [{ mediaAssetId: merchant1AssetIds[0] }],
       })
       .expect(201);
@@ -673,7 +667,6 @@ describe('FEAT-002 Full Live E2E Suite (Offers, Revisions, Moderation & Expiry)'
       .send({})
       .expect(200);
 
-    // Move endsAt into the past directly in DB to simulate passage of time
     await prisma.offer.update({
       where: { id: expiredOfferId },
       data: {
@@ -692,7 +685,7 @@ describe('FEAT-002 Full Live E2E Suite (Offers, Revisions, Moderation & Expiry)'
     expect((detailRes.body as ApiBody).data.expiredAt).not.toBeNull();
   });
 
-  it('AC-06 / OPEN-14 / OPEN-15: verifies merchant list stats, admin KPIs, and immutable offer-reviews audit log', async () => {
+  it('AC-06 / OPEN-14 / OPEN-15: verifies merchant stats, admin KPIs, and immutable offer-reviews audit log', async () => {
     const merchantListRes = await request(app.getHttpServer())
       .get('/api/v1/merchant/offers')
       .set('Authorization', `Bearer ${merchant1Token}`)
@@ -700,7 +693,7 @@ describe('FEAT-002 Full Live E2E Suite (Offers, Revisions, Moderation & Expiry)'
 
     const mData = (merchantListRes.body as ApiBody).data;
     expect(mData.items.length).toBeGreaterThanOrEqual(2);
-    expect(mData.stats.approved).toBeGreaterThanOrEqual(1);
+    expect(mData.stats.stopped).toBeGreaterThanOrEqual(1);
     expect(mData.stats.expired).toBeGreaterThanOrEqual(1);
 
     const statsRes = await request(app.getHttpServer())
@@ -726,13 +719,7 @@ describe('FEAT-002 Full Live E2E Suite (Offers, Revisions, Moderation & Expiry)'
       (reviewsRes.body as ApiBody).data.items as Array<{ decision: string }>
     ).map((r) => r.decision);
     expect(decisions).toEqual(
-      expect.arrayContaining([
-        'REQUEST_CHANGES',
-        'APPROVE',
-        'APPROVE_EDIT',
-        'ADMIN_STOP',
-        'ADMIN_REACTIVATE',
-      ]),
+      expect.arrayContaining(['REQUEST_CHANGES', 'APPROVE', 'ADMIN_STOP']),
     );
   });
 });

@@ -6,13 +6,15 @@ import {
 import { AppException } from '../../common/errors/app-exception';
 import {
   computeOfferVisibility,
+  formatYemenDate,
+  parseOfferDateInput,
   validateOfferDates,
   validatePricesAndCalculateDiscount,
 } from './offers.constants';
 
 describe('offers.constants (Pricing, Dates & Visibility)', () => {
-  describe('validatePricesAndCalculateDiscount', () => {
-    it('calculates exact 25% discount for 10000 -> 7500 (AC-04)', () => {
+  describe('validatePricesAndCalculateDiscount (OPEN-09)', () => {
+    it('calculates exact integer 25% discount for 10000 -> 7500 (AC-04)', () => {
       const result = validatePricesAndCalculateDiscount(10000, 7500);
       expect(result).toEqual({
         originalPrice: 10000,
@@ -21,18 +23,19 @@ describe('offers.constants (Pricing, Dates & Visibility)', () => {
       });
     });
 
-    it('rounds repeating percentages to 2 decimal places', () => {
-      const result = validatePricesAndCalculateDiscount(300, 200);
-      expect(result.discountPercentage).toBe(33.33);
+    it('rounds discountPercentage to nearest integer (OPEN-09)', () => {
+      expect(
+        validatePricesAndCalculateDiscount(300, 200).discountPercentage,
+      ).toBe(33);
+      expect(
+        validatePricesAndCalculateDiscount(300, 100).discountPercentage,
+      ).toBe(67);
     });
 
-    it('rejects discountedPrice equal to originalPrice (AC-05)', () => {
+    it('rejects discountedPrice equal to or higher than originalPrice (AC-05)', () => {
       expect(() => validatePricesAndCalculateDiscount(5000, 5000)).toThrow(
         AppException,
       );
-    });
-
-    it('rejects discountedPrice higher than originalPrice (AC-05)', () => {
       expect(() => validatePricesAndCalculateDiscount(5000, 6000)).toThrow(
         AppException,
       );
@@ -51,44 +54,52 @@ describe('offers.constants (Pricing, Dates & Visibility)', () => {
     });
   });
 
-  describe('validateOfferDates', () => {
-    const fixedNow = new Date('2026-12-20T10:00:00.000Z');
+  describe('parseOfferDateInput & validateOfferDates (OPEN-11)', () => {
+    const fixedNow = new Date('2026-12-23T09:00:00.000Z'); // 12:00 Yemen time (UTC+3)
 
-    it('accepts valid future range where endsAt > startsAt', () => {
+    it('normalizes YYYY-MM-DD start to 00:00+03:00 and end to 23:59:59.999+03:00', () => {
+      const start = parseOfferDateInput('2026-12-23', 'start');
+      const end = parseOfferDateInput('2026-12-23', 'end');
+
+      expect(start.toISOString()).toBe('2026-12-22T21:00:00.000Z');
+      expect(end.toISOString()).toBe('2026-12-23T20:59:59.999Z');
+      expect(formatYemenDate(start)).toBe('2026-12-23');
+      expect(formatYemenDate(end)).toBe('2026-12-23');
+    });
+
+    it('accepts same-day offer when using YYYY-MM-DD (00:00 -> 23:59 Yemen time)', () => {
       const { startsAt, endsAt } = validateOfferDates(
-        '2026-12-20T12:00:00.000Z',
-        '2026-12-25T12:00:00.000Z',
+        '2026-12-23',
+        '2026-12-23',
         fixedNow,
       );
       expect(endsAt.getTime()).toBeGreaterThan(startsAt.getTime());
     });
 
-    it('rejects endsAt <= startsAt', () => {
+    it('rejects end date earlier than start date', () => {
       expect(() =>
-        validateOfferDates(
-          '2026-12-25T12:00:00.000Z',
-          '2026-12-25T12:00:00.000Z',
-          fixedNow,
-        ),
+        validateOfferDates('2026-12-25', '2026-12-24', fixedNow),
       ).toThrow(AppException);
     });
 
-    it('rejects endsAt in the past', () => {
+    it('rejects end date already in the past', () => {
       expect(() =>
-        validateOfferDates(
-          '2026-12-10T12:00:00.000Z',
-          '2026-12-19T12:00:00.000Z',
-          fixedNow,
-        ),
+        validateOfferDates('2026-12-10', '2026-12-22', fixedNow),
+      ).toThrow(AppException);
+    });
+
+    it('rejects impossible calendar date like 2026-02-31', () => {
+      expect(() =>
+        validateOfferDates('2026-02-31', '2026-12-30', fixedNow),
       ).toThrow(AppException);
     });
   });
 
   describe('computeOfferVisibility', () => {
-    const now = new Date('2026-12-20T12:00:00.000Z');
-    const past = new Date('2026-12-19T12:00:00.000Z');
-    const future = new Date('2026-12-25T12:00:00.000Z');
-    const laterFuture = new Date('2026-12-30T12:00:00.000Z');
+    const now = new Date('2026-12-23T12:00:00.000Z');
+    const past = new Date('2026-12-22T21:00:00.000Z');
+    const future = new Date('2026-12-25T20:59:59.999Z');
+    const laterFuture = new Date('2026-12-30T20:59:59.999Z');
 
     it('returns LIVE for APPROVED active offer of an APPROVED merchant', () => {
       expect(
@@ -138,7 +149,7 @@ describe('offers.constants (Pricing, Dates & Visibility)', () => {
       });
     });
 
-    it('returns NOT_PUBLISHED for PENDING / REJECTED / STOPPED / EXPIRED (AC-12)', () => {
+    it('returns NOT_PUBLISHED for non-APPROVED statuses (AC-12)', () => {
       for (const status of [
         OfferStatus.PENDING,
         OfferStatus.REJECTED,

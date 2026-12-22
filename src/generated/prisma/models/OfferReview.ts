@@ -27,7 +27,6 @@ export type AggregateOfferReview = {
 export type OfferReviewMinAggregateOutputType = {
   id: string | null
   offerId: string | null
-  revisionId: string | null
   reviewerUserId: string | null
   decision: $Enums.OfferReviewDecision | null
   previousStatus: $Enums.OfferStatus | null
@@ -39,7 +38,6 @@ export type OfferReviewMinAggregateOutputType = {
 export type OfferReviewMaxAggregateOutputType = {
   id: string | null
   offerId: string | null
-  revisionId: string | null
   reviewerUserId: string | null
   decision: $Enums.OfferReviewDecision | null
   previousStatus: $Enums.OfferStatus | null
@@ -51,7 +49,6 @@ export type OfferReviewMaxAggregateOutputType = {
 export type OfferReviewCountAggregateOutputType = {
   id: number
   offerId: number
-  revisionId: number
   reviewerUserId: number
   decision: number
   previousStatus: number
@@ -65,7 +62,6 @@ export type OfferReviewCountAggregateOutputType = {
 export type OfferReviewMinAggregateInputType = {
   id?: true
   offerId?: true
-  revisionId?: true
   reviewerUserId?: true
   decision?: true
   previousStatus?: true
@@ -77,7 +73,6 @@ export type OfferReviewMinAggregateInputType = {
 export type OfferReviewMaxAggregateInputType = {
   id?: true
   offerId?: true
-  revisionId?: true
   reviewerUserId?: true
   decision?: true
   previousStatus?: true
@@ -89,7 +84,6 @@ export type OfferReviewMaxAggregateInputType = {
 export type OfferReviewCountAggregateInputType = {
   id?: true
   offerId?: true
-  revisionId?: true
   reviewerUserId?: true
   decision?: true
   previousStatus?: true
@@ -174,7 +168,6 @@ export type OfferReviewGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inte
 export type OfferReviewGroupByOutputType = {
   id: string
   offerId: string
-  revisionId: string | null
   reviewerUserId: string
   decision: $Enums.OfferReviewDecision
   previousStatus: $Enums.OfferStatus
@@ -207,7 +200,6 @@ export type OfferReviewWhereInput = {
   NOT?: Prisma.OfferReviewWhereInput | Prisma.OfferReviewWhereInput[]
   id?: Prisma.UuidFilter<"OfferReview"> | string
   offerId?: Prisma.UuidFilter<"OfferReview"> | string
-  revisionId?: Prisma.UuidNullableFilter<"OfferReview"> | string | null
   reviewerUserId?: Prisma.UuidFilter<"OfferReview"> | string
   decision?: Prisma.EnumOfferReviewDecisionFilter<"OfferReview"> | $Enums.OfferReviewDecision
   previousStatus?: Prisma.EnumOfferStatusFilter<"OfferReview"> | $Enums.OfferStatus
@@ -215,14 +207,12 @@ export type OfferReviewWhereInput = {
   reason?: Prisma.StringNullableFilter<"OfferReview"> | string | null
   decidedAt?: Prisma.DateTimeFilter<"OfferReview"> | Date | string
   offer?: Prisma.XOR<Prisma.OfferScalarRelationFilter, Prisma.OfferWhereInput>
-  revision?: Prisma.XOR<Prisma.OfferRevisionNullableScalarRelationFilter, Prisma.OfferRevisionWhereInput> | null
   reviewerUser?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }
 
 export type OfferReviewOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   offerId?: Prisma.SortOrder
-  revisionId?: Prisma.SortOrderInput | Prisma.SortOrder
   reviewerUserId?: Prisma.SortOrder
   decision?: Prisma.SortOrder
   previousStatus?: Prisma.SortOrder
@@ -230,7 +220,6 @@ export type OfferReviewOrderByWithRelationInput = {
   reason?: Prisma.SortOrderInput | Prisma.SortOrder
   decidedAt?: Prisma.SortOrder
   offer?: Prisma.OfferOrderByWithRelationInput
-  revision?: Prisma.OfferRevisionOrderByWithRelationInput
   reviewerUser?: Prisma.UserOrderByWithRelationInput
 }
 
@@ -240,7 +229,6 @@ export type OfferReviewWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.OfferReviewWhereInput[]
   NOT?: Prisma.OfferReviewWhereInput | Prisma.OfferReviewWhereInput[]
   offerId?: Prisma.UuidFilter<"OfferReview"> | string
-  revisionId?: Prisma.UuidNullableFilter<"OfferReview"> | string | null
   reviewerUserId?: Prisma.UuidFilter<"OfferReview"> | string
   decision?: Prisma.EnumOfferReviewDecisionFilter<"OfferReview"> | $Enums.OfferReviewDecision
   previousStatus?: Prisma.EnumOfferStatusFilter<"OfferReview"> | $Enums.OfferStatus
@@ -248,14 +236,12 @@ export type OfferReviewWhereUniqueInput = Prisma.AtLeast<{
   reason?: Prisma.StringNullableFilter<"OfferReview"> | string | null
   decidedAt?: Prisma.DateTimeFilter<"OfferReview"> | Date | string
   offer?: Prisma.XOR<Prisma.OfferScalarRelationFilter, Prisma.OfferWhereInput>
-  revision?: Prisma.XOR<Prisma.OfferRevisionNullableScalarRelationFilter, Prisma.OfferRevisionWhereInput> | null
   reviewerUser?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }, "id">
 
 export type OfferReviewOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   offerId?: Prisma.SortOrder
-  revisionId?: Prisma.SortOrderInput | Prisma.SortOrder
   reviewerUserId?: Prisma.SortOrder
   decision?: Prisma.SortOrder
   previousStatus?: Prisma.SortOrder
@@ -273,7 +259,6 @@ export type OfferReviewScalarWhereWithAggregatesInput = {
   NOT?: Prisma.OfferReviewScalarWhereWithAggregatesInput | Prisma.OfferReviewScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"OfferReview"> | string
   offerId?: Prisma.UuidWithAggregatesFilter<"OfferReview"> | string
-  revisionId?: Prisma.UuidNullableWithAggregatesFilter<"OfferReview"> | string | null
   reviewerUserId?: Prisma.UuidWithAggregatesFilter<"OfferReview"> | string
   decision?: Prisma.EnumOfferReviewDecisionWithAggregatesFilter<"OfferReview"> | $Enums.OfferReviewDecision
   previousStatus?: Prisma.EnumOfferStatusWithAggregatesFilter<"OfferReview"> | $Enums.OfferStatus
@@ -290,14 +275,12 @@ export type OfferReviewCreateInput = {
   reason?: string | null
   decidedAt?: Date | string
   offer: Prisma.OfferCreateNestedOneWithoutReviewsInput
-  revision?: Prisma.OfferRevisionCreateNestedOneWithoutReviewsInput
   reviewerUser: Prisma.UserCreateNestedOneWithoutReviewedOfferDecisionsInput
 }
 
 export type OfferReviewUncheckedCreateInput = {
   id?: string
   offerId: string
-  revisionId?: string | null
   reviewerUserId: string
   decision: $Enums.OfferReviewDecision
   previousStatus: $Enums.OfferStatus
@@ -314,14 +297,12 @@ export type OfferReviewUpdateInput = {
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   decidedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   offer?: Prisma.OfferUpdateOneRequiredWithoutReviewsNestedInput
-  revision?: Prisma.OfferRevisionUpdateOneWithoutReviewsNestedInput
   reviewerUser?: Prisma.UserUpdateOneRequiredWithoutReviewedOfferDecisionsNestedInput
 }
 
 export type OfferReviewUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   offerId?: Prisma.StringFieldUpdateOperationsInput | string
-  revisionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewerUserId?: Prisma.StringFieldUpdateOperationsInput | string
   decision?: Prisma.EnumOfferReviewDecisionFieldUpdateOperationsInput | $Enums.OfferReviewDecision
   previousStatus?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
@@ -333,7 +314,6 @@ export type OfferReviewUncheckedUpdateInput = {
 export type OfferReviewCreateManyInput = {
   id?: string
   offerId: string
-  revisionId?: string | null
   reviewerUserId: string
   decision: $Enums.OfferReviewDecision
   previousStatus: $Enums.OfferStatus
@@ -354,7 +334,6 @@ export type OfferReviewUpdateManyMutationInput = {
 export type OfferReviewUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   offerId?: Prisma.StringFieldUpdateOperationsInput | string
-  revisionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewerUserId?: Prisma.StringFieldUpdateOperationsInput | string
   decision?: Prisma.EnumOfferReviewDecisionFieldUpdateOperationsInput | $Enums.OfferReviewDecision
   previousStatus?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
@@ -376,7 +355,6 @@ export type OfferReviewOrderByRelationAggregateInput = {
 export type OfferReviewCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   offerId?: Prisma.SortOrder
-  revisionId?: Prisma.SortOrder
   reviewerUserId?: Prisma.SortOrder
   decision?: Prisma.SortOrder
   previousStatus?: Prisma.SortOrder
@@ -388,7 +366,6 @@ export type OfferReviewCountOrderByAggregateInput = {
 export type OfferReviewMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   offerId?: Prisma.SortOrder
-  revisionId?: Prisma.SortOrder
   reviewerUserId?: Prisma.SortOrder
   decision?: Prisma.SortOrder
   previousStatus?: Prisma.SortOrder
@@ -400,7 +377,6 @@ export type OfferReviewMaxOrderByAggregateInput = {
 export type OfferReviewMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   offerId?: Prisma.SortOrder
-  revisionId?: Prisma.SortOrder
   reviewerUserId?: Prisma.SortOrder
   decision?: Prisma.SortOrder
   previousStatus?: Prisma.SortOrder
@@ -493,48 +469,6 @@ export type OfferReviewUncheckedUpdateManyWithoutOfferNestedInput = {
   deleteMany?: Prisma.OfferReviewScalarWhereInput | Prisma.OfferReviewScalarWhereInput[]
 }
 
-export type OfferReviewCreateNestedManyWithoutRevisionInput = {
-  create?: Prisma.XOR<Prisma.OfferReviewCreateWithoutRevisionInput, Prisma.OfferReviewUncheckedCreateWithoutRevisionInput> | Prisma.OfferReviewCreateWithoutRevisionInput[] | Prisma.OfferReviewUncheckedCreateWithoutRevisionInput[]
-  connectOrCreate?: Prisma.OfferReviewCreateOrConnectWithoutRevisionInput | Prisma.OfferReviewCreateOrConnectWithoutRevisionInput[]
-  createMany?: Prisma.OfferReviewCreateManyRevisionInputEnvelope
-  connect?: Prisma.OfferReviewWhereUniqueInput | Prisma.OfferReviewWhereUniqueInput[]
-}
-
-export type OfferReviewUncheckedCreateNestedManyWithoutRevisionInput = {
-  create?: Prisma.XOR<Prisma.OfferReviewCreateWithoutRevisionInput, Prisma.OfferReviewUncheckedCreateWithoutRevisionInput> | Prisma.OfferReviewCreateWithoutRevisionInput[] | Prisma.OfferReviewUncheckedCreateWithoutRevisionInput[]
-  connectOrCreate?: Prisma.OfferReviewCreateOrConnectWithoutRevisionInput | Prisma.OfferReviewCreateOrConnectWithoutRevisionInput[]
-  createMany?: Prisma.OfferReviewCreateManyRevisionInputEnvelope
-  connect?: Prisma.OfferReviewWhereUniqueInput | Prisma.OfferReviewWhereUniqueInput[]
-}
-
-export type OfferReviewUpdateManyWithoutRevisionNestedInput = {
-  create?: Prisma.XOR<Prisma.OfferReviewCreateWithoutRevisionInput, Prisma.OfferReviewUncheckedCreateWithoutRevisionInput> | Prisma.OfferReviewCreateWithoutRevisionInput[] | Prisma.OfferReviewUncheckedCreateWithoutRevisionInput[]
-  connectOrCreate?: Prisma.OfferReviewCreateOrConnectWithoutRevisionInput | Prisma.OfferReviewCreateOrConnectWithoutRevisionInput[]
-  upsert?: Prisma.OfferReviewUpsertWithWhereUniqueWithoutRevisionInput | Prisma.OfferReviewUpsertWithWhereUniqueWithoutRevisionInput[]
-  createMany?: Prisma.OfferReviewCreateManyRevisionInputEnvelope
-  set?: Prisma.OfferReviewWhereUniqueInput | Prisma.OfferReviewWhereUniqueInput[]
-  disconnect?: Prisma.OfferReviewWhereUniqueInput | Prisma.OfferReviewWhereUniqueInput[]
-  delete?: Prisma.OfferReviewWhereUniqueInput | Prisma.OfferReviewWhereUniqueInput[]
-  connect?: Prisma.OfferReviewWhereUniqueInput | Prisma.OfferReviewWhereUniqueInput[]
-  update?: Prisma.OfferReviewUpdateWithWhereUniqueWithoutRevisionInput | Prisma.OfferReviewUpdateWithWhereUniqueWithoutRevisionInput[]
-  updateMany?: Prisma.OfferReviewUpdateManyWithWhereWithoutRevisionInput | Prisma.OfferReviewUpdateManyWithWhereWithoutRevisionInput[]
-  deleteMany?: Prisma.OfferReviewScalarWhereInput | Prisma.OfferReviewScalarWhereInput[]
-}
-
-export type OfferReviewUncheckedUpdateManyWithoutRevisionNestedInput = {
-  create?: Prisma.XOR<Prisma.OfferReviewCreateWithoutRevisionInput, Prisma.OfferReviewUncheckedCreateWithoutRevisionInput> | Prisma.OfferReviewCreateWithoutRevisionInput[] | Prisma.OfferReviewUncheckedCreateWithoutRevisionInput[]
-  connectOrCreate?: Prisma.OfferReviewCreateOrConnectWithoutRevisionInput | Prisma.OfferReviewCreateOrConnectWithoutRevisionInput[]
-  upsert?: Prisma.OfferReviewUpsertWithWhereUniqueWithoutRevisionInput | Prisma.OfferReviewUpsertWithWhereUniqueWithoutRevisionInput[]
-  createMany?: Prisma.OfferReviewCreateManyRevisionInputEnvelope
-  set?: Prisma.OfferReviewWhereUniqueInput | Prisma.OfferReviewWhereUniqueInput[]
-  disconnect?: Prisma.OfferReviewWhereUniqueInput | Prisma.OfferReviewWhereUniqueInput[]
-  delete?: Prisma.OfferReviewWhereUniqueInput | Prisma.OfferReviewWhereUniqueInput[]
-  connect?: Prisma.OfferReviewWhereUniqueInput | Prisma.OfferReviewWhereUniqueInput[]
-  update?: Prisma.OfferReviewUpdateWithWhereUniqueWithoutRevisionInput | Prisma.OfferReviewUpdateWithWhereUniqueWithoutRevisionInput[]
-  updateMany?: Prisma.OfferReviewUpdateManyWithWhereWithoutRevisionInput | Prisma.OfferReviewUpdateManyWithWhereWithoutRevisionInput[]
-  deleteMany?: Prisma.OfferReviewScalarWhereInput | Prisma.OfferReviewScalarWhereInput[]
-}
-
 export type EnumOfferReviewDecisionFieldUpdateOperationsInput = {
   set?: $Enums.OfferReviewDecision
 }
@@ -547,13 +481,11 @@ export type OfferReviewCreateWithoutReviewerUserInput = {
   reason?: string | null
   decidedAt?: Date | string
   offer: Prisma.OfferCreateNestedOneWithoutReviewsInput
-  revision?: Prisma.OfferRevisionCreateNestedOneWithoutReviewsInput
 }
 
 export type OfferReviewUncheckedCreateWithoutReviewerUserInput = {
   id?: string
   offerId: string
-  revisionId?: string | null
   decision: $Enums.OfferReviewDecision
   previousStatus: $Enums.OfferStatus
   newStatus: $Enums.OfferStatus
@@ -593,7 +525,6 @@ export type OfferReviewScalarWhereInput = {
   NOT?: Prisma.OfferReviewScalarWhereInput | Prisma.OfferReviewScalarWhereInput[]
   id?: Prisma.UuidFilter<"OfferReview"> | string
   offerId?: Prisma.UuidFilter<"OfferReview"> | string
-  revisionId?: Prisma.UuidNullableFilter<"OfferReview"> | string | null
   reviewerUserId?: Prisma.UuidFilter<"OfferReview"> | string
   decision?: Prisma.EnumOfferReviewDecisionFilter<"OfferReview"> | $Enums.OfferReviewDecision
   previousStatus?: Prisma.EnumOfferStatusFilter<"OfferReview"> | $Enums.OfferStatus
@@ -609,13 +540,11 @@ export type OfferReviewCreateWithoutOfferInput = {
   newStatus: $Enums.OfferStatus
   reason?: string | null
   decidedAt?: Date | string
-  revision?: Prisma.OfferRevisionCreateNestedOneWithoutReviewsInput
   reviewerUser: Prisma.UserCreateNestedOneWithoutReviewedOfferDecisionsInput
 }
 
 export type OfferReviewUncheckedCreateWithoutOfferInput = {
   id?: string
-  revisionId?: string | null
   reviewerUserId: string
   decision: $Enums.OfferReviewDecision
   previousStatus: $Enums.OfferStatus
@@ -650,57 +579,9 @@ export type OfferReviewUpdateManyWithWhereWithoutOfferInput = {
   data: Prisma.XOR<Prisma.OfferReviewUpdateManyMutationInput, Prisma.OfferReviewUncheckedUpdateManyWithoutOfferInput>
 }
 
-export type OfferReviewCreateWithoutRevisionInput = {
-  id?: string
-  decision: $Enums.OfferReviewDecision
-  previousStatus: $Enums.OfferStatus
-  newStatus: $Enums.OfferStatus
-  reason?: string | null
-  decidedAt?: Date | string
-  offer: Prisma.OfferCreateNestedOneWithoutReviewsInput
-  reviewerUser: Prisma.UserCreateNestedOneWithoutReviewedOfferDecisionsInput
-}
-
-export type OfferReviewUncheckedCreateWithoutRevisionInput = {
-  id?: string
-  reviewerUserId: string
-  decision: $Enums.OfferReviewDecision
-  previousStatus: $Enums.OfferStatus
-  newStatus: $Enums.OfferStatus
-  reason?: string | null
-  decidedAt?: Date | string
-}
-
-export type OfferReviewCreateOrConnectWithoutRevisionInput = {
-  where: Prisma.OfferReviewWhereUniqueInput
-  create: Prisma.XOR<Prisma.OfferReviewCreateWithoutRevisionInput, Prisma.OfferReviewUncheckedCreateWithoutRevisionInput>
-}
-
-export type OfferReviewCreateManyRevisionInputEnvelope = {
-  data: Prisma.OfferReviewCreateManyRevisionInput | Prisma.OfferReviewCreateManyRevisionInput[]
-  skipDuplicates?: boolean
-}
-
-export type OfferReviewUpsertWithWhereUniqueWithoutRevisionInput = {
-  where: Prisma.OfferReviewWhereUniqueInput
-  update: Prisma.XOR<Prisma.OfferReviewUpdateWithoutRevisionInput, Prisma.OfferReviewUncheckedUpdateWithoutRevisionInput>
-  create: Prisma.XOR<Prisma.OfferReviewCreateWithoutRevisionInput, Prisma.OfferReviewUncheckedCreateWithoutRevisionInput>
-}
-
-export type OfferReviewUpdateWithWhereUniqueWithoutRevisionInput = {
-  where: Prisma.OfferReviewWhereUniqueInput
-  data: Prisma.XOR<Prisma.OfferReviewUpdateWithoutRevisionInput, Prisma.OfferReviewUncheckedUpdateWithoutRevisionInput>
-}
-
-export type OfferReviewUpdateManyWithWhereWithoutRevisionInput = {
-  where: Prisma.OfferReviewScalarWhereInput
-  data: Prisma.XOR<Prisma.OfferReviewUpdateManyMutationInput, Prisma.OfferReviewUncheckedUpdateManyWithoutRevisionInput>
-}
-
 export type OfferReviewCreateManyReviewerUserInput = {
   id?: string
   offerId: string
-  revisionId?: string | null
   decision: $Enums.OfferReviewDecision
   previousStatus: $Enums.OfferStatus
   newStatus: $Enums.OfferStatus
@@ -716,13 +597,11 @@ export type OfferReviewUpdateWithoutReviewerUserInput = {
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   decidedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   offer?: Prisma.OfferUpdateOneRequiredWithoutReviewsNestedInput
-  revision?: Prisma.OfferRevisionUpdateOneWithoutReviewsNestedInput
 }
 
 export type OfferReviewUncheckedUpdateWithoutReviewerUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   offerId?: Prisma.StringFieldUpdateOperationsInput | string
-  revisionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   decision?: Prisma.EnumOfferReviewDecisionFieldUpdateOperationsInput | $Enums.OfferReviewDecision
   previousStatus?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
   newStatus?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
@@ -733,7 +612,6 @@ export type OfferReviewUncheckedUpdateWithoutReviewerUserInput = {
 export type OfferReviewUncheckedUpdateManyWithoutReviewerUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   offerId?: Prisma.StringFieldUpdateOperationsInput | string
-  revisionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   decision?: Prisma.EnumOfferReviewDecisionFieldUpdateOperationsInput | $Enums.OfferReviewDecision
   previousStatus?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
   newStatus?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
@@ -743,7 +621,6 @@ export type OfferReviewUncheckedUpdateManyWithoutReviewerUserInput = {
 
 export type OfferReviewCreateManyOfferInput = {
   id?: string
-  revisionId?: string | null
   reviewerUserId: string
   decision: $Enums.OfferReviewDecision
   previousStatus: $Enums.OfferStatus
@@ -759,13 +636,11 @@ export type OfferReviewUpdateWithoutOfferInput = {
   newStatus?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   decidedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  revision?: Prisma.OfferRevisionUpdateOneWithoutReviewsNestedInput
   reviewerUser?: Prisma.UserUpdateOneRequiredWithoutReviewedOfferDecisionsNestedInput
 }
 
 export type OfferReviewUncheckedUpdateWithoutOfferInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  revisionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewerUserId?: Prisma.StringFieldUpdateOperationsInput | string
   decision?: Prisma.EnumOfferReviewDecisionFieldUpdateOperationsInput | $Enums.OfferReviewDecision
   previousStatus?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
@@ -775,48 +650,6 @@ export type OfferReviewUncheckedUpdateWithoutOfferInput = {
 }
 
 export type OfferReviewUncheckedUpdateManyWithoutOfferInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  revisionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  reviewerUserId?: Prisma.StringFieldUpdateOperationsInput | string
-  decision?: Prisma.EnumOfferReviewDecisionFieldUpdateOperationsInput | $Enums.OfferReviewDecision
-  previousStatus?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
-  newStatus?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
-  reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  decidedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type OfferReviewCreateManyRevisionInput = {
-  id?: string
-  reviewerUserId: string
-  decision: $Enums.OfferReviewDecision
-  previousStatus: $Enums.OfferStatus
-  newStatus: $Enums.OfferStatus
-  reason?: string | null
-  decidedAt?: Date | string
-}
-
-export type OfferReviewUpdateWithoutRevisionInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  decision?: Prisma.EnumOfferReviewDecisionFieldUpdateOperationsInput | $Enums.OfferReviewDecision
-  previousStatus?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
-  newStatus?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
-  reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  decidedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  offer?: Prisma.OfferUpdateOneRequiredWithoutReviewsNestedInput
-  reviewerUser?: Prisma.UserUpdateOneRequiredWithoutReviewedOfferDecisionsNestedInput
-}
-
-export type OfferReviewUncheckedUpdateWithoutRevisionInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  reviewerUserId?: Prisma.StringFieldUpdateOperationsInput | string
-  decision?: Prisma.EnumOfferReviewDecisionFieldUpdateOperationsInput | $Enums.OfferReviewDecision
-  previousStatus?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
-  newStatus?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
-  reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  decidedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type OfferReviewUncheckedUpdateManyWithoutRevisionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   reviewerUserId?: Prisma.StringFieldUpdateOperationsInput | string
   decision?: Prisma.EnumOfferReviewDecisionFieldUpdateOperationsInput | $Enums.OfferReviewDecision
@@ -831,7 +664,6 @@ export type OfferReviewUncheckedUpdateManyWithoutRevisionInput = {
 export type OfferReviewSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   offerId?: boolean
-  revisionId?: boolean
   reviewerUserId?: boolean
   decision?: boolean
   previousStatus?: boolean
@@ -839,14 +671,12 @@ export type OfferReviewSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   reason?: boolean
   decidedAt?: boolean
   offer?: boolean | Prisma.OfferDefaultArgs<ExtArgs>
-  revision?: boolean | Prisma.OfferReview$revisionArgs<ExtArgs>
   reviewerUser?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["offerReview"]>
 
 export type OfferReviewSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   offerId?: boolean
-  revisionId?: boolean
   reviewerUserId?: boolean
   decision?: boolean
   previousStatus?: boolean
@@ -854,14 +684,12 @@ export type OfferReviewSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   reason?: boolean
   decidedAt?: boolean
   offer?: boolean | Prisma.OfferDefaultArgs<ExtArgs>
-  revision?: boolean | Prisma.OfferReview$revisionArgs<ExtArgs>
   reviewerUser?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["offerReview"]>
 
 export type OfferReviewSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   offerId?: boolean
-  revisionId?: boolean
   reviewerUserId?: boolean
   decision?: boolean
   previousStatus?: boolean
@@ -869,14 +697,12 @@ export type OfferReviewSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   reason?: boolean
   decidedAt?: boolean
   offer?: boolean | Prisma.OfferDefaultArgs<ExtArgs>
-  revision?: boolean | Prisma.OfferReview$revisionArgs<ExtArgs>
   reviewerUser?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["offerReview"]>
 
 export type OfferReviewSelectScalar = {
   id?: boolean
   offerId?: boolean
-  revisionId?: boolean
   reviewerUserId?: boolean
   decision?: boolean
   previousStatus?: boolean
@@ -885,20 +711,17 @@ export type OfferReviewSelectScalar = {
   decidedAt?: boolean
 }
 
-export type OfferReviewOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "offerId" | "revisionId" | "reviewerUserId" | "decision" | "previousStatus" | "newStatus" | "reason" | "decidedAt", ExtArgs["result"]["offerReview"]>
+export type OfferReviewOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "offerId" | "reviewerUserId" | "decision" | "previousStatus" | "newStatus" | "reason" | "decidedAt", ExtArgs["result"]["offerReview"]>
 export type OfferReviewInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   offer?: boolean | Prisma.OfferDefaultArgs<ExtArgs>
-  revision?: boolean | Prisma.OfferReview$revisionArgs<ExtArgs>
   reviewerUser?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 export type OfferReviewIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   offer?: boolean | Prisma.OfferDefaultArgs<ExtArgs>
-  revision?: boolean | Prisma.OfferReview$revisionArgs<ExtArgs>
   reviewerUser?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 export type OfferReviewIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   offer?: boolean | Prisma.OfferDefaultArgs<ExtArgs>
-  revision?: boolean | Prisma.OfferReview$revisionArgs<ExtArgs>
   reviewerUser?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 
@@ -906,13 +729,11 @@ export type $OfferReviewPayload<ExtArgs extends runtime.Types.Extensions.Interna
   name: "OfferReview"
   objects: {
     offer: Prisma.$OfferPayload<ExtArgs>
-    revision: Prisma.$OfferRevisionPayload<ExtArgs> | null
     reviewerUser: Prisma.$UserPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     offerId: string
-    revisionId: string | null
     reviewerUserId: string
     decision: $Enums.OfferReviewDecision
     previousStatus: $Enums.OfferStatus
@@ -1314,7 +1135,6 @@ readonly fields: OfferReviewFieldRefs;
 export interface Prisma__OfferReviewClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   offer<T extends Prisma.OfferDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OfferDefaultArgs<ExtArgs>>): Prisma.Prisma__OfferClient<runtime.Types.Result.GetResult<Prisma.$OfferPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  revision<T extends Prisma.OfferReview$revisionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OfferReview$revisionArgs<ExtArgs>>): Prisma.Prisma__OfferRevisionClient<runtime.Types.Result.GetResult<Prisma.$OfferRevisionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   reviewerUser<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1347,7 +1167,6 @@ export interface Prisma__OfferReviewClient<T, Null = never, ExtArgs extends runt
 export interface OfferReviewFieldRefs {
   readonly id: Prisma.FieldRef<"OfferReview", 'String'>
   readonly offerId: Prisma.FieldRef<"OfferReview", 'String'>
-  readonly revisionId: Prisma.FieldRef<"OfferReview", 'String'>
   readonly reviewerUserId: Prisma.FieldRef<"OfferReview", 'String'>
   readonly decision: Prisma.FieldRef<"OfferReview", 'OfferReviewDecision'>
   readonly previousStatus: Prisma.FieldRef<"OfferReview", 'OfferStatus'>
@@ -1752,25 +1571,6 @@ export type OfferReviewDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.I
    * Limit how many OfferReviews to delete.
    */
   limit?: number
-}
-
-/**
- * OfferReview.revision
- */
-export type OfferReview$revisionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the OfferRevision
-   */
-  select?: Prisma.OfferRevisionSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the OfferRevision
-   */
-  omit?: Prisma.OfferRevisionOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.OfferRevisionInclude<ExtArgs> | null
-  where?: Prisma.OfferRevisionWhereInput
 }
 
 /**

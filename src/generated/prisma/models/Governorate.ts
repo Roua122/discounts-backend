@@ -187,7 +187,6 @@ export type GovernorateWhereInput = {
   merchantProfiles?: Prisma.MerchantProfileListRelationFilter
   merchantSubmissions?: Prisma.MerchantSubmissionListRelationFilter
   offers?: Prisma.OfferListRelationFilter
-  offerRevisions?: Prisma.OfferRevisionListRelationFilter
 }
 
 export type GovernorateOrderByWithRelationInput = {
@@ -201,7 +200,6 @@ export type GovernorateOrderByWithRelationInput = {
   merchantProfiles?: Prisma.MerchantProfileOrderByRelationAggregateInput
   merchantSubmissions?: Prisma.MerchantSubmissionOrderByRelationAggregateInput
   offers?: Prisma.OfferOrderByRelationAggregateInput
-  offerRevisions?: Prisma.OfferRevisionOrderByRelationAggregateInput
 }
 
 export type GovernorateWhereUniqueInput = Prisma.AtLeast<{
@@ -218,7 +216,6 @@ export type GovernorateWhereUniqueInput = Prisma.AtLeast<{
   merchantProfiles?: Prisma.MerchantProfileListRelationFilter
   merchantSubmissions?: Prisma.MerchantSubmissionListRelationFilter
   offers?: Prisma.OfferListRelationFilter
-  offerRevisions?: Prisma.OfferRevisionListRelationFilter
 }, "id" | "nameAr">
 
 export type GovernorateOrderByWithAggregationInput = {
@@ -254,7 +251,6 @@ export type GovernorateCreateInput = {
   merchantProfiles?: Prisma.MerchantProfileCreateNestedManyWithoutGovernorateInput
   merchantSubmissions?: Prisma.MerchantSubmissionCreateNestedManyWithoutGovernorateInput
   offers?: Prisma.OfferCreateNestedManyWithoutGovernorateInput
-  offerRevisions?: Prisma.OfferRevisionCreateNestedManyWithoutGovernorateInput
 }
 
 export type GovernorateUncheckedCreateInput = {
@@ -268,7 +264,6 @@ export type GovernorateUncheckedCreateInput = {
   merchantProfiles?: Prisma.MerchantProfileUncheckedCreateNestedManyWithoutGovernorateInput
   merchantSubmissions?: Prisma.MerchantSubmissionUncheckedCreateNestedManyWithoutGovernorateInput
   offers?: Prisma.OfferUncheckedCreateNestedManyWithoutGovernorateInput
-  offerRevisions?: Prisma.OfferRevisionUncheckedCreateNestedManyWithoutGovernorateInput
 }
 
 export type GovernorateUpdateInput = {
@@ -282,7 +277,6 @@ export type GovernorateUpdateInput = {
   merchantProfiles?: Prisma.MerchantProfileUpdateManyWithoutGovernorateNestedInput
   merchantSubmissions?: Prisma.MerchantSubmissionUpdateManyWithoutGovernorateNestedInput
   offers?: Prisma.OfferUpdateManyWithoutGovernorateNestedInput
-  offerRevisions?: Prisma.OfferRevisionUpdateManyWithoutGovernorateNestedInput
 }
 
 export type GovernorateUncheckedUpdateInput = {
@@ -296,7 +290,6 @@ export type GovernorateUncheckedUpdateInput = {
   merchantProfiles?: Prisma.MerchantProfileUncheckedUpdateManyWithoutGovernorateNestedInput
   merchantSubmissions?: Prisma.MerchantSubmissionUncheckedUpdateManyWithoutGovernorateNestedInput
   offers?: Prisma.OfferUncheckedUpdateManyWithoutGovernorateNestedInput
-  offerRevisions?: Prisma.OfferRevisionUncheckedUpdateManyWithoutGovernorateNestedInput
 }
 
 export type GovernorateCreateManyInput = {
@@ -433,20 +426,6 @@ export type GovernorateUpdateOneRequiredWithoutOffersNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.GovernorateUpdateToOneWithWhereWithoutOffersInput, Prisma.GovernorateUpdateWithoutOffersInput>, Prisma.GovernorateUncheckedUpdateWithoutOffersInput>
 }
 
-export type GovernorateCreateNestedOneWithoutOfferRevisionsInput = {
-  create?: Prisma.XOR<Prisma.GovernorateCreateWithoutOfferRevisionsInput, Prisma.GovernorateUncheckedCreateWithoutOfferRevisionsInput>
-  connectOrCreate?: Prisma.GovernorateCreateOrConnectWithoutOfferRevisionsInput
-  connect?: Prisma.GovernorateWhereUniqueInput
-}
-
-export type GovernorateUpdateOneRequiredWithoutOfferRevisionsNestedInput = {
-  create?: Prisma.XOR<Prisma.GovernorateCreateWithoutOfferRevisionsInput, Prisma.GovernorateUncheckedCreateWithoutOfferRevisionsInput>
-  connectOrCreate?: Prisma.GovernorateCreateOrConnectWithoutOfferRevisionsInput
-  upsert?: Prisma.GovernorateUpsertWithoutOfferRevisionsInput
-  connect?: Prisma.GovernorateWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.GovernorateUpdateToOneWithWhereWithoutOfferRevisionsInput, Prisma.GovernorateUpdateWithoutOfferRevisionsInput>, Prisma.GovernorateUncheckedUpdateWithoutOfferRevisionsInput>
-}
-
 export type GovernorateCreateWithoutUserProfilesInput = {
   id?: string
   nameAr: string
@@ -457,7 +436,6 @@ export type GovernorateCreateWithoutUserProfilesInput = {
   merchantProfiles?: Prisma.MerchantProfileCreateNestedManyWithoutGovernorateInput
   merchantSubmissions?: Prisma.MerchantSubmissionCreateNestedManyWithoutGovernorateInput
   offers?: Prisma.OfferCreateNestedManyWithoutGovernorateInput
-  offerRevisions?: Prisma.OfferRevisionCreateNestedManyWithoutGovernorateInput
 }
 
 export type GovernorateUncheckedCreateWithoutUserProfilesInput = {
@@ -470,7 +448,6 @@ export type GovernorateUncheckedCreateWithoutUserProfilesInput = {
   merchantProfiles?: Prisma.MerchantProfileUncheckedCreateNestedManyWithoutGovernorateInput
   merchantSubmissions?: Prisma.MerchantSubmissionUncheckedCreateNestedManyWithoutGovernorateInput
   offers?: Prisma.OfferUncheckedCreateNestedManyWithoutGovernorateInput
-  offerRevisions?: Prisma.OfferRevisionUncheckedCreateNestedManyWithoutGovernorateInput
 }
 
 export type GovernorateCreateOrConnectWithoutUserProfilesInput = {
@@ -499,7 +476,6 @@ export type GovernorateUpdateWithoutUserProfilesInput = {
   merchantProfiles?: Prisma.MerchantProfileUpdateManyWithoutGovernorateNestedInput
   merchantSubmissions?: Prisma.MerchantSubmissionUpdateManyWithoutGovernorateNestedInput
   offers?: Prisma.OfferUpdateManyWithoutGovernorateNestedInput
-  offerRevisions?: Prisma.OfferRevisionUpdateManyWithoutGovernorateNestedInput
 }
 
 export type GovernorateUncheckedUpdateWithoutUserProfilesInput = {
@@ -512,7 +488,6 @@ export type GovernorateUncheckedUpdateWithoutUserProfilesInput = {
   merchantProfiles?: Prisma.MerchantProfileUncheckedUpdateManyWithoutGovernorateNestedInput
   merchantSubmissions?: Prisma.MerchantSubmissionUncheckedUpdateManyWithoutGovernorateNestedInput
   offers?: Prisma.OfferUncheckedUpdateManyWithoutGovernorateNestedInput
-  offerRevisions?: Prisma.OfferRevisionUncheckedUpdateManyWithoutGovernorateNestedInput
 }
 
 export type GovernorateCreateWithoutMerchantProfilesInput = {
@@ -525,7 +500,6 @@ export type GovernorateCreateWithoutMerchantProfilesInput = {
   userProfiles?: Prisma.UserProfileCreateNestedManyWithoutGovernorateInput
   merchantSubmissions?: Prisma.MerchantSubmissionCreateNestedManyWithoutGovernorateInput
   offers?: Prisma.OfferCreateNestedManyWithoutGovernorateInput
-  offerRevisions?: Prisma.OfferRevisionCreateNestedManyWithoutGovernorateInput
 }
 
 export type GovernorateUncheckedCreateWithoutMerchantProfilesInput = {
@@ -538,7 +512,6 @@ export type GovernorateUncheckedCreateWithoutMerchantProfilesInput = {
   userProfiles?: Prisma.UserProfileUncheckedCreateNestedManyWithoutGovernorateInput
   merchantSubmissions?: Prisma.MerchantSubmissionUncheckedCreateNestedManyWithoutGovernorateInput
   offers?: Prisma.OfferUncheckedCreateNestedManyWithoutGovernorateInput
-  offerRevisions?: Prisma.OfferRevisionUncheckedCreateNestedManyWithoutGovernorateInput
 }
 
 export type GovernorateCreateOrConnectWithoutMerchantProfilesInput = {
@@ -567,7 +540,6 @@ export type GovernorateUpdateWithoutMerchantProfilesInput = {
   userProfiles?: Prisma.UserProfileUpdateManyWithoutGovernorateNestedInput
   merchantSubmissions?: Prisma.MerchantSubmissionUpdateManyWithoutGovernorateNestedInput
   offers?: Prisma.OfferUpdateManyWithoutGovernorateNestedInput
-  offerRevisions?: Prisma.OfferRevisionUpdateManyWithoutGovernorateNestedInput
 }
 
 export type GovernorateUncheckedUpdateWithoutMerchantProfilesInput = {
@@ -580,7 +552,6 @@ export type GovernorateUncheckedUpdateWithoutMerchantProfilesInput = {
   userProfiles?: Prisma.UserProfileUncheckedUpdateManyWithoutGovernorateNestedInput
   merchantSubmissions?: Prisma.MerchantSubmissionUncheckedUpdateManyWithoutGovernorateNestedInput
   offers?: Prisma.OfferUncheckedUpdateManyWithoutGovernorateNestedInput
-  offerRevisions?: Prisma.OfferRevisionUncheckedUpdateManyWithoutGovernorateNestedInput
 }
 
 export type GovernorateCreateWithoutMerchantSubmissionsInput = {
@@ -593,7 +564,6 @@ export type GovernorateCreateWithoutMerchantSubmissionsInput = {
   userProfiles?: Prisma.UserProfileCreateNestedManyWithoutGovernorateInput
   merchantProfiles?: Prisma.MerchantProfileCreateNestedManyWithoutGovernorateInput
   offers?: Prisma.OfferCreateNestedManyWithoutGovernorateInput
-  offerRevisions?: Prisma.OfferRevisionCreateNestedManyWithoutGovernorateInput
 }
 
 export type GovernorateUncheckedCreateWithoutMerchantSubmissionsInput = {
@@ -606,7 +576,6 @@ export type GovernorateUncheckedCreateWithoutMerchantSubmissionsInput = {
   userProfiles?: Prisma.UserProfileUncheckedCreateNestedManyWithoutGovernorateInput
   merchantProfiles?: Prisma.MerchantProfileUncheckedCreateNestedManyWithoutGovernorateInput
   offers?: Prisma.OfferUncheckedCreateNestedManyWithoutGovernorateInput
-  offerRevisions?: Prisma.OfferRevisionUncheckedCreateNestedManyWithoutGovernorateInput
 }
 
 export type GovernorateCreateOrConnectWithoutMerchantSubmissionsInput = {
@@ -635,7 +604,6 @@ export type GovernorateUpdateWithoutMerchantSubmissionsInput = {
   userProfiles?: Prisma.UserProfileUpdateManyWithoutGovernorateNestedInput
   merchantProfiles?: Prisma.MerchantProfileUpdateManyWithoutGovernorateNestedInput
   offers?: Prisma.OfferUpdateManyWithoutGovernorateNestedInput
-  offerRevisions?: Prisma.OfferRevisionUpdateManyWithoutGovernorateNestedInput
 }
 
 export type GovernorateUncheckedUpdateWithoutMerchantSubmissionsInput = {
@@ -648,7 +616,6 @@ export type GovernorateUncheckedUpdateWithoutMerchantSubmissionsInput = {
   userProfiles?: Prisma.UserProfileUncheckedUpdateManyWithoutGovernorateNestedInput
   merchantProfiles?: Prisma.MerchantProfileUncheckedUpdateManyWithoutGovernorateNestedInput
   offers?: Prisma.OfferUncheckedUpdateManyWithoutGovernorateNestedInput
-  offerRevisions?: Prisma.OfferRevisionUncheckedUpdateManyWithoutGovernorateNestedInput
 }
 
 export type GovernorateCreateWithoutDistrictsInput = {
@@ -661,7 +628,6 @@ export type GovernorateCreateWithoutDistrictsInput = {
   merchantProfiles?: Prisma.MerchantProfileCreateNestedManyWithoutGovernorateInput
   merchantSubmissions?: Prisma.MerchantSubmissionCreateNestedManyWithoutGovernorateInput
   offers?: Prisma.OfferCreateNestedManyWithoutGovernorateInput
-  offerRevisions?: Prisma.OfferRevisionCreateNestedManyWithoutGovernorateInput
 }
 
 export type GovernorateUncheckedCreateWithoutDistrictsInput = {
@@ -674,7 +640,6 @@ export type GovernorateUncheckedCreateWithoutDistrictsInput = {
   merchantProfiles?: Prisma.MerchantProfileUncheckedCreateNestedManyWithoutGovernorateInput
   merchantSubmissions?: Prisma.MerchantSubmissionUncheckedCreateNestedManyWithoutGovernorateInput
   offers?: Prisma.OfferUncheckedCreateNestedManyWithoutGovernorateInput
-  offerRevisions?: Prisma.OfferRevisionUncheckedCreateNestedManyWithoutGovernorateInput
 }
 
 export type GovernorateCreateOrConnectWithoutDistrictsInput = {
@@ -703,7 +668,6 @@ export type GovernorateUpdateWithoutDistrictsInput = {
   merchantProfiles?: Prisma.MerchantProfileUpdateManyWithoutGovernorateNestedInput
   merchantSubmissions?: Prisma.MerchantSubmissionUpdateManyWithoutGovernorateNestedInput
   offers?: Prisma.OfferUpdateManyWithoutGovernorateNestedInput
-  offerRevisions?: Prisma.OfferRevisionUpdateManyWithoutGovernorateNestedInput
 }
 
 export type GovernorateUncheckedUpdateWithoutDistrictsInput = {
@@ -716,7 +680,6 @@ export type GovernorateUncheckedUpdateWithoutDistrictsInput = {
   merchantProfiles?: Prisma.MerchantProfileUncheckedUpdateManyWithoutGovernorateNestedInput
   merchantSubmissions?: Prisma.MerchantSubmissionUncheckedUpdateManyWithoutGovernorateNestedInput
   offers?: Prisma.OfferUncheckedUpdateManyWithoutGovernorateNestedInput
-  offerRevisions?: Prisma.OfferRevisionUncheckedUpdateManyWithoutGovernorateNestedInput
 }
 
 export type GovernorateCreateWithoutOffersInput = {
@@ -729,7 +692,6 @@ export type GovernorateCreateWithoutOffersInput = {
   userProfiles?: Prisma.UserProfileCreateNestedManyWithoutGovernorateInput
   merchantProfiles?: Prisma.MerchantProfileCreateNestedManyWithoutGovernorateInput
   merchantSubmissions?: Prisma.MerchantSubmissionCreateNestedManyWithoutGovernorateInput
-  offerRevisions?: Prisma.OfferRevisionCreateNestedManyWithoutGovernorateInput
 }
 
 export type GovernorateUncheckedCreateWithoutOffersInput = {
@@ -742,7 +704,6 @@ export type GovernorateUncheckedCreateWithoutOffersInput = {
   userProfiles?: Prisma.UserProfileUncheckedCreateNestedManyWithoutGovernorateInput
   merchantProfiles?: Prisma.MerchantProfileUncheckedCreateNestedManyWithoutGovernorateInput
   merchantSubmissions?: Prisma.MerchantSubmissionUncheckedCreateNestedManyWithoutGovernorateInput
-  offerRevisions?: Prisma.OfferRevisionUncheckedCreateNestedManyWithoutGovernorateInput
 }
 
 export type GovernorateCreateOrConnectWithoutOffersInput = {
@@ -771,7 +732,6 @@ export type GovernorateUpdateWithoutOffersInput = {
   userProfiles?: Prisma.UserProfileUpdateManyWithoutGovernorateNestedInput
   merchantProfiles?: Prisma.MerchantProfileUpdateManyWithoutGovernorateNestedInput
   merchantSubmissions?: Prisma.MerchantSubmissionUpdateManyWithoutGovernorateNestedInput
-  offerRevisions?: Prisma.OfferRevisionUpdateManyWithoutGovernorateNestedInput
 }
 
 export type GovernorateUncheckedUpdateWithoutOffersInput = {
@@ -784,75 +744,6 @@ export type GovernorateUncheckedUpdateWithoutOffersInput = {
   userProfiles?: Prisma.UserProfileUncheckedUpdateManyWithoutGovernorateNestedInput
   merchantProfiles?: Prisma.MerchantProfileUncheckedUpdateManyWithoutGovernorateNestedInput
   merchantSubmissions?: Prisma.MerchantSubmissionUncheckedUpdateManyWithoutGovernorateNestedInput
-  offerRevisions?: Prisma.OfferRevisionUncheckedUpdateManyWithoutGovernorateNestedInput
-}
-
-export type GovernorateCreateWithoutOfferRevisionsInput = {
-  id?: string
-  nameAr: string
-  isActive?: boolean
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  districts?: Prisma.DistrictCreateNestedManyWithoutGovernorateInput
-  userProfiles?: Prisma.UserProfileCreateNestedManyWithoutGovernorateInput
-  merchantProfiles?: Prisma.MerchantProfileCreateNestedManyWithoutGovernorateInput
-  merchantSubmissions?: Prisma.MerchantSubmissionCreateNestedManyWithoutGovernorateInput
-  offers?: Prisma.OfferCreateNestedManyWithoutGovernorateInput
-}
-
-export type GovernorateUncheckedCreateWithoutOfferRevisionsInput = {
-  id?: string
-  nameAr: string
-  isActive?: boolean
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  districts?: Prisma.DistrictUncheckedCreateNestedManyWithoutGovernorateInput
-  userProfiles?: Prisma.UserProfileUncheckedCreateNestedManyWithoutGovernorateInput
-  merchantProfiles?: Prisma.MerchantProfileUncheckedCreateNestedManyWithoutGovernorateInput
-  merchantSubmissions?: Prisma.MerchantSubmissionUncheckedCreateNestedManyWithoutGovernorateInput
-  offers?: Prisma.OfferUncheckedCreateNestedManyWithoutGovernorateInput
-}
-
-export type GovernorateCreateOrConnectWithoutOfferRevisionsInput = {
-  where: Prisma.GovernorateWhereUniqueInput
-  create: Prisma.XOR<Prisma.GovernorateCreateWithoutOfferRevisionsInput, Prisma.GovernorateUncheckedCreateWithoutOfferRevisionsInput>
-}
-
-export type GovernorateUpsertWithoutOfferRevisionsInput = {
-  update: Prisma.XOR<Prisma.GovernorateUpdateWithoutOfferRevisionsInput, Prisma.GovernorateUncheckedUpdateWithoutOfferRevisionsInput>
-  create: Prisma.XOR<Prisma.GovernorateCreateWithoutOfferRevisionsInput, Prisma.GovernorateUncheckedCreateWithoutOfferRevisionsInput>
-  where?: Prisma.GovernorateWhereInput
-}
-
-export type GovernorateUpdateToOneWithWhereWithoutOfferRevisionsInput = {
-  where?: Prisma.GovernorateWhereInput
-  data: Prisma.XOR<Prisma.GovernorateUpdateWithoutOfferRevisionsInput, Prisma.GovernorateUncheckedUpdateWithoutOfferRevisionsInput>
-}
-
-export type GovernorateUpdateWithoutOfferRevisionsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  nameAr?: Prisma.StringFieldUpdateOperationsInput | string
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  districts?: Prisma.DistrictUpdateManyWithoutGovernorateNestedInput
-  userProfiles?: Prisma.UserProfileUpdateManyWithoutGovernorateNestedInput
-  merchantProfiles?: Prisma.MerchantProfileUpdateManyWithoutGovernorateNestedInput
-  merchantSubmissions?: Prisma.MerchantSubmissionUpdateManyWithoutGovernorateNestedInput
-  offers?: Prisma.OfferUpdateManyWithoutGovernorateNestedInput
-}
-
-export type GovernorateUncheckedUpdateWithoutOfferRevisionsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  nameAr?: Prisma.StringFieldUpdateOperationsInput | string
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  districts?: Prisma.DistrictUncheckedUpdateManyWithoutGovernorateNestedInput
-  userProfiles?: Prisma.UserProfileUncheckedUpdateManyWithoutGovernorateNestedInput
-  merchantProfiles?: Prisma.MerchantProfileUncheckedUpdateManyWithoutGovernorateNestedInput
-  merchantSubmissions?: Prisma.MerchantSubmissionUncheckedUpdateManyWithoutGovernorateNestedInput
-  offers?: Prisma.OfferUncheckedUpdateManyWithoutGovernorateNestedInput
 }
 
 
@@ -866,7 +757,6 @@ export type GovernorateCountOutputType = {
   merchantProfiles: number
   merchantSubmissions: number
   offers: number
-  offerRevisions: number
 }
 
 export type GovernorateCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -875,7 +765,6 @@ export type GovernorateCountOutputTypeSelect<ExtArgs extends runtime.Types.Exten
   merchantProfiles?: boolean | GovernorateCountOutputTypeCountMerchantProfilesArgs
   merchantSubmissions?: boolean | GovernorateCountOutputTypeCountMerchantSubmissionsArgs
   offers?: boolean | GovernorateCountOutputTypeCountOffersArgs
-  offerRevisions?: boolean | GovernorateCountOutputTypeCountOfferRevisionsArgs
 }
 
 /**
@@ -923,13 +812,6 @@ export type GovernorateCountOutputTypeCountOffersArgs<ExtArgs extends runtime.Ty
   where?: Prisma.OfferWhereInput
 }
 
-/**
- * GovernorateCountOutputType without action
- */
-export type GovernorateCountOutputTypeCountOfferRevisionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.OfferRevisionWhereInput
-}
-
 
 export type GovernorateSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -942,7 +824,6 @@ export type GovernorateSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   merchantProfiles?: boolean | Prisma.Governorate$merchantProfilesArgs<ExtArgs>
   merchantSubmissions?: boolean | Prisma.Governorate$merchantSubmissionsArgs<ExtArgs>
   offers?: boolean | Prisma.Governorate$offersArgs<ExtArgs>
-  offerRevisions?: boolean | Prisma.Governorate$offerRevisionsArgs<ExtArgs>
   _count?: boolean | Prisma.GovernorateCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["governorate"]>
 
@@ -977,7 +858,6 @@ export type GovernorateInclude<ExtArgs extends runtime.Types.Extensions.Internal
   merchantProfiles?: boolean | Prisma.Governorate$merchantProfilesArgs<ExtArgs>
   merchantSubmissions?: boolean | Prisma.Governorate$merchantSubmissionsArgs<ExtArgs>
   offers?: boolean | Prisma.Governorate$offersArgs<ExtArgs>
-  offerRevisions?: boolean | Prisma.Governorate$offerRevisionsArgs<ExtArgs>
   _count?: boolean | Prisma.GovernorateCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type GovernorateIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -991,7 +871,6 @@ export type $GovernoratePayload<ExtArgs extends runtime.Types.Extensions.Interna
     merchantProfiles: Prisma.$MerchantProfilePayload<ExtArgs>[]
     merchantSubmissions: Prisma.$MerchantSubmissionPayload<ExtArgs>[]
     offers: Prisma.$OfferPayload<ExtArgs>[]
-    offerRevisions: Prisma.$OfferRevisionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1398,7 +1277,6 @@ export interface Prisma__GovernorateClient<T, Null = never, ExtArgs extends runt
   merchantProfiles<T extends Prisma.Governorate$merchantProfilesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Governorate$merchantProfilesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MerchantProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   merchantSubmissions<T extends Prisma.Governorate$merchantSubmissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Governorate$merchantSubmissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MerchantSubmissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   offers<T extends Prisma.Governorate$offersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Governorate$offersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OfferPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  offerRevisions<T extends Prisma.Governorate$offerRevisionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Governorate$offerRevisionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OfferRevisionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1943,30 +1821,6 @@ export type Governorate$offersArgs<ExtArgs extends runtime.Types.Extensions.Inte
   take?: number
   skip?: number
   distinct?: Prisma.OfferScalarFieldEnum | Prisma.OfferScalarFieldEnum[]
-}
-
-/**
- * Governorate.offerRevisions
- */
-export type Governorate$offerRevisionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the OfferRevision
-   */
-  select?: Prisma.OfferRevisionSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the OfferRevision
-   */
-  omit?: Prisma.OfferRevisionOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.OfferRevisionInclude<ExtArgs> | null
-  where?: Prisma.OfferRevisionWhereInput
-  orderBy?: Prisma.OfferRevisionOrderByWithRelationInput | Prisma.OfferRevisionOrderByWithRelationInput[]
-  cursor?: Prisma.OfferRevisionWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.OfferRevisionScalarFieldEnum | Prisma.OfferRevisionScalarFieldEnum[]
 }
 
 /**

@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "f2e00200-2026-4002-8002-discounts002",
     "name": "DISCOUNTS Platform — FEAT-002 (Offers & Admin Moderation)",
-    "description": "مجموعة طلبات Postman الكاملة للميزة الثانية FEAT-002 (إنشاء وإدارة العروض والمراجعة الإدارية) مع أمثلة الاستجابات الناجحة والفاشلة وسكربتات حفظ المتغيرات تلقائياً.",
+    "description": "مجموعة طلبات Postman الكاملة للميزة الثانية FEAT-002 (محدّثة وفق وثيقة حسم القرارات المفتوحة الستة OPEN-03, 06, 09, 10, 11, 16) مع أمثلة النجاح والفشل وحفظ المتغيرات تلقائياً.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -121,7 +121,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": true,\n  \"data\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440001\",\n      \"mimeType\": \"image/jpeg\",\n      \"sizeBytes\": 124500,\n      \"url\": \"/api/v1/media/550e8400-e29b-41d4-a716-446655440001/file\",\n      \"createdAt\": \"2026-12-20T10:00:00.000Z\"\n    },\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440002\",\n      \"mimeType\": \"image/png\",\n      \"sizeBytes\": 98200,\n      \"url\": \"/api/v1/media/550e8400-e29b-41d4-a716-446655440002/file\",\n      \"createdAt\": \"2026-12-20T10:00:01.000Z\"\n    }\n  ],\n  \"message\": \"تم رفع الصور بنجاح\"\n}"
+              "body": "{\n  \"success\": true,\n  \"data\": [\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440001\",\n      \"mimeType\": \"image/jpeg\",\n      \"sizeBytes\": 124500,\n      \"url\": \"/api/v1/media/550e8400-e29b-41d4-a716-446655440001/file\",\n      \"createdAt\": \"2026-12-23T10:00:00.000Z\"\n    },\n    {\n      \"id\": \"550e8400-e29b-41d4-a716-446655440002\",\n      \"mimeType\": \"image/png\",\n      \"sizeBytes\": 98200,\n      \"url\": \"/api/v1/media/550e8400-e29b-41d4-a716-446655440002/file\",\n      \"createdAt\": \"2026-12-23T10:00:01.000Z\"\n    }\n  ],\n  \"message\": \"تم رفع الصور بنجاح\"\n}"
             },
             {
               "name": "400 Bad Request — Too Many Images (>5)",
@@ -170,7 +170,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"TOO_MANY_IMAGES\",\n    \"message\": \"الحد الأقصى للصور المسموح برفعها في المرة الواحدة هو 5 صور\",\n    \"details\": null\n  },\n  \"timestamp\": \"2026-12-20T10:00:00.000Z\",\n  \"path\": \"/api/v1/media/upload-multiple\"\n}"
+              "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"TOO_MANY_IMAGES\",\n    \"message\": \"الحد الأقصى للصور المسموح برفعها في المرة الواحدة هو 5 صور\",\n    \"details\": null\n  },\n  \"timestamp\": \"2026-12-23T10:00:00.000Z\",\n  \"path\": \"/api/v1/media/upload-multiple\"\n}"
             }
           ],
           "event": [
@@ -265,7 +265,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"id\": \"550e8400-e29b-41d4-a716-446655440001\",\n    \"mimeType\": \"image/png\",\n    \"sizeBytes\": 120400,\n    \"url\": \"/api/v1/media/550e8400-e29b-41d4-a716-446655440001/file\",\n    \"createdAt\": \"2026-12-20T10:00:00.000Z\"\n  },\n  \"message\": \"تم رفع الصورة بنجاح\"\n}"
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"id\": \"550e8400-e29b-41d4-a716-446655440001\",\n    \"mimeType\": \"image/png\",\n    \"sizeBytes\": 120400,\n    \"url\": \"/api/v1/media/550e8400-e29b-41d4-a716-446655440001/file\",\n    \"createdAt\": \"2026-12-23T10:00:00.000Z\"\n  },\n  \"message\": \"تم رفع الصورة بنجاح\"\n}"
             },
             {
               "name": "400 Bad Request — Unsupported File Type",
@@ -309,7 +309,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"UNSUPPORTED_IMAGE_TYPE\",\n    \"message\": \"نوع الصورة غير مدعوم؛ الصيغ المقبولة هي JPEG وPNG وWebP فقط\",\n    \"details\": null\n  },\n  \"timestamp\": \"2026-12-20T10:00:00.000Z\",\n  \"path\": \"/api/v1/media/upload\"\n}"
+              "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"UNSUPPORTED_IMAGE_TYPE\",\n    \"message\": \"نوع الصورة غير مدعوم؛ الصيغ المقبولة هي JPEG وPNG وWebP فقط\",\n    \"details\": null\n  },\n  \"timestamp\": \"2026-12-23T10:00:00.000Z\",\n  \"path\": \"/api/v1/media/upload\"\n}"
             }
           ],
           "event": [
@@ -331,7 +331,7 @@
       "name": "2. Merchant — Offer Management (عروضي)",
       "item": [
         {
-          "name": "Get Offer Creation Defaults & Limits",
+          "name": "Get Offer Creation Defaults & Quota",
           "request": {
             "method": "GET",
             "header": [
@@ -357,11 +357,11 @@
                 "defaults"
               ]
             },
-            "description": "جلب الموقع الافتراضي والتصنيف من الملف التجاري لتعبئة نموذج إنشاء العرض تلقائياً (FR-OFF-05 / AMB-05)."
+            "description": "جلب الموقع الافتراضي والتصنيف الثابت والعملات المدعومة (YER/SAR/USD) وحصة العروض النشطة (OPEN-10, OPEN-16)."
           },
           "response": [
             {
-              "name": "200 OK — Merchant Offer Defaults",
+              "name": "200 OK — Merchant Offer Defaults & Quota",
               "originalRequest": {
                 "method": "GET",
                 "header": [
@@ -387,7 +387,7 @@
                     "defaults"
                   ]
                 },
-                "description": "جلب الموقع الافتراضي والتصنيف من الملف التجاري لتعبئة نموذج إنشاء العرض تلقائياً (FR-OFF-05 / AMB-05)."
+                "description": "جلب الموقع الافتراضي والتصنيف الثابت والعملات المدعومة (YER/SAR/USD) وحصة العروض النشطة (OPEN-10, OPEN-16)."
               },
               "status": "OK",
               "code": 200,
@@ -398,7 +398,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"merchantProfileId\": \"11111111-1111-4111-8111-111111111111\",\n    \"businessName\": \"مطعم ومقهى الأصالة\",\n    \"businessCategory\": {\n      \"id\": \"22222222-2222-4222-8222-222222222222\",\n      \"nameAr\": \"مطاعم وكافيهات\"\n    },\n    \"location\": {\n      \"governorate\": {\n        \"id\": \"33333333-3333-4333-8333-333333333333\",\n        \"nameAr\": \"أمانة العاصمة (صنعاء)\"\n      },\n      \"district\": {\n        \"id\": \"44444444-4444-4444-8444-444444444444\",\n        \"nameAr\": \"السبعين\"\n      },\n      \"detailedAddress\": \"شارع الزبيري - الفرع الرئيسي\"\n    },\n    \"defaults\": {\n      \"currency\": \"YER\",\n      \"supportedCurrencies\": [\n        \"YER\",\n        \"YER_OLD\",\n        \"YER_NEW\",\n        \"SAR\",\n        \"USD\"\n      ],\n      \"timezone\": \"Asia/Aden\"\n    },\n    \"limits\": {\n      \"minImages\": 1,\n      \"maxImages\": 5,\n      \"maxImageSizeBytes\": 5242880,\n      \"allowedImageMimeTypes\": [\n        \"image/jpeg\",\n        \"image/png\",\n        \"image/webp\"\n      ],\n      \"titleMinLength\": 3,\n      \"titleMaxLength\": 120,\n      \"descriptionMinLength\": 10,\n      \"descriptionMaxLength\": 1500,\n      \"termsMaxLength\": 1000\n    }\n  }\n}"
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"merchantProfileId\": \"11111111-1111-4111-8111-111111111111\",\n    \"businessName\": \"مطعم ومقهى الأصالة\",\n    \"businessCategory\": {\n      \"id\": \"22222222-2222-4222-8222-222222222222\",\n      \"nameAr\": \"مطاعم وكافيهات\"\n    },\n    \"location\": {\n      \"governorate\": {\n        \"id\": \"33333333-3333-4333-8333-333333333333\",\n        \"nameAr\": \"أمانة العاصمة (صنعاء)\"\n      },\n      \"district\": {\n        \"id\": \"44444444-4444-4444-8444-444444444444\",\n        \"nameAr\": \"السبعين\"\n      },\n      \"detailedAddress\": \"شارع الزبيري - الفرع الرئيسي\"\n    },\n    \"defaults\": {\n      \"currency\": \"YER\",\n      \"supportedCurrencies\": [\n        \"YER\",\n        \"SAR\",\n        \"USD\"\n      ],\n      \"timezone\": \"Asia/Aden\",\n      \"dateFormat\": \"YYYY-MM-DD\"\n    },\n    \"quota\": {\n      \"maxActiveOffersPerMerchant\": 10,\n      \"currentActiveOffersCount\": 2,\n      \"remainingSlots\": 8\n    },\n    \"limits\": {\n      \"minImages\": 1,\n      \"maxImages\": 5,\n      \"maxImageSizeBytes\": 5242880,\n      \"allowedImageMimeTypes\": [\n        \"image/jpeg\",\n        \"image/png\",\n        \"image/webp\"\n      ],\n      \"titleMinLength\": 3,\n      \"titleMaxLength\": 120,\n      \"descriptionMinLength\": 10,\n      \"descriptionMaxLength\": 1500,\n      \"termsMaxLength\": 1000\n    }\n  }\n}"
             },
             {
               "name": "403 Forbidden — Merchant Not Approved",
@@ -427,7 +427,7 @@
                     "defaults"
                   ]
                 },
-                "description": "جلب الموقع الافتراضي والتصنيف من الملف التجاري لتعبئة نموذج إنشاء العرض تلقائياً (FR-OFF-05 / AMB-05)."
+                "description": "جلب الموقع الافتراضي والتصنيف الثابت والعملات المدعومة (YER/SAR/USD) وحصة العروض النشطة (OPEN-10, OPEN-16)."
               },
               "status": "Forbidden",
               "code": 403,
@@ -438,7 +438,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"MERCHANT_NOT_APPROVED\",\n    \"message\": \"تتطلب هذه الوظيفة حساباً نشطاً وملفاً تجارياً معتمداً من الإدارة\",\n    \"details\": null\n  },\n  \"timestamp\": \"2026-12-20T10:00:00.000Z\",\n  \"path\": \"/api/v1/merchant/offers/defaults\"\n}"
+              "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"MERCHANT_NOT_APPROVED\",\n    \"message\": \"تتطلب هذه الوظيفة حساباً نشطاً وملفاً تجارياً معتمداً من الإدارة\",\n    \"details\": null\n  },\n  \"timestamp\": \"2026-12-23T10:00:00.000Z\",\n  \"path\": \"/api/v1/merchant/offers/defaults\"\n}"
             }
           ]
         },
@@ -468,10 +468,10 @@
                 "offers"
               ]
             },
-            "description": "إنشاء عرض جديد بحالة PENDING واحتساب نسبة الخصم تلقائياً وتعبئة الموقع تلقائياً من الملف التجاري عند عدم تمريره.",
+            "description": "إنشاء عرض جديد بحالة PENDING باستخدام التاريخ فقط (YYYY-MM-DD بتوقيت اليمن) واحتساب نسبة الخصم كعدد صحيح تلقائياً والالتزام بتصنيف التاجر.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"title\": \"خصم 25% على الوجبات العائلية\",\n  \"description\": \"استمتع بخصم حقيقي بنسبة 25% على جميع الوجبات العائلية طوال الأسبوع\",\n  \"originalPrice\": 10000,\n  \"discountedPrice\": 7500,\n  \"currency\": \"YER\",\n  \"terms\": \"يسري العرض للطلبات داخل المطعم فقط\",\n  \"startsAt\": \"2026-12-20T09:00:00+03:00\",\n  \"endsAt\": \"2026-12-30T23:59:59+03:00\",\n  \"images\": [\n    {\n      \"mediaAssetId\": \"{{offerImageId1}}\",\n      \"isPrimary\": true,\n      \"sortOrder\": 0\n    }\n  ]\n}",
+              "raw": "{\n  \"title\": \"خصم 25% على الوجبات العائلية\",\n  \"description\": \"استمتع بخصم حقيقي بنسبة 25% على جميع الوجبات العائلية طوال الأسبوع\",\n  \"originalPrice\": 10000,\n  \"discountedPrice\": 7500,\n  \"currency\": \"YER\",\n  \"terms\": \"يسري العرض للطلبات داخل المطعم فقط\",\n  \"startsAt\": \"2026-12-23\",\n  \"endsAt\": \"2026-12-30\",\n  \"images\": [\n    {\n      \"mediaAssetId\": \"{{offerImageId1}}\",\n      \"isPrimary\": true,\n      \"sortOrder\": 0\n    }\n  ]\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -481,7 +481,7 @@
           },
           "response": [
             {
-              "name": "201 Created — Offer Submitted for Review (25% Auto-Calculated)",
+              "name": "201 Created — Offer Submitted for Review (25% Integer Discount)",
               "originalRequest": {
                 "method": "POST",
                 "header": [
@@ -506,10 +506,10 @@
                     "offers"
                   ]
                 },
-                "description": "إنشاء عرض جديد بحالة PENDING واحتساب نسبة الخصم تلقائياً وتعبئة الموقع تلقائياً من الملف التجاري عند عدم تمريره.",
+                "description": "إنشاء عرض جديد بحالة PENDING باستخدام التاريخ فقط (YYYY-MM-DD بتوقيت اليمن) واحتساب نسبة الخصم كعدد صحيح تلقائياً والالتزام بتصنيف التاجر.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"title\": \"خصم 25% على الوجبات العائلية\",\n  \"description\": \"استمتع بخصم حقيقي بنسبة 25% على جميع الوجبات العائلية طوال الأسبوع\",\n  \"originalPrice\": 10000,\n  \"discountedPrice\": 7500,\n  \"currency\": \"YER\",\n  \"terms\": \"يسري العرض للطلبات داخل المطعم فقط\",\n  \"startsAt\": \"2026-12-20T09:00:00+03:00\",\n  \"endsAt\": \"2026-12-30T23:59:59+03:00\",\n  \"images\": [\n    {\n      \"mediaAssetId\": \"{{offerImageId1}}\",\n      \"isPrimary\": true,\n      \"sortOrder\": 0\n    }\n  ]\n}",
+                  "raw": "{\n  \"title\": \"خصم 25% على الوجبات العائلية\",\n  \"description\": \"استمتع بخصم حقيقي بنسبة 25% على جميع الوجبات العائلية طوال الأسبوع\",\n  \"originalPrice\": 10000,\n  \"discountedPrice\": 7500,\n  \"currency\": \"YER\",\n  \"terms\": \"يسري العرض للطلبات داخل المطعم فقط\",\n  \"startsAt\": \"2026-12-23\",\n  \"endsAt\": \"2026-12-30\",\n  \"images\": [\n    {\n      \"mediaAssetId\": \"{{offerImageId1}}\",\n      \"isPrimary\": true,\n      \"sortOrder\": 0\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -526,10 +526,10 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"id\": \"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\n    \"status\": \"PENDING\",\n    \"isPublished\": false,\n    \"visibilityStatus\": \"NOT_PUBLISHED\",\n    \"version\": 1,\n    \"title\": \"خصم 25% على الوجبات العائلية\",\n    \"description\": \"استمتع بخصم حقيقي بنسبة 25% على جميع الوجبات العائلية طوال الأسبوع\",\n    \"originalPrice\": 10000,\n    \"discountedPrice\": 7500,\n    \"discountPercentage\": 25,\n    \"currency\": \"YER\",\n    \"terms\": \"يسري العرض للطلبات داخل المطعم فقط\",\n    \"startsAt\": \"2026-12-20T06:00:00.000Z\",\n    \"endsAt\": \"2026-12-30T20:59:59.000Z\",\n    \"publishedAt\": null,\n    \"rejectionReason\": null,\n    \"changeRequestNotes\": null,\n    \"stoppedAt\": null,\n    \"stoppedByRole\": null,\n    \"stopReason\": null,\n    \"expiredAt\": null,\n    \"category\": {\n      \"id\": \"22222222-2222-4222-8222-222222222222\",\n      \"nameAr\": \"مطاعم وكافيهات\"\n    },\n    \"location\": {\n      \"governorate\": {\n        \"id\": \"33333333-3333-4333-8333-333333333333\",\n        \"nameAr\": \"أمانة العاصمة (صنعاء)\"\n      },\n      \"district\": {\n        \"id\": \"44444444-4444-4444-8444-444444444444\",\n        \"nameAr\": \"السبعين\"\n      },\n      \"detailedAddress\": \"شارع الزبيري - الفرع الرئيسي\"\n    },\n    \"images\": [\n      {\n        \"id\": \"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\n        \"mediaAssetId\": \"550e8400-e29b-41d4-a716-446655440001\",\n        \"url\": \"/api/v1/media/550e8400-e29b-41d4-a716-446655440001/file\",\n        \"mimeType\": \"image/jpeg\",\n        \"sizeBytes\": 124500,\n        \"isPrimary\": true,\n        \"sortOrder\": 0\n      }\n    ],\n    \"hasPendingEdit\": false,\n    \"pendingRevision\": null,\n    \"reviews\": [],\n    \"createdAt\": \"2026-12-20T08:00:00.000Z\",\n    \"updatedAt\": \"2026-12-20T08:00:00.000Z\"\n  },\n  \"message\": \"تم إنشاء العرض وإرساله للمراجعة الإدارية بنجاح\"\n}"
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"id\": \"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\n    \"status\": \"PENDING\",\n    \"isPublished\": false,\n    \"visibilityStatus\": \"NOT_PUBLISHED\",\n    \"version\": 1,\n    \"title\": \"خصم 25% على الوجبات العائلية\",\n    \"description\": \"استمتع بخصم حقيقي بنسبة 25% على جميع الوجبات العائلية طوال الأسبوع\",\n    \"originalPrice\": 10000,\n    \"discountedPrice\": 7500,\n    \"discountPercentage\": 25,\n    \"currency\": \"YER\",\n    \"terms\": \"يسري العرض للطلبات داخل المطعم فقط\",\n    \"startDate\": \"2026-12-23\",\n    \"endDate\": \"2026-12-30\",\n    \"startsAt\": \"2026-12-22T21:00:00.000Z\",\n    \"endsAt\": \"2026-12-30T20:59:59.999Z\",\n    \"publishedAt\": null,\n    \"rejectionReason\": null,\n    \"changeRequestNotes\": null,\n    \"stoppedAt\": null,\n    \"stoppedBy\": null,\n    \"stopReason\": null,\n    \"canMerchantReactivate\": false,\n    \"expiredAt\": null,\n    \"category\": {\n      \"id\": \"22222222-2222-4222-8222-222222222222\",\n      \"nameAr\": \"مطاعم وكافيهات\"\n    },\n    \"location\": {\n      \"governorate\": {\n        \"id\": \"33333333-3333-4333-8333-333333333333\",\n        \"nameAr\": \"أمانة العاصمة (صنعاء)\"\n      },\n      \"district\": {\n        \"id\": \"44444444-4444-4444-8444-444444444444\",\n        \"nameAr\": \"السبعين\"\n      },\n      \"detailedAddress\": \"شارع الزبيري - الفرع الرئيسي\"\n    },\n    \"images\": [\n      {\n        \"id\": \"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\n        \"mediaAssetId\": \"550e8400-e29b-41d4-a716-446655440001\",\n        \"url\": \"/api/v1/media/550e8400-e29b-41d4-a716-446655440001/file\",\n        \"mimeType\": \"image/jpeg\",\n        \"sizeBytes\": 124500,\n        \"isPrimary\": true,\n        \"sortOrder\": 0\n      }\n    ],\n    \"reviews\": [],\n    \"createdAt\": \"2026-12-23T08:00:00.000Z\",\n    \"updatedAt\": \"2026-12-23T08:00:00.000Z\"\n  },\n  \"message\": \"تم إنشاء العرض وإرساله للمراجعة الإدارية بنجاح\"\n}"
             },
             {
-              "name": "400 Bad Request — Discounted Price >= Original Price",
+              "name": "400 Bad Request — Max Active Offers Cap Reached",
               "originalRequest": {
                 "method": "POST",
                 "header": [
@@ -554,10 +554,10 @@
                     "offers"
                   ]
                 },
-                "description": "إنشاء عرض جديد بحالة PENDING واحتساب نسبة الخصم تلقائياً وتعبئة الموقع تلقائياً من الملف التجاري عند عدم تمريره.",
+                "description": "إنشاء عرض جديد بحالة PENDING باستخدام التاريخ فقط (YYYY-MM-DD بتوقيت اليمن) واحتساب نسبة الخصم كعدد صحيح تلقائياً والالتزام بتصنيف التاجر.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"title\": \"خصم 25% على الوجبات العائلية\",\n  \"description\": \"استمتع بخصم حقيقي بنسبة 25% على جميع الوجبات العائلية طوال الأسبوع\",\n  \"originalPrice\": 10000,\n  \"discountedPrice\": 7500,\n  \"currency\": \"YER\",\n  \"terms\": \"يسري العرض للطلبات داخل المطعم فقط\",\n  \"startsAt\": \"2026-12-20T09:00:00+03:00\",\n  \"endsAt\": \"2026-12-30T23:59:59+03:00\",\n  \"images\": [\n    {\n      \"mediaAssetId\": \"{{offerImageId1}}\",\n      \"isPrimary\": true,\n      \"sortOrder\": 0\n    }\n  ]\n}",
+                  "raw": "{\n  \"title\": \"خصم 25% على الوجبات العائلية\",\n  \"description\": \"استمتع بخصم حقيقي بنسبة 25% على جميع الوجبات العائلية طوال الأسبوع\",\n  \"originalPrice\": 10000,\n  \"discountedPrice\": 7500,\n  \"currency\": \"YER\",\n  \"terms\": \"يسري العرض للطلبات داخل المطعم فقط\",\n  \"startsAt\": \"2026-12-23\",\n  \"endsAt\": \"2026-12-30\",\n  \"images\": [\n    {\n      \"mediaAssetId\": \"{{offerImageId1}}\",\n      \"isPrimary\": true,\n      \"sortOrder\": 0\n    }\n  ]\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -574,7 +574,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"DISCOUNTED_PRICE_MUST_BE_LOWER\",\n    \"message\": \"يجب أن يكون السعر الجديد أقل من السعر السابق\",\n    \"details\": null\n  },\n  \"timestamp\": \"2026-12-20T10:00:00.000Z\",\n  \"path\": \"/api/v1/merchant/offers\"\n}"
+              "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"MAX_ACTIVE_OFFERS_REACHED\",\n    \"message\": \"وصلت إلى الحد الأقصى المسموح به من العروض النشطة وقيد المراجعة (10 عروض)\",\n    \"details\": null\n  },\n  \"timestamp\": \"2026-12-23T10:00:00.000Z\",\n  \"path\": \"/api/v1/merchant/offers\"\n}"
             }
           ],
           "event": [
@@ -626,7 +626,7 @@
                 }
               ]
             },
-            "description": "عرض قائمة عروض التاجر مع الإحصائيات وإمكانية التصفية بـ status و hasPendingEdit و search."
+            "description": "عرض قائمة عروض التاجر مع الإحصائيات وحصة العروض المتبقية وتصفية status و search."
           },
           "response": [
             {
@@ -665,7 +665,7 @@
                     }
                   ]
                 },
-                "description": "عرض قائمة عروض التاجر مع الإحصائيات وإمكانية التصفية بـ status و hasPendingEdit و search."
+                "description": "عرض قائمة عروض التاجر مع الإحصائيات وحصة العروض المتبقية وتصفية status و search."
               },
               "status": "OK",
               "code": 200,
@@ -676,7 +676,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"items\": [\n      {\n        \"id\": \"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\n        \"status\": \"PENDING\",\n        \"isPublished\": false,\n        \"visibilityStatus\": \"NOT_PUBLISHED\",\n        \"version\": 1,\n        \"title\": \"خصم 25% على الوجبات العائلية\",\n        \"description\": \"استمتع بخصم حقيقي بنسبة 25% على جميع الوجبات العائلية طوال الأسبوع\",\n        \"originalPrice\": 10000,\n        \"discountedPrice\": 7500,\n        \"discountPercentage\": 25,\n        \"currency\": \"YER\",\n        \"terms\": \"يسري العرض للطلبات داخل المطعم فقط\",\n        \"startsAt\": \"2026-12-20T06:00:00.000Z\",\n        \"endsAt\": \"2026-12-30T20:59:59.000Z\",\n        \"publishedAt\": null,\n        \"rejectionReason\": null,\n        \"changeRequestNotes\": null,\n        \"stoppedAt\": null,\n        \"stoppedByRole\": null,\n        \"stopReason\": null,\n        \"expiredAt\": null,\n        \"category\": {\n          \"id\": \"22222222-2222-4222-8222-222222222222\",\n          \"nameAr\": \"مطاعم وكافيهات\"\n        },\n        \"location\": {\n          \"governorate\": {\n            \"id\": \"33333333-3333-4333-8333-333333333333\",\n            \"nameAr\": \"أمانة العاصمة (صنعاء)\"\n          },\n          \"district\": {\n            \"id\": \"44444444-4444-4444-8444-444444444444\",\n            \"nameAr\": \"السبعين\"\n          },\n          \"detailedAddress\": \"شارع الزبيري - الفرع الرئيسي\"\n        },\n        \"images\": [\n          {\n            \"id\": \"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\n            \"mediaAssetId\": \"550e8400-e29b-41d4-a716-446655440001\",\n            \"url\": \"/api/v1/media/550e8400-e29b-41d4-a716-446655440001/file\",\n            \"mimeType\": \"image/jpeg\",\n            \"sizeBytes\": 124500,\n            \"isPrimary\": true,\n            \"sortOrder\": 0\n          }\n        ],\n        \"hasPendingEdit\": false,\n        \"pendingRevision\": null,\n        \"reviews\": [],\n        \"createdAt\": \"2026-12-20T08:00:00.000Z\",\n        \"updatedAt\": \"2026-12-20T08:00:00.000Z\"\n      }\n    ],\n    \"stats\": {\n      \"pending\": 1,\n      \"approved\": 0,\n      \"changesRequested\": 0,\n      \"rejected\": 0,\n      \"stopped\": 0,\n      \"expired\": 0,\n      \"pendingEdits\": 0,\n      \"total\": 1\n    },\n    \"meta\": {\n      \"total\": 1,\n      \"page\": 1,\n      \"limit\": 20,\n      \"totalPages\": 1\n    }\n  }\n}"
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"items\": [\n      {\n        \"id\": \"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\n        \"status\": \"PENDING\",\n        \"isPublished\": false,\n        \"visibilityStatus\": \"NOT_PUBLISHED\",\n        \"version\": 1,\n        \"title\": \"خصم 25% على الوجبات العائلية\",\n        \"description\": \"استمتع بخصم حقيقي بنسبة 25% على جميع الوجبات العائلية طوال الأسبوع\",\n        \"originalPrice\": 10000,\n        \"discountedPrice\": 7500,\n        \"discountPercentage\": 25,\n        \"currency\": \"YER\",\n        \"terms\": \"يسري العرض للطلبات داخل المطعم فقط\",\n        \"startDate\": \"2026-12-23\",\n        \"endDate\": \"2026-12-30\",\n        \"startsAt\": \"2026-12-22T21:00:00.000Z\",\n        \"endsAt\": \"2026-12-30T20:59:59.999Z\",\n        \"publishedAt\": null,\n        \"rejectionReason\": null,\n        \"changeRequestNotes\": null,\n        \"stoppedAt\": null,\n        \"stoppedBy\": null,\n        \"stopReason\": null,\n        \"canMerchantReactivate\": false,\n        \"expiredAt\": null,\n        \"category\": {\n          \"id\": \"22222222-2222-4222-8222-222222222222\",\n          \"nameAr\": \"مطاعم وكافيهات\"\n        },\n        \"location\": {\n          \"governorate\": {\n            \"id\": \"33333333-3333-4333-8333-333333333333\",\n            \"nameAr\": \"أمانة العاصمة (صنعاء)\"\n          },\n          \"district\": {\n            \"id\": \"44444444-4444-4444-8444-444444444444\",\n            \"nameAr\": \"السبعين\"\n          },\n          \"detailedAddress\": \"شارع الزبيري - الفرع الرئيسي\"\n        },\n        \"images\": [\n          {\n            \"id\": \"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\n            \"mediaAssetId\": \"550e8400-e29b-41d4-a716-446655440001\",\n            \"url\": \"/api/v1/media/550e8400-e29b-41d4-a716-446655440001/file\",\n            \"mimeType\": \"image/jpeg\",\n            \"sizeBytes\": 124500,\n            \"isPrimary\": true,\n            \"sortOrder\": 0\n          }\n        ],\n        \"reviews\": [],\n        \"createdAt\": \"2026-12-23T08:00:00.000Z\",\n        \"updatedAt\": \"2026-12-23T08:00:00.000Z\"\n      }\n    ],\n    \"stats\": {\n      \"pending\": 1,\n      \"approved\": 0,\n      \"changesRequested\": 0,\n      \"rejected\": 0,\n      \"stopped\": 0,\n      \"expired\": 0,\n      \"total\": 1,\n      \"maxActiveOffersPerMerchant\": 10,\n      \"remainingSlots\": 9\n    },\n    \"meta\": {\n      \"total\": 1,\n      \"page\": 1,\n      \"limit\": 20,\n      \"totalPages\": 1\n    }\n  }\n}"
             },
             {
               "name": "403 Forbidden — Merchant Not Approved",
@@ -714,7 +714,7 @@
                     }
                   ]
                 },
-                "description": "عرض قائمة عروض التاجر مع الإحصائيات وإمكانية التصفية بـ status و hasPendingEdit و search."
+                "description": "عرض قائمة عروض التاجر مع الإحصائيات وحصة العروض المتبقية وتصفية status و search."
               },
               "status": "Forbidden",
               "code": 403,
@@ -725,7 +725,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"MERCHANT_NOT_APPROVED\",\n    \"message\": \"تتطلب هذه الوظيفة حساباً نشطاً وملفاً تجارياً معتمداً من الإدارة\",\n    \"details\": null\n  },\n  \"timestamp\": \"2026-12-20T10:00:00.000Z\",\n  \"path\": \"/api/v1/merchant/offers\"\n}"
+              "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"MERCHANT_NOT_APPROVED\",\n    \"message\": \"تتطلب هذه الوظيفة حساباً نشطاً وملفاً تجارياً معتمداً من الإدارة\",\n    \"details\": null\n  },\n  \"timestamp\": \"2026-12-23T10:00:00.000Z\",\n  \"path\": \"/api/v1/merchant/offers\"\n}"
             }
           ]
         },
@@ -756,7 +756,7 @@
                 "{{offerId}}"
               ]
             },
-            "description": "عرض تفاصيل عرض محدد بما في ذلك نسبة الخصم وسبب الرفض أو ملاحظات التعديل ونسخة التعديل المعلّقة."
+            "description": "عرض تفاصيل عرض محدد بما في ذلك نسبة الخصم وسبب الرفض أو ملاحظات التعديل وstoppedBy."
           },
           "response": [
             {
@@ -786,7 +786,7 @@
                     "{{offerId}}"
                   ]
                 },
-                "description": "عرض تفاصيل عرض محدد بما في ذلك نسبة الخصم وسبب الرفض أو ملاحظات التعديل ونسخة التعديل المعلّقة."
+                "description": "عرض تفاصيل عرض محدد بما في ذلك نسبة الخصم وسبب الرفض أو ملاحظات التعديل وstoppedBy."
               },
               "status": "OK",
               "code": 200,
@@ -797,7 +797,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"id\": \"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\n    \"status\": \"PENDING\",\n    \"isPublished\": false,\n    \"visibilityStatus\": \"NOT_PUBLISHED\",\n    \"version\": 1,\n    \"title\": \"خصم 25% على الوجبات العائلية\",\n    \"description\": \"استمتع بخصم حقيقي بنسبة 25% على جميع الوجبات العائلية طوال الأسبوع\",\n    \"originalPrice\": 10000,\n    \"discountedPrice\": 7500,\n    \"discountPercentage\": 25,\n    \"currency\": \"YER\",\n    \"terms\": \"يسري العرض للطلبات داخل المطعم فقط\",\n    \"startsAt\": \"2026-12-20T06:00:00.000Z\",\n    \"endsAt\": \"2026-12-30T20:59:59.000Z\",\n    \"publishedAt\": null,\n    \"rejectionReason\": null,\n    \"changeRequestNotes\": null,\n    \"stoppedAt\": null,\n    \"stoppedByRole\": null,\n    \"stopReason\": null,\n    \"expiredAt\": null,\n    \"category\": {\n      \"id\": \"22222222-2222-4222-8222-222222222222\",\n      \"nameAr\": \"مطاعم وكافيهات\"\n    },\n    \"location\": {\n      \"governorate\": {\n        \"id\": \"33333333-3333-4333-8333-333333333333\",\n        \"nameAr\": \"أمانة العاصمة (صنعاء)\"\n      },\n      \"district\": {\n        \"id\": \"44444444-4444-4444-8444-444444444444\",\n        \"nameAr\": \"السبعين\"\n      },\n      \"detailedAddress\": \"شارع الزبيري - الفرع الرئيسي\"\n    },\n    \"images\": [\n      {\n        \"id\": \"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\n        \"mediaAssetId\": \"550e8400-e29b-41d4-a716-446655440001\",\n        \"url\": \"/api/v1/media/550e8400-e29b-41d4-a716-446655440001/file\",\n        \"mimeType\": \"image/jpeg\",\n        \"sizeBytes\": 124500,\n        \"isPrimary\": true,\n        \"sortOrder\": 0\n      }\n    ],\n    \"hasPendingEdit\": false,\n    \"pendingRevision\": null,\n    \"reviews\": [],\n    \"createdAt\": \"2026-12-20T08:00:00.000Z\",\n    \"updatedAt\": \"2026-12-20T08:00:00.000Z\"\n  }\n}"
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"id\": \"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\n    \"status\": \"PENDING\",\n    \"isPublished\": false,\n    \"visibilityStatus\": \"NOT_PUBLISHED\",\n    \"version\": 1,\n    \"title\": \"خصم 25% على الوجبات العائلية\",\n    \"description\": \"استمتع بخصم حقيقي بنسبة 25% على جميع الوجبات العائلية طوال الأسبوع\",\n    \"originalPrice\": 10000,\n    \"discountedPrice\": 7500,\n    \"discountPercentage\": 25,\n    \"currency\": \"YER\",\n    \"terms\": \"يسري العرض للطلبات داخل المطعم فقط\",\n    \"startDate\": \"2026-12-23\",\n    \"endDate\": \"2026-12-30\",\n    \"startsAt\": \"2026-12-22T21:00:00.000Z\",\n    \"endsAt\": \"2026-12-30T20:59:59.999Z\",\n    \"publishedAt\": null,\n    \"rejectionReason\": null,\n    \"changeRequestNotes\": null,\n    \"stoppedAt\": null,\n    \"stoppedBy\": null,\n    \"stopReason\": null,\n    \"canMerchantReactivate\": false,\n    \"expiredAt\": null,\n    \"category\": {\n      \"id\": \"22222222-2222-4222-8222-222222222222\",\n      \"nameAr\": \"مطاعم وكافيهات\"\n    },\n    \"location\": {\n      \"governorate\": {\n        \"id\": \"33333333-3333-4333-8333-333333333333\",\n        \"nameAr\": \"أمانة العاصمة (صنعاء)\"\n      },\n      \"district\": {\n        \"id\": \"44444444-4444-4444-8444-444444444444\",\n        \"nameAr\": \"السبعين\"\n      },\n      \"detailedAddress\": \"شارع الزبيري - الفرع الرئيسي\"\n    },\n    \"images\": [\n      {\n        \"id\": \"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\n        \"mediaAssetId\": \"550e8400-e29b-41d4-a716-446655440001\",\n        \"url\": \"/api/v1/media/550e8400-e29b-41d4-a716-446655440001/file\",\n        \"mimeType\": \"image/jpeg\",\n        \"sizeBytes\": 124500,\n        \"isPrimary\": true,\n        \"sortOrder\": 0\n      }\n    ],\n    \"reviews\": [],\n    \"createdAt\": \"2026-12-23T08:00:00.000Z\",\n    \"updatedAt\": \"2026-12-23T08:00:00.000Z\"\n  }\n}"
             },
             {
               "name": "403 Forbidden — Offer Belongs to Another Merchant",
@@ -826,7 +826,7 @@
                     "{{offerId}}"
                   ]
                 },
-                "description": "عرض تفاصيل عرض محدد بما في ذلك نسبة الخصم وسبب الرفض أو ملاحظات التعديل ونسخة التعديل المعلّقة."
+                "description": "عرض تفاصيل عرض محدد بما في ذلك نسبة الخصم وسبب الرفض أو ملاحظات التعديل وstoppedBy."
               },
               "status": "Forbidden",
               "code": 403,
@@ -837,12 +837,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"OFFER_OWNERSHIP_FORBIDDEN\",\n    \"message\": \"لا يمكنك الوصول إلى عرض مملوك لتاجر آخر\",\n    \"details\": null\n  },\n  \"timestamp\": \"2026-12-20T10:00:00.000Z\",\n  \"path\": \"/api/v1/merchant/offers/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\"\n}"
+              "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"OFFER_OWNERSHIP_FORBIDDEN\",\n    \"message\": \"لا يمكنك الوصول إلى عرض مملوك لتاجر آخر\",\n    \"details\": null\n  },\n  \"timestamp\": \"2026-12-23T10:00:00.000Z\",\n  \"path\": \"/api/v1/merchant/offers/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\"\n}"
             }
           ]
         },
         {
-          "name": "Edit Offer (Resubmit or Pending Revision on Approved Offer)",
+          "name": "Edit Offer (Hides Approved Offer Temporarily as PENDING — OPEN-03)",
           "request": {
             "method": "PATCH",
             "header": [
@@ -868,7 +868,7 @@
                 "{{offerId}}"
               ]
             },
-            "description": "تعديل العرض: إذا كان APPROVED تبقى النسخة الأصلية سارية ويُرسل التعديل في pendingRevision للمراجعة (OPEN-03).",
+            "description": "تعديل العرض: يُحدّث العرض مباشرة ويعيده لحالة PENDING ويخفيه مؤقتاً حتى اعتماد الإدارة (OPEN-03).",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"discountedPrice\": 6000,\n  \"terms\": \"يسري العرض طوال اليوم في جميع الفروع\"\n}",
@@ -881,7 +881,7 @@
           },
           "response": [
             {
-              "name": "200 OK — Revision Submitted While Approved Offer Stays Live",
+              "name": "200 OK — Offer Updated & Hidden Pending Admin Re-Approval",
               "originalRequest": {
                 "method": "PATCH",
                 "header": [
@@ -907,7 +907,7 @@
                     "{{offerId}}"
                   ]
                 },
-                "description": "تعديل العرض: إذا كان APPROVED تبقى النسخة الأصلية سارية ويُرسل التعديل في pendingRevision للمراجعة (OPEN-03).",
+                "description": "تعديل العرض: يُحدّث العرض مباشرة ويعيده لحالة PENDING ويخفيه مؤقتاً حتى اعتماد الإدارة (OPEN-03).",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"discountedPrice\": 6000,\n  \"terms\": \"يسري العرض طوال اليوم في جميع الفروع\"\n}",
@@ -927,7 +927,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"id\": \"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\n    \"status\": \"APPROVED\",\n    \"isPublished\": true,\n    \"visibilityStatus\": \"LIVE\",\n    \"version\": 1,\n    \"title\": \"خصم 25% على الوجبات العائلية\",\n    \"description\": \"استمتع بخصم حقيقي بنسبة 25% على جميع الوجبات العائلية طوال الأسبوع\",\n    \"originalPrice\": 10000,\n    \"discountedPrice\": 7500,\n    \"discountPercentage\": 25,\n    \"currency\": \"YER\",\n    \"terms\": \"يسري العرض للطلبات داخل المطعم فقط\",\n    \"startsAt\": \"2026-12-20T06:00:00.000Z\",\n    \"endsAt\": \"2026-12-30T20:59:59.000Z\",\n    \"publishedAt\": null,\n    \"rejectionReason\": null,\n    \"changeRequestNotes\": null,\n    \"stoppedAt\": null,\n    \"stoppedByRole\": null,\n    \"stopReason\": null,\n    \"expiredAt\": null,\n    \"category\": {\n      \"id\": \"22222222-2222-4222-8222-222222222222\",\n      \"nameAr\": \"مطاعم وكافيهات\"\n    },\n    \"location\": {\n      \"governorate\": {\n        \"id\": \"33333333-3333-4333-8333-333333333333\",\n        \"nameAr\": \"أمانة العاصمة (صنعاء)\"\n      },\n      \"district\": {\n        \"id\": \"44444444-4444-4444-8444-444444444444\",\n        \"nameAr\": \"السبعين\"\n      },\n      \"detailedAddress\": \"شارع الزبيري - الفرع الرئيسي\"\n    },\n    \"images\": [\n      {\n        \"id\": \"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\n        \"mediaAssetId\": \"550e8400-e29b-41d4-a716-446655440001\",\n        \"url\": \"/api/v1/media/550e8400-e29b-41d4-a716-446655440001/file\",\n        \"mimeType\": \"image/jpeg\",\n        \"sizeBytes\": 124500,\n        \"isPrimary\": true,\n        \"sortOrder\": 0\n      }\n    ],\n    \"hasPendingEdit\": true,\n    \"pendingRevision\": {\n      \"id\": \"cccccccc-cccc-4ccc-8ccc-cccccccccccc\",\n      \"versionNo\": 1,\n      \"status\": \"PENDING\",\n      \"originalPrice\": 10000,\n      \"discountedPrice\": 6000,\n      \"discountPercentage\": 40,\n      \"terms\": \"يسري العرض طوال اليوم في جميع الفروع\"\n    },\n    \"reviews\": [],\n    \"createdAt\": \"2026-12-20T08:00:00.000Z\",\n    \"updatedAt\": \"2026-12-20T08:00:00.000Z\"\n  },\n  \"message\": \"تم إرسال تعديل العرض للمراجعة الإدارية، وتبقى النسخة المعتمدة الحالية سارية حتى الاعتماد\"\n}"
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"id\": \"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\n    \"status\": \"PENDING\",\n    \"isPublished\": false,\n    \"visibilityStatus\": \"NOT_PUBLISHED\",\n    \"version\": 1,\n    \"title\": \"خصم 25% على الوجبات العائلية\",\n    \"description\": \"استمتع بخصم حقيقي بنسبة 25% على جميع الوجبات العائلية طوال الأسبوع\",\n    \"originalPrice\": 10000,\n    \"discountedPrice\": 6000,\n    \"discountPercentage\": 40,\n    \"currency\": \"YER\",\n    \"terms\": \"يسري العرض طوال اليوم في جميع الفروع\",\n    \"startDate\": \"2026-12-23\",\n    \"endDate\": \"2026-12-30\",\n    \"startsAt\": \"2026-12-22T21:00:00.000Z\",\n    \"endsAt\": \"2026-12-30T20:59:59.999Z\",\n    \"publishedAt\": null,\n    \"rejectionReason\": null,\n    \"changeRequestNotes\": null,\n    \"stoppedAt\": null,\n    \"stoppedBy\": null,\n    \"stopReason\": null,\n    \"canMerchantReactivate\": false,\n    \"expiredAt\": null,\n    \"category\": {\n      \"id\": \"22222222-2222-4222-8222-222222222222\",\n      \"nameAr\": \"مطاعم وكافيهات\"\n    },\n    \"location\": {\n      \"governorate\": {\n        \"id\": \"33333333-3333-4333-8333-333333333333\",\n        \"nameAr\": \"أمانة العاصمة (صنعاء)\"\n      },\n      \"district\": {\n        \"id\": \"44444444-4444-4444-8444-444444444444\",\n        \"nameAr\": \"السبعين\"\n      },\n      \"detailedAddress\": \"شارع الزبيري - الفرع الرئيسي\"\n    },\n    \"images\": [\n      {\n        \"id\": \"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\n        \"mediaAssetId\": \"550e8400-e29b-41d4-a716-446655440001\",\n        \"url\": \"/api/v1/media/550e8400-e29b-41d4-a716-446655440001/file\",\n        \"mimeType\": \"image/jpeg\",\n        \"sizeBytes\": 124500,\n        \"isPrimary\": true,\n        \"sortOrder\": 0\n      }\n    ],\n    \"reviews\": [],\n    \"createdAt\": \"2026-12-23T08:00:00.000Z\",\n    \"updatedAt\": \"2026-12-23T08:00:00.000Z\"\n  },\n  \"message\": \"تم تعديل العرض وإخفاؤه مؤقتاً لحين اعتماد التعديل من الإدارة\"\n}"
             },
             {
               "name": "400 Bad Request — Offer Expired or Stopped",
@@ -956,7 +956,7 @@
                     "{{offerId}}"
                   ]
                 },
-                "description": "تعديل العرض: إذا كان APPROVED تبقى النسخة الأصلية سارية ويُرسل التعديل في pendingRevision للمراجعة (OPEN-03).",
+                "description": "تعديل العرض: يُحدّث العرض مباشرة ويعيده لحالة PENDING ويخفيه مؤقتاً حتى اعتماد الإدارة (OPEN-03).",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"discountedPrice\": 6000,\n  \"terms\": \"يسري العرض طوال اليوم في جميع الفروع\"\n}",
@@ -976,127 +976,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"OFFER_NOT_EDITABLE\",\n    \"message\": \"لا يمكن تعديل عرض منتهي الصلاحية\",\n    \"details\": null\n  },\n  \"timestamp\": \"2026-12-20T10:00:00.000Z\",\n  \"path\": \"/api/v1/merchant/offers/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\"\n}"
+              "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"OFFER_NOT_EDITABLE\",\n    \"message\": \"لا يمكن تعديل عرض منتهي الصلاحية\",\n    \"details\": null\n  },\n  \"timestamp\": \"2026-12-23T10:00:00.000Z\",\n  \"path\": \"/api/v1/merchant/offers/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\"\n}"
             }
           ]
         },
         {
-          "name": "Cancel Pending Edit Revision",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Authorization",
-                "value": "Bearer {{merchantToken}}",
-                "type": "text"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/merchant/offers/{{offerId}}/cancel-edit",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "merchant",
-                "offers",
-                "{{offerId}}",
-                "cancel-edit"
-              ]
-            },
-            "description": "إلغاء التعديل المعلّق على عرض معتمد مع بقاء العرض الأصلي سارياً."
-          },
-          "response": [
-            {
-              "name": "200 OK — Pending Revision Cancelled",
-              "originalRequest": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Authorization",
-                    "value": "Bearer {{merchantToken}}",
-                    "type": "text"
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json",
-                    "type": "text"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/merchant/offers/{{offerId}}/cancel-edit",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "merchant",
-                    "offers",
-                    "{{offerId}}",
-                    "cancel-edit"
-                  ]
-                },
-                "description": "إلغاء التعديل المعلّق على عرض معتمد مع بقاء العرض الأصلي سارياً."
-              },
-              "status": "OK",
-              "code": 200,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"id\": \"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\n    \"status\": \"APPROVED\",\n    \"isPublished\": false,\n    \"visibilityStatus\": \"NOT_PUBLISHED\",\n    \"version\": 1,\n    \"title\": \"خصم 25% على الوجبات العائلية\",\n    \"description\": \"استمتع بخصم حقيقي بنسبة 25% على جميع الوجبات العائلية طوال الأسبوع\",\n    \"originalPrice\": 10000,\n    \"discountedPrice\": 7500,\n    \"discountPercentage\": 25,\n    \"currency\": \"YER\",\n    \"terms\": \"يسري العرض للطلبات داخل المطعم فقط\",\n    \"startsAt\": \"2026-12-20T06:00:00.000Z\",\n    \"endsAt\": \"2026-12-30T20:59:59.000Z\",\n    \"publishedAt\": null,\n    \"rejectionReason\": null,\n    \"changeRequestNotes\": null,\n    \"stoppedAt\": null,\n    \"stoppedByRole\": null,\n    \"stopReason\": null,\n    \"expiredAt\": null,\n    \"category\": {\n      \"id\": \"22222222-2222-4222-8222-222222222222\",\n      \"nameAr\": \"مطاعم وكافيهات\"\n    },\n    \"location\": {\n      \"governorate\": {\n        \"id\": \"33333333-3333-4333-8333-333333333333\",\n        \"nameAr\": \"أمانة العاصمة (صنعاء)\"\n      },\n      \"district\": {\n        \"id\": \"44444444-4444-4444-8444-444444444444\",\n        \"nameAr\": \"السبعين\"\n      },\n      \"detailedAddress\": \"شارع الزبيري - الفرع الرئيسي\"\n    },\n    \"images\": [\n      {\n        \"id\": \"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\n        \"mediaAssetId\": \"550e8400-e29b-41d4-a716-446655440001\",\n        \"url\": \"/api/v1/media/550e8400-e29b-41d4-a716-446655440001/file\",\n        \"mimeType\": \"image/jpeg\",\n        \"sizeBytes\": 124500,\n        \"isPrimary\": true,\n        \"sortOrder\": 0\n      }\n    ],\n    \"hasPendingEdit\": false,\n    \"pendingRevision\": null,\n    \"reviews\": [],\n    \"createdAt\": \"2026-12-20T08:00:00.000Z\",\n    \"updatedAt\": \"2026-12-20T08:00:00.000Z\"\n  },\n  \"message\": \"تم إلغاء التعديل المعلّق بنجاح\"\n}"
-            },
-            {
-              "name": "400 Bad Request — No Pending Edit",
-              "originalRequest": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Authorization",
-                    "value": "Bearer {{merchantToken}}",
-                    "type": "text"
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json",
-                    "type": "text"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/merchant/offers/{{offerId}}/cancel-edit",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "merchant",
-                    "offers",
-                    "{{offerId}}",
-                    "cancel-edit"
-                  ]
-                },
-                "description": "إلغاء التعديل المعلّق على عرض معتمد مع بقاء العرض الأصلي سارياً."
-              },
-              "status": "Bad Request",
-              "code": 400,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"NO_PENDING_EDIT\",\n    \"message\": \"لا يوجد تعديل قيد المراجعة لإلغائه على هذا العرض\",\n    \"details\": null\n  },\n  \"timestamp\": \"2026-12-20T10:00:00.000Z\",\n  \"path\": \"/api/v1/merchant/offers/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/cancel-edit\"\n}"
-            }
-          ]
-        },
-        {
-          "name": "Stop Own Offer (Permanent for Merchant)",
+          "name": "Stop Own Offer Temporarily (stoppedBy=MERCHANT)",
           "request": {
             "method": "POST",
             "header": [
@@ -1123,10 +1008,10 @@
                 "stop"
               ]
             },
-            "description": "إيقاف العرض نهائياً من قِبل التاجر (FR-OFF-07 / AC-11 / OPEN-06) — لا يعاد تفعيله من جهة التاجر.",
+            "description": "إيقاف العرض مؤقتاً من قِبل التاجر (OPEN-06) مع إمكانية إعادة تفعيله قبل انتهاء مدته.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"reason\": \"نفاد الكمية المتوفرة\"\n}",
+              "raw": "{\n  \"reason\": \"نفاد الكمية مؤقتاً\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1136,7 +1021,7 @@
           },
           "response": [
             {
-              "name": "200 OK — Offer Stopped Permanently by Merchant",
+              "name": "200 OK — Offer Stopped Temporarily by Merchant",
               "originalRequest": {
                 "method": "POST",
                 "header": [
@@ -1163,10 +1048,10 @@
                     "stop"
                   ]
                 },
-                "description": "إيقاف العرض نهائياً من قِبل التاجر (FR-OFF-07 / AC-11 / OPEN-06) — لا يعاد تفعيله من جهة التاجر.",
+                "description": "إيقاف العرض مؤقتاً من قِبل التاجر (OPEN-06) مع إمكانية إعادة تفعيله قبل انتهاء مدته.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"reason\": \"نفاد الكمية المتوفرة\"\n}",
+                  "raw": "{\n  \"reason\": \"نفاد الكمية مؤقتاً\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1183,7 +1068,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"id\": \"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\n    \"status\": \"STOPPED\",\n    \"isPublished\": false,\n    \"visibilityStatus\": \"NOT_PUBLISHED\",\n    \"version\": 1,\n    \"title\": \"خصم 25% على الوجبات العائلية\",\n    \"description\": \"استمتع بخصم حقيقي بنسبة 25% على جميع الوجبات العائلية طوال الأسبوع\",\n    \"originalPrice\": 10000,\n    \"discountedPrice\": 7500,\n    \"discountPercentage\": 25,\n    \"currency\": \"YER\",\n    \"terms\": \"يسري العرض للطلبات داخل المطعم فقط\",\n    \"startsAt\": \"2026-12-20T06:00:00.000Z\",\n    \"endsAt\": \"2026-12-30T20:59:59.000Z\",\n    \"publishedAt\": null,\n    \"rejectionReason\": null,\n    \"changeRequestNotes\": null,\n    \"stoppedAt\": null,\n    \"stoppedByRole\": \"MERCHANT\",\n    \"stopReason\": \"نفاد الكمية المتوفرة\",\n    \"expiredAt\": null,\n    \"category\": {\n      \"id\": \"22222222-2222-4222-8222-222222222222\",\n      \"nameAr\": \"مطاعم وكافيهات\"\n    },\n    \"location\": {\n      \"governorate\": {\n        \"id\": \"33333333-3333-4333-8333-333333333333\",\n        \"nameAr\": \"أمانة العاصمة (صنعاء)\"\n      },\n      \"district\": {\n        \"id\": \"44444444-4444-4444-8444-444444444444\",\n        \"nameAr\": \"السبعين\"\n      },\n      \"detailedAddress\": \"شارع الزبيري - الفرع الرئيسي\"\n    },\n    \"images\": [\n      {\n        \"id\": \"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\n        \"mediaAssetId\": \"550e8400-e29b-41d4-a716-446655440001\",\n        \"url\": \"/api/v1/media/550e8400-e29b-41d4-a716-446655440001/file\",\n        \"mimeType\": \"image/jpeg\",\n        \"sizeBytes\": 124500,\n        \"isPrimary\": true,\n        \"sortOrder\": 0\n      }\n    ],\n    \"hasPendingEdit\": false,\n    \"pendingRevision\": null,\n    \"reviews\": [],\n    \"createdAt\": \"2026-12-20T08:00:00.000Z\",\n    \"updatedAt\": \"2026-12-20T08:00:00.000Z\"\n  },\n  \"message\": \"تم إيقاف العرض نهائياً بنجاح\"\n}"
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"id\": \"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\n    \"status\": \"STOPPED\",\n    \"isPublished\": false,\n    \"visibilityStatus\": \"NOT_PUBLISHED\",\n    \"version\": 1,\n    \"title\": \"خصم 25% على الوجبات العائلية\",\n    \"description\": \"استمتع بخصم حقيقي بنسبة 25% على جميع الوجبات العائلية طوال الأسبوع\",\n    \"originalPrice\": 10000,\n    \"discountedPrice\": 7500,\n    \"discountPercentage\": 25,\n    \"currency\": \"YER\",\n    \"terms\": \"يسري العرض للطلبات داخل المطعم فقط\",\n    \"startDate\": \"2026-12-23\",\n    \"endDate\": \"2026-12-30\",\n    \"startsAt\": \"2026-12-22T21:00:00.000Z\",\n    \"endsAt\": \"2026-12-30T20:59:59.999Z\",\n    \"publishedAt\": null,\n    \"rejectionReason\": null,\n    \"changeRequestNotes\": null,\n    \"stoppedAt\": null,\n    \"stoppedBy\": \"MERCHANT\",\n    \"stopReason\": \"نفاد الكمية مؤقتاً\",\n    \"canMerchantReactivate\": true,\n    \"expiredAt\": null,\n    \"category\": {\n      \"id\": \"22222222-2222-4222-8222-222222222222\",\n      \"nameAr\": \"مطاعم وكافيهات\"\n    },\n    \"location\": {\n      \"governorate\": {\n        \"id\": \"33333333-3333-4333-8333-333333333333\",\n        \"nameAr\": \"أمانة العاصمة (صنعاء)\"\n      },\n      \"district\": {\n        \"id\": \"44444444-4444-4444-8444-444444444444\",\n        \"nameAr\": \"السبعين\"\n      },\n      \"detailedAddress\": \"شارع الزبيري - الفرع الرئيسي\"\n    },\n    \"images\": [\n      {\n        \"id\": \"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\n        \"mediaAssetId\": \"550e8400-e29b-41d4-a716-446655440001\",\n        \"url\": \"/api/v1/media/550e8400-e29b-41d4-a716-446655440001/file\",\n        \"mimeType\": \"image/jpeg\",\n        \"sizeBytes\": 124500,\n        \"isPrimary\": true,\n        \"sortOrder\": 0\n      }\n    ],\n    \"reviews\": [],\n    \"createdAt\": \"2026-12-23T08:00:00.000Z\",\n    \"updatedAt\": \"2026-12-23T08:00:00.000Z\"\n  },\n  \"message\": \"تم إيقاف العرض مؤقتاً بنجاح\"\n}"
             },
             {
               "name": "400 Bad Request — Already Stopped",
@@ -1213,10 +1098,10 @@
                     "stop"
                   ]
                 },
-                "description": "إيقاف العرض نهائياً من قِبل التاجر (FR-OFF-07 / AC-11 / OPEN-06) — لا يعاد تفعيله من جهة التاجر.",
+                "description": "إيقاف العرض مؤقتاً من قِبل التاجر (OPEN-06) مع إمكانية إعادة تفعيله قبل انتهاء مدته.",
                 "body": {
                   "mode": "raw",
-                  "raw": "{\n  \"reason\": \"نفاد الكمية المتوفرة\"\n}",
+                  "raw": "{\n  \"reason\": \"نفاد الكمية مؤقتاً\"\n}",
                   "options": {
                     "raw": {
                       "language": "json"
@@ -1233,7 +1118,122 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"OFFER_ALREADY_STOPPED\",\n    \"message\": \"العرض متوقف بالفعل\",\n    \"details\": null\n  },\n  \"timestamp\": \"2026-12-20T10:00:00.000Z\",\n  \"path\": \"/api/v1/merchant/offers/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/stop\"\n}"
+              "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"OFFER_ALREADY_STOPPED\",\n    \"message\": \"العرض متوقف بالفعل\",\n    \"details\": null\n  },\n  \"timestamp\": \"2026-12-23T10:00:00.000Z\",\n  \"path\": \"/api/v1/merchant/offers/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/stop\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Reactivate Own Stopped Offer (Allowed Only if stoppedBy=MERCHANT — OPEN-06)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{merchantToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/merchant/offers/{{offerId}}/reactivate",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "merchant",
+                "offers",
+                "{{offerId}}",
+                "reactivate"
+              ]
+            },
+            "description": "إعادة تفعيل عرض أوقفه التاجر بنفسه قبل انتهاء مدته؛ يُرفض بـ 403 إذا كان الإيقاف إدارياً (stoppedBy=ADMIN)."
+          },
+          "response": [
+            {
+              "name": "200 OK — Offer Reactivated",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{merchantToken}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/merchant/offers/{{offerId}}/reactivate",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "merchant",
+                    "offers",
+                    "{{offerId}}",
+                    "reactivate"
+                  ]
+                },
+                "description": "إعادة تفعيل عرض أوقفه التاجر بنفسه قبل انتهاء مدته؛ يُرفض بـ 403 إذا كان الإيقاف إدارياً (stoppedBy=ADMIN)."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"id\": \"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\n    \"status\": \"APPROVED\",\n    \"isPublished\": true,\n    \"visibilityStatus\": \"LIVE\",\n    \"version\": 1,\n    \"title\": \"خصم 25% على الوجبات العائلية\",\n    \"description\": \"استمتع بخصم حقيقي بنسبة 25% على جميع الوجبات العائلية طوال الأسبوع\",\n    \"originalPrice\": 10000,\n    \"discountedPrice\": 7500,\n    \"discountPercentage\": 25,\n    \"currency\": \"YER\",\n    \"terms\": \"يسري العرض للطلبات داخل المطعم فقط\",\n    \"startDate\": \"2026-12-23\",\n    \"endDate\": \"2026-12-30\",\n    \"startsAt\": \"2026-12-22T21:00:00.000Z\",\n    \"endsAt\": \"2026-12-30T20:59:59.999Z\",\n    \"publishedAt\": null,\n    \"rejectionReason\": null,\n    \"changeRequestNotes\": null,\n    \"stoppedAt\": null,\n    \"stoppedBy\": null,\n    \"stopReason\": null,\n    \"canMerchantReactivate\": false,\n    \"expiredAt\": null,\n    \"category\": {\n      \"id\": \"22222222-2222-4222-8222-222222222222\",\n      \"nameAr\": \"مطاعم وكافيهات\"\n    },\n    \"location\": {\n      \"governorate\": {\n        \"id\": \"33333333-3333-4333-8333-333333333333\",\n        \"nameAr\": \"أمانة العاصمة (صنعاء)\"\n      },\n      \"district\": {\n        \"id\": \"44444444-4444-4444-8444-444444444444\",\n        \"nameAr\": \"السبعين\"\n      },\n      \"detailedAddress\": \"شارع الزبيري - الفرع الرئيسي\"\n    },\n    \"images\": [\n      {\n        \"id\": \"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\n        \"mediaAssetId\": \"550e8400-e29b-41d4-a716-446655440001\",\n        \"url\": \"/api/v1/media/550e8400-e29b-41d4-a716-446655440001/file\",\n        \"mimeType\": \"image/jpeg\",\n        \"sizeBytes\": 124500,\n        \"isPrimary\": true,\n        \"sortOrder\": 0\n      }\n    ],\n    \"reviews\": [],\n    \"createdAt\": \"2026-12-23T08:00:00.000Z\",\n    \"updatedAt\": \"2026-12-23T08:00:00.000Z\"\n  },\n  \"message\": \"تم إعادة تفعيل العرض بنجاح\"\n}"
+            },
+            {
+              "name": "403 Forbidden — Permanently Stopped by Admin",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{merchantToken}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/merchant/offers/{{offerId}}/reactivate",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "merchant",
+                    "offers",
+                    "{{offerId}}",
+                    "reactivate"
+                  ]
+                },
+                "description": "إعادة تفعيل عرض أوقفه التاجر بنفسه قبل انتهاء مدته؛ يُرفض بـ 403 إذا كان الإيقاف إدارياً (stoppedBy=ADMIN)."
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"OFFER_STOPPED_BY_ADMIN\",\n    \"message\": \"تم إيقاف هذا العرض نهائياً بقرار إداري ولا يمكن إعادة تفعيله\",\n    \"details\": null\n  },\n  \"timestamp\": \"2026-12-23T10:00:00.000Z\",\n  \"path\": \"/api/v1/merchant/offers/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/reactivate\"\n}"
             }
           ]
         }
@@ -1269,7 +1269,7 @@
                 "stats"
               ]
             },
-            "description": "إحصائيات العروض للوحة التحكم (قيد المراجعة، تعديلات معلّقة، معتمدة، حية الآن...)."
+            "description": "إحصائيات العروض للوحة التحكم."
           },
           "response": [
             {
@@ -1299,7 +1299,7 @@
                     "stats"
                   ]
                 },
-                "description": "إحصائيات العروض للوحة التحكم (قيد المراجعة، تعديلات معلّقة، معتمدة، حية الآن...)."
+                "description": "إحصائيات العروض للوحة التحكم."
               },
               "status": "OK",
               "code": 200,
@@ -1310,7 +1310,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"pending\": 4,\n    \"pendingEdits\": 2,\n    \"changesRequested\": 1,\n    \"approved\": 15,\n    \"liveNow\": 12,\n    \"rejected\": 3,\n    \"stopped\": 2,\n    \"expired\": 5,\n    \"total\": 30\n  }\n}"
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"pending\": 4,\n    \"changesRequested\": 1,\n    \"approved\": 15,\n    \"liveNow\": 12,\n    \"rejected\": 3,\n    \"stopped\": 2,\n    \"expired\": 5,\n    \"total\": 30\n  }\n}"
             },
             {
               "name": "403 Forbidden — Non-Admin User",
@@ -1339,7 +1339,7 @@
                     "stats"
                   ]
                 },
-                "description": "إحصائيات العروض للوحة التحكم (قيد المراجعة، تعديلات معلّقة، معتمدة، حية الآن...)."
+                "description": "إحصائيات العروض للوحة التحكم."
               },
               "status": "Forbidden",
               "code": 403,
@@ -1350,7 +1350,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"FORBIDDEN_ROLE\",\n    \"message\": \"ليس لديك الصلاحية المطلوبة لتنفيذ هذا الإجراء\",\n    \"details\": null\n  },\n  \"timestamp\": \"2026-12-20T10:00:00.000Z\",\n  \"path\": \"/api/v1/admin/offers/stats\"\n}"
+              "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"FORBIDDEN_ROLE\",\n    \"message\": \"ليس لديك الصلاحية المطلوبة لتنفيذ هذا الإجراء\",\n    \"details\": null\n  },\n  \"timestamp\": \"2026-12-23T10:00:00.000Z\",\n  \"path\": \"/api/v1/admin/offers/stats\"\n}"
             }
           ]
         },
@@ -1394,7 +1394,7 @@
                 }
               ]
             },
-            "description": "عرض قائمة العروض وقائمة المراجعة مع تصفية حسب الحالة أو وجود تعديلات معلّقة (hasPendingEdit=true)."
+            "description": "عرض قائمة العروض وقائمة المراجعة الإدارية مع التصفية."
           },
           "response": [
             {
@@ -1437,7 +1437,7 @@
                     }
                   ]
                 },
-                "description": "عرض قائمة العروض وقائمة المراجعة مع تصفية حسب الحالة أو وجود تعديلات معلّقة (hasPendingEdit=true)."
+                "description": "عرض قائمة العروض وقائمة المراجعة الإدارية مع التصفية."
               },
               "status": "OK",
               "code": 200,
@@ -1448,7 +1448,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"items\": [\n      {\n        \"id\": \"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\n        \"status\": \"PENDING\",\n        \"isPublished\": false,\n        \"visibilityStatus\": \"NOT_PUBLISHED\",\n        \"version\": 1,\n        \"title\": \"خصم 25% على الوجبات العائلية\",\n        \"description\": \"استمتع بخصم حقيقي بنسبة 25% على جميع الوجبات العائلية طوال الأسبوع\",\n        \"originalPrice\": 10000,\n        \"discountedPrice\": 7500,\n        \"discountPercentage\": 25,\n        \"currency\": \"YER\",\n        \"terms\": \"يسري العرض للطلبات داخل المطعم فقط\",\n        \"startsAt\": \"2026-12-20T06:00:00.000Z\",\n        \"endsAt\": \"2026-12-30T20:59:59.000Z\",\n        \"publishedAt\": null,\n        \"rejectionReason\": null,\n        \"changeRequestNotes\": null,\n        \"stoppedAt\": null,\n        \"stoppedByRole\": null,\n        \"stopReason\": null,\n        \"expiredAt\": null,\n        \"category\": {\n          \"id\": \"22222222-2222-4222-8222-222222222222\",\n          \"nameAr\": \"مطاعم وكافيهات\"\n        },\n        \"location\": {\n          \"governorate\": {\n            \"id\": \"33333333-3333-4333-8333-333333333333\",\n            \"nameAr\": \"أمانة العاصمة (صنعاء)\"\n          },\n          \"district\": {\n            \"id\": \"44444444-4444-4444-8444-444444444444\",\n            \"nameAr\": \"السبعين\"\n          },\n          \"detailedAddress\": \"شارع الزبيري - الفرع الرئيسي\"\n        },\n        \"images\": [\n          {\n            \"id\": \"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\n            \"mediaAssetId\": \"550e8400-e29b-41d4-a716-446655440001\",\n            \"url\": \"/api/v1/media/550e8400-e29b-41d4-a716-446655440001/file\",\n            \"mimeType\": \"image/jpeg\",\n            \"sizeBytes\": 124500,\n            \"isPrimary\": true,\n            \"sortOrder\": 0\n          }\n        ],\n        \"hasPendingEdit\": false,\n        \"pendingRevision\": null,\n        \"reviews\": [],\n        \"createdAt\": \"2026-12-20T08:00:00.000Z\",\n        \"updatedAt\": \"2026-12-20T08:00:00.000Z\"\n      }\n    ],\n    \"meta\": {\n      \"total\": 1,\n      \"page\": 1,\n      \"limit\": 20,\n      \"totalPages\": 1\n    }\n  }\n}"
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"items\": [\n      {\n        \"id\": \"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\n        \"status\": \"PENDING\",\n        \"isPublished\": false,\n        \"visibilityStatus\": \"NOT_PUBLISHED\",\n        \"version\": 1,\n        \"title\": \"خصم 25% على الوجبات العائلية\",\n        \"description\": \"استمتع بخصم حقيقي بنسبة 25% على جميع الوجبات العائلية طوال الأسبوع\",\n        \"originalPrice\": 10000,\n        \"discountedPrice\": 7500,\n        \"discountPercentage\": 25,\n        \"currency\": \"YER\",\n        \"terms\": \"يسري العرض للطلبات داخل المطعم فقط\",\n        \"startDate\": \"2026-12-23\",\n        \"endDate\": \"2026-12-30\",\n        \"startsAt\": \"2026-12-22T21:00:00.000Z\",\n        \"endsAt\": \"2026-12-30T20:59:59.999Z\",\n        \"publishedAt\": null,\n        \"rejectionReason\": null,\n        \"changeRequestNotes\": null,\n        \"stoppedAt\": null,\n        \"stoppedBy\": null,\n        \"stopReason\": null,\n        \"canMerchantReactivate\": false,\n        \"expiredAt\": null,\n        \"category\": {\n          \"id\": \"22222222-2222-4222-8222-222222222222\",\n          \"nameAr\": \"مطاعم وكافيهات\"\n        },\n        \"location\": {\n          \"governorate\": {\n            \"id\": \"33333333-3333-4333-8333-333333333333\",\n            \"nameAr\": \"أمانة العاصمة (صنعاء)\"\n          },\n          \"district\": {\n            \"id\": \"44444444-4444-4444-8444-444444444444\",\n            \"nameAr\": \"السبعين\"\n          },\n          \"detailedAddress\": \"شارع الزبيري - الفرع الرئيسي\"\n        },\n        \"images\": [\n          {\n            \"id\": \"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\n            \"mediaAssetId\": \"550e8400-e29b-41d4-a716-446655440001\",\n            \"url\": \"/api/v1/media/550e8400-e29b-41d4-a716-446655440001/file\",\n            \"mimeType\": \"image/jpeg\",\n            \"sizeBytes\": 124500,\n            \"isPrimary\": true,\n            \"sortOrder\": 0\n          }\n        ],\n        \"reviews\": [],\n        \"createdAt\": \"2026-12-23T08:00:00.000Z\",\n        \"updatedAt\": \"2026-12-23T08:00:00.000Z\"\n      }\n    ],\n    \"meta\": {\n      \"total\": 1,\n      \"page\": 1,\n      \"limit\": 20,\n      \"totalPages\": 1\n    }\n  }\n}"
             },
             {
               "name": "403 Forbidden — Non-Admin User",
@@ -1490,7 +1490,7 @@
                     }
                   ]
                 },
-                "description": "عرض قائمة العروض وقائمة المراجعة مع تصفية حسب الحالة أو وجود تعديلات معلّقة (hasPendingEdit=true)."
+                "description": "عرض قائمة العروض وقائمة المراجعة الإدارية مع التصفية."
               },
               "status": "Forbidden",
               "code": 403,
@@ -1501,7 +1501,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"FORBIDDEN_ROLE\",\n    \"message\": \"ليس لديك الصلاحية المطلوبة لتنفيذ هذا الإجراء\",\n    \"details\": null\n  },\n  \"timestamp\": \"2026-12-20T10:00:00.000Z\",\n  \"path\": \"/api/v1/admin/offers\"\n}"
+              "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"FORBIDDEN_ROLE\",\n    \"message\": \"ليس لديك الصلاحية المطلوبة لتنفيذ هذا الإجراء\",\n    \"details\": null\n  },\n  \"timestamp\": \"2026-12-23T10:00:00.000Z\",\n  \"path\": \"/api/v1/admin/offers\"\n}"
             }
           ]
         },
@@ -1532,7 +1532,7 @@
                 "{{offerId}}"
               ]
             },
-            "description": "عرض تفاصيل العرض الكاملة مع بيانات التاجر والنسخة المعدّلة وسجل القرارات السابقة."
+            "description": "عرض تفاصيل العرض الكاملة مع بيانات التاجر والصور وسجل المراجعات."
           },
           "response": [
             {
@@ -1562,7 +1562,7 @@
                     "{{offerId}}"
                   ]
                 },
-                "description": "عرض تفاصيل العرض الكاملة مع بيانات التاجر والنسخة المعدّلة وسجل القرارات السابقة."
+                "description": "عرض تفاصيل العرض الكاملة مع بيانات التاجر والصور وسجل المراجعات."
               },
               "status": "OK",
               "code": 200,
@@ -1573,7 +1573,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"id\": \"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\n    \"status\": \"PENDING\",\n    \"isPublished\": false,\n    \"visibilityStatus\": \"NOT_PUBLISHED\",\n    \"version\": 1,\n    \"title\": \"خصم 25% على الوجبات العائلية\",\n    \"description\": \"استمتع بخصم حقيقي بنسبة 25% على جميع الوجبات العائلية طوال الأسبوع\",\n    \"originalPrice\": 10000,\n    \"discountedPrice\": 7500,\n    \"discountPercentage\": 25,\n    \"currency\": \"YER\",\n    \"terms\": \"يسري العرض للطلبات داخل المطعم فقط\",\n    \"startsAt\": \"2026-12-20T06:00:00.000Z\",\n    \"endsAt\": \"2026-12-30T20:59:59.000Z\",\n    \"publishedAt\": null,\n    \"rejectionReason\": null,\n    \"changeRequestNotes\": null,\n    \"stoppedAt\": null,\n    \"stoppedByRole\": null,\n    \"stopReason\": null,\n    \"expiredAt\": null,\n    \"category\": {\n      \"id\": \"22222222-2222-4222-8222-222222222222\",\n      \"nameAr\": \"مطاعم وكافيهات\"\n    },\n    \"location\": {\n      \"governorate\": {\n        \"id\": \"33333333-3333-4333-8333-333333333333\",\n        \"nameAr\": \"أمانة العاصمة (صنعاء)\"\n      },\n      \"district\": {\n        \"id\": \"44444444-4444-4444-8444-444444444444\",\n        \"nameAr\": \"السبعين\"\n      },\n      \"detailedAddress\": \"شارع الزبيري - الفرع الرئيسي\"\n    },\n    \"images\": [\n      {\n        \"id\": \"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\n        \"mediaAssetId\": \"550e8400-e29b-41d4-a716-446655440001\",\n        \"url\": \"/api/v1/media/550e8400-e29b-41d4-a716-446655440001/file\",\n        \"mimeType\": \"image/jpeg\",\n        \"sizeBytes\": 124500,\n        \"isPrimary\": true,\n        \"sortOrder\": 0\n      }\n    ],\n    \"hasPendingEdit\": false,\n    \"pendingRevision\": null,\n    \"reviews\": [],\n    \"createdAt\": \"2026-12-20T08:00:00.000Z\",\n    \"updatedAt\": \"2026-12-20T08:00:00.000Z\"\n  }\n}"
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"id\": \"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\n    \"status\": \"PENDING\",\n    \"isPublished\": false,\n    \"visibilityStatus\": \"NOT_PUBLISHED\",\n    \"version\": 1,\n    \"title\": \"خصم 25% على الوجبات العائلية\",\n    \"description\": \"استمتع بخصم حقيقي بنسبة 25% على جميع الوجبات العائلية طوال الأسبوع\",\n    \"originalPrice\": 10000,\n    \"discountedPrice\": 7500,\n    \"discountPercentage\": 25,\n    \"currency\": \"YER\",\n    \"terms\": \"يسري العرض للطلبات داخل المطعم فقط\",\n    \"startDate\": \"2026-12-23\",\n    \"endDate\": \"2026-12-30\",\n    \"startsAt\": \"2026-12-22T21:00:00.000Z\",\n    \"endsAt\": \"2026-12-30T20:59:59.999Z\",\n    \"publishedAt\": null,\n    \"rejectionReason\": null,\n    \"changeRequestNotes\": null,\n    \"stoppedAt\": null,\n    \"stoppedBy\": null,\n    \"stopReason\": null,\n    \"canMerchantReactivate\": false,\n    \"expiredAt\": null,\n    \"category\": {\n      \"id\": \"22222222-2222-4222-8222-222222222222\",\n      \"nameAr\": \"مطاعم وكافيهات\"\n    },\n    \"location\": {\n      \"governorate\": {\n        \"id\": \"33333333-3333-4333-8333-333333333333\",\n        \"nameAr\": \"أمانة العاصمة (صنعاء)\"\n      },\n      \"district\": {\n        \"id\": \"44444444-4444-4444-8444-444444444444\",\n        \"nameAr\": \"السبعين\"\n      },\n      \"detailedAddress\": \"شارع الزبيري - الفرع الرئيسي\"\n    },\n    \"images\": [\n      {\n        \"id\": \"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\n        \"mediaAssetId\": \"550e8400-e29b-41d4-a716-446655440001\",\n        \"url\": \"/api/v1/media/550e8400-e29b-41d4-a716-446655440001/file\",\n        \"mimeType\": \"image/jpeg\",\n        \"sizeBytes\": 124500,\n        \"isPrimary\": true,\n        \"sortOrder\": 0\n      }\n    ],\n    \"reviews\": [],\n    \"createdAt\": \"2026-12-23T08:00:00.000Z\",\n    \"updatedAt\": \"2026-12-23T08:00:00.000Z\"\n  }\n}"
             },
             {
               "name": "404 Not Found — Offer Not Found",
@@ -1602,7 +1602,7 @@
                     "{{offerId}}"
                   ]
                 },
-                "description": "عرض تفاصيل العرض الكاملة مع بيانات التاجر والنسخة المعدّلة وسجل القرارات السابقة."
+                "description": "عرض تفاصيل العرض الكاملة مع بيانات التاجر والصور وسجل المراجعات."
               },
               "status": "Not Found",
               "code": 404,
@@ -1613,12 +1613,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"OFFER_NOT_FOUND\",\n    \"message\": \"العرض المطلوب غير موجود\",\n    \"details\": null\n  },\n  \"timestamp\": \"2026-12-20T10:00:00.000Z\",\n  \"path\": \"/api/v1/admin/offers/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\"\n}"
+              "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"OFFER_NOT_FOUND\",\n    \"message\": \"العرض المطلوب غير موجود\",\n    \"details\": null\n  },\n  \"timestamp\": \"2026-12-23T10:00:00.000Z\",\n  \"path\": \"/api/v1/admin/offers/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\"\n}"
             }
           ]
         },
         {
-          "name": "Admin Approve Offer or Pending Edit",
+          "name": "Admin Approve Offer",
           "request": {
             "method": "POST",
             "header": [
@@ -1645,7 +1645,7 @@
                 "approve"
               ]
             },
-            "description": "اعتماد عرض قيد المراجعة (APPROVE) أو اعتماد تعديل معلّق على عرض معتمد (APPROVE_EDIT).",
+            "description": "اعتماد عرض قيد المراجعة (FR-ADM-03 / AC-07).",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"note\": \"تمت المراجعة والاعتماد\"\n}",
@@ -1685,7 +1685,7 @@
                     "approve"
                   ]
                 },
-                "description": "اعتماد عرض قيد المراجعة (APPROVE) أو اعتماد تعديل معلّق على عرض معتمد (APPROVE_EDIT).",
+                "description": "اعتماد عرض قيد المراجعة (FR-ADM-03 / AC-07).",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"note\": \"تمت المراجعة والاعتماد\"\n}",
@@ -1705,7 +1705,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"id\": \"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\n    \"status\": \"APPROVED\",\n    \"isPublished\": true,\n    \"visibilityStatus\": \"LIVE\",\n    \"version\": 1,\n    \"title\": \"خصم 25% على الوجبات العائلية\",\n    \"description\": \"استمتع بخصم حقيقي بنسبة 25% على جميع الوجبات العائلية طوال الأسبوع\",\n    \"originalPrice\": 10000,\n    \"discountedPrice\": 7500,\n    \"discountPercentage\": 25,\n    \"currency\": \"YER\",\n    \"terms\": \"يسري العرض للطلبات داخل المطعم فقط\",\n    \"startsAt\": \"2026-12-20T06:00:00.000Z\",\n    \"endsAt\": \"2026-12-30T20:59:59.000Z\",\n    \"publishedAt\": \"2026-12-20T10:30:00.000Z\",\n    \"rejectionReason\": null,\n    \"changeRequestNotes\": null,\n    \"stoppedAt\": null,\n    \"stoppedByRole\": null,\n    \"stopReason\": null,\n    \"expiredAt\": null,\n    \"category\": {\n      \"id\": \"22222222-2222-4222-8222-222222222222\",\n      \"nameAr\": \"مطاعم وكافيهات\"\n    },\n    \"location\": {\n      \"governorate\": {\n        \"id\": \"33333333-3333-4333-8333-333333333333\",\n        \"nameAr\": \"أمانة العاصمة (صنعاء)\"\n      },\n      \"district\": {\n        \"id\": \"44444444-4444-4444-8444-444444444444\",\n        \"nameAr\": \"السبعين\"\n      },\n      \"detailedAddress\": \"شارع الزبيري - الفرع الرئيسي\"\n    },\n    \"images\": [\n      {\n        \"id\": \"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\n        \"mediaAssetId\": \"550e8400-e29b-41d4-a716-446655440001\",\n        \"url\": \"/api/v1/media/550e8400-e29b-41d4-a716-446655440001/file\",\n        \"mimeType\": \"image/jpeg\",\n        \"sizeBytes\": 124500,\n        \"isPrimary\": true,\n        \"sortOrder\": 0\n      }\n    ],\n    \"hasPendingEdit\": false,\n    \"pendingRevision\": null,\n    \"reviews\": [],\n    \"createdAt\": \"2026-12-20T08:00:00.000Z\",\n    \"updatedAt\": \"2026-12-20T08:00:00.000Z\"\n  },\n  \"message\": \"تم اعتماد العرض بنجاح\"\n}"
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"id\": \"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\n    \"status\": \"APPROVED\",\n    \"isPublished\": true,\n    \"visibilityStatus\": \"LIVE\",\n    \"version\": 1,\n    \"title\": \"خصم 25% على الوجبات العائلية\",\n    \"description\": \"استمتع بخصم حقيقي بنسبة 25% على جميع الوجبات العائلية طوال الأسبوع\",\n    \"originalPrice\": 10000,\n    \"discountedPrice\": 7500,\n    \"discountPercentage\": 25,\n    \"currency\": \"YER\",\n    \"terms\": \"يسري العرض للطلبات داخل المطعم فقط\",\n    \"startDate\": \"2026-12-23\",\n    \"endDate\": \"2026-12-30\",\n    \"startsAt\": \"2026-12-22T21:00:00.000Z\",\n    \"endsAt\": \"2026-12-30T20:59:59.999Z\",\n    \"publishedAt\": \"2026-12-23T10:30:00.000Z\",\n    \"rejectionReason\": null,\n    \"changeRequestNotes\": null,\n    \"stoppedAt\": null,\n    \"stoppedBy\": null,\n    \"stopReason\": null,\n    \"canMerchantReactivate\": false,\n    \"expiredAt\": null,\n    \"category\": {\n      \"id\": \"22222222-2222-4222-8222-222222222222\",\n      \"nameAr\": \"مطاعم وكافيهات\"\n    },\n    \"location\": {\n      \"governorate\": {\n        \"id\": \"33333333-3333-4333-8333-333333333333\",\n        \"nameAr\": \"أمانة العاصمة (صنعاء)\"\n      },\n      \"district\": {\n        \"id\": \"44444444-4444-4444-8444-444444444444\",\n        \"nameAr\": \"السبعين\"\n      },\n      \"detailedAddress\": \"شارع الزبيري - الفرع الرئيسي\"\n    },\n    \"images\": [\n      {\n        \"id\": \"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\n        \"mediaAssetId\": \"550e8400-e29b-41d4-a716-446655440001\",\n        \"url\": \"/api/v1/media/550e8400-e29b-41d4-a716-446655440001/file\",\n        \"mimeType\": \"image/jpeg\",\n        \"sizeBytes\": 124500,\n        \"isPrimary\": true,\n        \"sortOrder\": 0\n      }\n    ],\n    \"reviews\": [],\n    \"createdAt\": \"2026-12-23T08:00:00.000Z\",\n    \"updatedAt\": \"2026-12-23T08:00:00.000Z\"\n  },\n  \"message\": \"تم اعتماد العرض بنجاح\"\n}"
             },
             {
               "name": "409 Conflict — Concurrent Admin Decision",
@@ -1735,7 +1735,7 @@
                     "approve"
                   ]
                 },
-                "description": "اعتماد عرض قيد المراجعة (APPROVE) أو اعتماد تعديل معلّق على عرض معتمد (APPROVE_EDIT).",
+                "description": "اعتماد عرض قيد المراجعة (FR-ADM-03 / AC-07).",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"note\": \"تمت المراجعة والاعتماد\"\n}",
@@ -1755,12 +1755,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"OFFER_STATE_CONFLICT\",\n    \"message\": \"تغيرت بيانات العرض منذ آخر تحميل؛ يرجى تحديث الصفحة والمحاولة مجدداً\",\n    \"details\": null\n  },\n  \"timestamp\": \"2026-12-20T10:00:00.000Z\",\n  \"path\": \"/api/v1/admin/offers/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/approve\"\n}"
+              "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"OFFER_STATE_CONFLICT\",\n    \"message\": \"تغيرت بيانات العرض منذ آخر تحميل؛ يرجى تحديث الصفحة والمحاولة مجدداً\",\n    \"details\": null\n  },\n  \"timestamp\": \"2026-12-23T10:00:00.000Z\",\n  \"path\": \"/api/v1/admin/offers/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/approve\"\n}"
             }
           ]
         },
         {
-          "name": "Admin Reject Offer or Pending Edit",
+          "name": "Admin Reject Offer (Mandatory Reason)",
           "request": {
             "method": "POST",
             "header": [
@@ -1787,7 +1787,7 @@
                 "reject"
               ]
             },
-            "description": "رفض عرض أو رفض تعديل معلّق مع سبب إلزامي (FR-ADM-04 / BR-07 / AC-08).",
+            "description": "رفض عرض مع سبب إلزامي (FR-ADM-04 / BR-07 / AC-08).",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"reason\": \"الصورة المرفقة غير واضحة والسعر السابق غير دقيق\"\n}",
@@ -1827,7 +1827,7 @@
                     "reject"
                   ]
                 },
-                "description": "رفض عرض أو رفض تعديل معلّق مع سبب إلزامي (FR-ADM-04 / BR-07 / AC-08).",
+                "description": "رفض عرض مع سبب إلزامي (FR-ADM-04 / BR-07 / AC-08).",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"reason\": \"الصورة المرفقة غير واضحة والسعر السابق غير دقيق\"\n}",
@@ -1847,7 +1847,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"id\": \"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\n    \"status\": \"REJECTED\",\n    \"isPublished\": false,\n    \"visibilityStatus\": \"NOT_PUBLISHED\",\n    \"version\": 1,\n    \"title\": \"خصم 25% على الوجبات العائلية\",\n    \"description\": \"استمتع بخصم حقيقي بنسبة 25% على جميع الوجبات العائلية طوال الأسبوع\",\n    \"originalPrice\": 10000,\n    \"discountedPrice\": 7500,\n    \"discountPercentage\": 25,\n    \"currency\": \"YER\",\n    \"terms\": \"يسري العرض للطلبات داخل المطعم فقط\",\n    \"startsAt\": \"2026-12-20T06:00:00.000Z\",\n    \"endsAt\": \"2026-12-30T20:59:59.000Z\",\n    \"publishedAt\": null,\n    \"rejectionReason\": \"الصورة المرفقة غير واضحة والسعر السابق غير دقيق\",\n    \"changeRequestNotes\": null,\n    \"stoppedAt\": null,\n    \"stoppedByRole\": null,\n    \"stopReason\": null,\n    \"expiredAt\": null,\n    \"category\": {\n      \"id\": \"22222222-2222-4222-8222-222222222222\",\n      \"nameAr\": \"مطاعم وكافيهات\"\n    },\n    \"location\": {\n      \"governorate\": {\n        \"id\": \"33333333-3333-4333-8333-333333333333\",\n        \"nameAr\": \"أمانة العاصمة (صنعاء)\"\n      },\n      \"district\": {\n        \"id\": \"44444444-4444-4444-8444-444444444444\",\n        \"nameAr\": \"السبعين\"\n      },\n      \"detailedAddress\": \"شارع الزبيري - الفرع الرئيسي\"\n    },\n    \"images\": [\n      {\n        \"id\": \"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\n        \"mediaAssetId\": \"550e8400-e29b-41d4-a716-446655440001\",\n        \"url\": \"/api/v1/media/550e8400-e29b-41d4-a716-446655440001/file\",\n        \"mimeType\": \"image/jpeg\",\n        \"sizeBytes\": 124500,\n        \"isPrimary\": true,\n        \"sortOrder\": 0\n      }\n    ],\n    \"hasPendingEdit\": false,\n    \"pendingRevision\": null,\n    \"reviews\": [],\n    \"createdAt\": \"2026-12-20T08:00:00.000Z\",\n    \"updatedAt\": \"2026-12-20T08:00:00.000Z\"\n  },\n  \"message\": \"تم رفض العرض مع تسجيل السبب\"\n}"
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"id\": \"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\n    \"status\": \"REJECTED\",\n    \"isPublished\": false,\n    \"visibilityStatus\": \"NOT_PUBLISHED\",\n    \"version\": 1,\n    \"title\": \"خصم 25% على الوجبات العائلية\",\n    \"description\": \"استمتع بخصم حقيقي بنسبة 25% على جميع الوجبات العائلية طوال الأسبوع\",\n    \"originalPrice\": 10000,\n    \"discountedPrice\": 7500,\n    \"discountPercentage\": 25,\n    \"currency\": \"YER\",\n    \"terms\": \"يسري العرض للطلبات داخل المطعم فقط\",\n    \"startDate\": \"2026-12-23\",\n    \"endDate\": \"2026-12-30\",\n    \"startsAt\": \"2026-12-22T21:00:00.000Z\",\n    \"endsAt\": \"2026-12-30T20:59:59.999Z\",\n    \"publishedAt\": null,\n    \"rejectionReason\": \"الصورة المرفقة غير واضحة والسعر السابق غير دقيق\",\n    \"changeRequestNotes\": null,\n    \"stoppedAt\": null,\n    \"stoppedBy\": null,\n    \"stopReason\": null,\n    \"canMerchantReactivate\": false,\n    \"expiredAt\": null,\n    \"category\": {\n      \"id\": \"22222222-2222-4222-8222-222222222222\",\n      \"nameAr\": \"مطاعم وكافيهات\"\n    },\n    \"location\": {\n      \"governorate\": {\n        \"id\": \"33333333-3333-4333-8333-333333333333\",\n        \"nameAr\": \"أمانة العاصمة (صنعاء)\"\n      },\n      \"district\": {\n        \"id\": \"44444444-4444-4444-8444-444444444444\",\n        \"nameAr\": \"السبعين\"\n      },\n      \"detailedAddress\": \"شارع الزبيري - الفرع الرئيسي\"\n    },\n    \"images\": [\n      {\n        \"id\": \"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\n        \"mediaAssetId\": \"550e8400-e29b-41d4-a716-446655440001\",\n        \"url\": \"/api/v1/media/550e8400-e29b-41d4-a716-446655440001/file\",\n        \"mimeType\": \"image/jpeg\",\n        \"sizeBytes\": 124500,\n        \"isPrimary\": true,\n        \"sortOrder\": 0\n      }\n    ],\n    \"reviews\": [],\n    \"createdAt\": \"2026-12-23T08:00:00.000Z\",\n    \"updatedAt\": \"2026-12-23T08:00:00.000Z\"\n  },\n  \"message\": \"تم رفض العرض مع تسجيل السبب\"\n}"
             },
             {
               "name": "400 Bad Request — Missing Rejection Reason",
@@ -1877,7 +1877,7 @@
                     "reject"
                   ]
                 },
-                "description": "رفض عرض أو رفض تعديل معلّق مع سبب إلزامي (FR-ADM-04 / BR-07 / AC-08).",
+                "description": "رفض عرض مع سبب إلزامي (FR-ADM-04 / BR-07 / AC-08).",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"reason\": \"الصورة المرفقة غير واضحة والسعر السابق غير دقيق\"\n}",
@@ -1897,12 +1897,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"VALIDATION_ERROR\",\n    \"message\": \"سبب الرفض مطلوب\",\n    \"details\": null\n  },\n  \"timestamp\": \"2026-12-20T10:00:00.000Z\",\n  \"path\": \"/api/v1/admin/offers/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/reject\"\n}"
+              "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"VALIDATION_ERROR\",\n    \"message\": \"سبب الرفض مطلوب\",\n    \"details\": null\n  },\n  \"timestamp\": \"2026-12-23T10:00:00.000Z\",\n  \"path\": \"/api/v1/admin/offers/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/reject\"\n}"
             }
           ]
         },
         {
-          "name": "Admin Request Changes on Offer or Pending Edit",
+          "name": "Admin Request Changes (Mandatory Notes)",
           "request": {
             "method": "POST",
             "header": [
@@ -1929,7 +1929,7 @@
                 "request-changes"
               ]
             },
-            "description": "طلب تعديل العرض من التاجر مع ملاحظات إلزامية (FR-ADM-05 / OPEN-05 / AC-09).",
+            "description": "طلب تعديل العرض من التاجر مع ملاحظات إلزامية (FR-ADM-05 / OPEN-05).",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"notes\": \"يرجى توضيح ساعات سريان العرض في خانة الشروط\"\n}",
@@ -1969,7 +1969,7 @@
                     "request-changes"
                   ]
                 },
-                "description": "طلب تعديل العرض من التاجر مع ملاحظات إلزامية (FR-ADM-05 / OPEN-05 / AC-09).",
+                "description": "طلب تعديل العرض من التاجر مع ملاحظات إلزامية (FR-ADM-05 / OPEN-05).",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"notes\": \"يرجى توضيح ساعات سريان العرض في خانة الشروط\"\n}",
@@ -1989,7 +1989,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"id\": \"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\n    \"status\": \"CHANGES_REQUESTED\",\n    \"isPublished\": false,\n    \"visibilityStatus\": \"NOT_PUBLISHED\",\n    \"version\": 1,\n    \"title\": \"خصم 25% على الوجبات العائلية\",\n    \"description\": \"استمتع بخصم حقيقي بنسبة 25% على جميع الوجبات العائلية طوال الأسبوع\",\n    \"originalPrice\": 10000,\n    \"discountedPrice\": 7500,\n    \"discountPercentage\": 25,\n    \"currency\": \"YER\",\n    \"terms\": \"يسري العرض للطلبات داخل المطعم فقط\",\n    \"startsAt\": \"2026-12-20T06:00:00.000Z\",\n    \"endsAt\": \"2026-12-30T20:59:59.000Z\",\n    \"publishedAt\": null,\n    \"rejectionReason\": null,\n    \"changeRequestNotes\": \"يرجى توضيح ساعات سريان العرض في خانة الشروط\",\n    \"stoppedAt\": null,\n    \"stoppedByRole\": null,\n    \"stopReason\": null,\n    \"expiredAt\": null,\n    \"category\": {\n      \"id\": \"22222222-2222-4222-8222-222222222222\",\n      \"nameAr\": \"مطاعم وكافيهات\"\n    },\n    \"location\": {\n      \"governorate\": {\n        \"id\": \"33333333-3333-4333-8333-333333333333\",\n        \"nameAr\": \"أمانة العاصمة (صنعاء)\"\n      },\n      \"district\": {\n        \"id\": \"44444444-4444-4444-8444-444444444444\",\n        \"nameAr\": \"السبعين\"\n      },\n      \"detailedAddress\": \"شارع الزبيري - الفرع الرئيسي\"\n    },\n    \"images\": [\n      {\n        \"id\": \"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\n        \"mediaAssetId\": \"550e8400-e29b-41d4-a716-446655440001\",\n        \"url\": \"/api/v1/media/550e8400-e29b-41d4-a716-446655440001/file\",\n        \"mimeType\": \"image/jpeg\",\n        \"sizeBytes\": 124500,\n        \"isPrimary\": true,\n        \"sortOrder\": 0\n      }\n    ],\n    \"hasPendingEdit\": false,\n    \"pendingRevision\": null,\n    \"reviews\": [],\n    \"createdAt\": \"2026-12-20T08:00:00.000Z\",\n    \"updatedAt\": \"2026-12-20T08:00:00.000Z\"\n  },\n  \"message\": \"تم إرسال طلب تعديل العرض مع الملاحظات للتاجر\"\n}"
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"id\": \"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\n    \"status\": \"CHANGES_REQUESTED\",\n    \"isPublished\": false,\n    \"visibilityStatus\": \"NOT_PUBLISHED\",\n    \"version\": 1,\n    \"title\": \"خصم 25% على الوجبات العائلية\",\n    \"description\": \"استمتع بخصم حقيقي بنسبة 25% على جميع الوجبات العائلية طوال الأسبوع\",\n    \"originalPrice\": 10000,\n    \"discountedPrice\": 7500,\n    \"discountPercentage\": 25,\n    \"currency\": \"YER\",\n    \"terms\": \"يسري العرض للطلبات داخل المطعم فقط\",\n    \"startDate\": \"2026-12-23\",\n    \"endDate\": \"2026-12-30\",\n    \"startsAt\": \"2026-12-22T21:00:00.000Z\",\n    \"endsAt\": \"2026-12-30T20:59:59.999Z\",\n    \"publishedAt\": null,\n    \"rejectionReason\": null,\n    \"changeRequestNotes\": \"يرجى توضيح ساعات سريان العرض في خانة الشروط\",\n    \"stoppedAt\": null,\n    \"stoppedBy\": null,\n    \"stopReason\": null,\n    \"canMerchantReactivate\": false,\n    \"expiredAt\": null,\n    \"category\": {\n      \"id\": \"22222222-2222-4222-8222-222222222222\",\n      \"nameAr\": \"مطاعم وكافيهات\"\n    },\n    \"location\": {\n      \"governorate\": {\n        \"id\": \"33333333-3333-4333-8333-333333333333\",\n        \"nameAr\": \"أمانة العاصمة (صنعاء)\"\n      },\n      \"district\": {\n        \"id\": \"44444444-4444-4444-8444-444444444444\",\n        \"nameAr\": \"السبعين\"\n      },\n      \"detailedAddress\": \"شارع الزبيري - الفرع الرئيسي\"\n    },\n    \"images\": [\n      {\n        \"id\": \"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\n        \"mediaAssetId\": \"550e8400-e29b-41d4-a716-446655440001\",\n        \"url\": \"/api/v1/media/550e8400-e29b-41d4-a716-446655440001/file\",\n        \"mimeType\": \"image/jpeg\",\n        \"sizeBytes\": 124500,\n        \"isPrimary\": true,\n        \"sortOrder\": 0\n      }\n    ],\n    \"reviews\": [],\n    \"createdAt\": \"2026-12-23T08:00:00.000Z\",\n    \"updatedAt\": \"2026-12-23T08:00:00.000Z\"\n  },\n  \"message\": \"تم إرسال طلب تعديل العرض مع الملاحظات للتاجر\"\n}"
             },
             {
               "name": "400 Bad Request — Offer Not Pending Review",
@@ -2019,7 +2019,7 @@
                     "request-changes"
                   ]
                 },
-                "description": "طلب تعديل العرض من التاجر مع ملاحظات إلزامية (FR-ADM-05 / OPEN-05 / AC-09).",
+                "description": "طلب تعديل العرض من التاجر مع ملاحظات إلزامية (FR-ADM-05 / OPEN-05).",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"notes\": \"يرجى توضيح ساعات سريان العرض في خانة الشروط\"\n}",
@@ -2039,12 +2039,12 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"OFFER_NOT_PENDING_REVIEW\",\n    \"message\": \"العرض ليس في حالة انتظار المراجعة ولا يحتوي على تعديل قيد المراجعة\",\n    \"details\": null\n  },\n  \"timestamp\": \"2026-12-20T10:00:00.000Z\",\n  \"path\": \"/api/v1/admin/offers/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/request-changes\"\n}"
+              "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"OFFER_NOT_PENDING_REVIEW\",\n    \"message\": \"العرض ليس في حالة انتظار المراجعة\",\n    \"details\": null\n  },\n  \"timestamp\": \"2026-12-23T10:00:00.000Z\",\n  \"path\": \"/api/v1/admin/offers/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/request-changes\"\n}"
             }
           ]
         },
         {
-          "name": "Admin Force-Stop Offer",
+          "name": "Admin Permanent Stop Offer (stoppedBy=ADMIN — OPEN-06)",
           "request": {
             "method": "POST",
             "header": [
@@ -2071,7 +2071,7 @@
                 "stop"
               ]
             },
-            "description": "إيقاف إداري للعرض مع سبب إلزامي؛ يمنع التاجر من إعادة تفعيله بنفسه (OPEN-06).",
+            "description": "إيقاف إداري نهائي للعرض مع سبب إلزامي؛ لا يمكن للتاجر إعادة تفعيله (OPEN-06).",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"reason\": \"مخالفة سياسة المحتوى التجاري\"\n}",
@@ -2084,7 +2084,7 @@
           },
           "response": [
             {
-              "name": "200 OK — Offer Administratively Stopped",
+              "name": "200 OK — Offer Permanently Stopped by Admin",
               "originalRequest": {
                 "method": "POST",
                 "header": [
@@ -2111,7 +2111,7 @@
                     "stop"
                   ]
                 },
-                "description": "إيقاف إداري للعرض مع سبب إلزامي؛ يمنع التاجر من إعادة تفعيله بنفسه (OPEN-06).",
+                "description": "إيقاف إداري نهائي للعرض مع سبب إلزامي؛ لا يمكن للتاجر إعادة تفعيله (OPEN-06).",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"reason\": \"مخالفة سياسة المحتوى التجاري\"\n}",
@@ -2131,7 +2131,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"id\": \"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\n    \"status\": \"STOPPED\",\n    \"isPublished\": false,\n    \"visibilityStatus\": \"NOT_PUBLISHED\",\n    \"version\": 1,\n    \"title\": \"خصم 25% على الوجبات العائلية\",\n    \"description\": \"استمتع بخصم حقيقي بنسبة 25% على جميع الوجبات العائلية طوال الأسبوع\",\n    \"originalPrice\": 10000,\n    \"discountedPrice\": 7500,\n    \"discountPercentage\": 25,\n    \"currency\": \"YER\",\n    \"terms\": \"يسري العرض للطلبات داخل المطعم فقط\",\n    \"startsAt\": \"2026-12-20T06:00:00.000Z\",\n    \"endsAt\": \"2026-12-30T20:59:59.000Z\",\n    \"publishedAt\": null,\n    \"rejectionReason\": null,\n    \"changeRequestNotes\": null,\n    \"stoppedAt\": null,\n    \"stoppedByRole\": \"ADMIN\",\n    \"stopReason\": \"مخالفة سياسة المحتوى التجاري\",\n    \"expiredAt\": null,\n    \"category\": {\n      \"id\": \"22222222-2222-4222-8222-222222222222\",\n      \"nameAr\": \"مطاعم وكافيهات\"\n    },\n    \"location\": {\n      \"governorate\": {\n        \"id\": \"33333333-3333-4333-8333-333333333333\",\n        \"nameAr\": \"أمانة العاصمة (صنعاء)\"\n      },\n      \"district\": {\n        \"id\": \"44444444-4444-4444-8444-444444444444\",\n        \"nameAr\": \"السبعين\"\n      },\n      \"detailedAddress\": \"شارع الزبيري - الفرع الرئيسي\"\n    },\n    \"images\": [\n      {\n        \"id\": \"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\n        \"mediaAssetId\": \"550e8400-e29b-41d4-a716-446655440001\",\n        \"url\": \"/api/v1/media/550e8400-e29b-41d4-a716-446655440001/file\",\n        \"mimeType\": \"image/jpeg\",\n        \"sizeBytes\": 124500,\n        \"isPrimary\": true,\n        \"sortOrder\": 0\n      }\n    ],\n    \"hasPendingEdit\": false,\n    \"pendingRevision\": null,\n    \"reviews\": [],\n    \"createdAt\": \"2026-12-20T08:00:00.000Z\",\n    \"updatedAt\": \"2026-12-20T08:00:00.000Z\"\n  },\n  \"message\": \"تم إيقاف العرض إدارياً بنجاح\"\n}"
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"id\": \"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\n    \"status\": \"STOPPED\",\n    \"isPublished\": false,\n    \"visibilityStatus\": \"NOT_PUBLISHED\",\n    \"version\": 1,\n    \"title\": \"خصم 25% على الوجبات العائلية\",\n    \"description\": \"استمتع بخصم حقيقي بنسبة 25% على جميع الوجبات العائلية طوال الأسبوع\",\n    \"originalPrice\": 10000,\n    \"discountedPrice\": 7500,\n    \"discountPercentage\": 25,\n    \"currency\": \"YER\",\n    \"terms\": \"يسري العرض للطلبات داخل المطعم فقط\",\n    \"startDate\": \"2026-12-23\",\n    \"endDate\": \"2026-12-30\",\n    \"startsAt\": \"2026-12-22T21:00:00.000Z\",\n    \"endsAt\": \"2026-12-30T20:59:59.999Z\",\n    \"publishedAt\": null,\n    \"rejectionReason\": null,\n    \"changeRequestNotes\": null,\n    \"stoppedAt\": null,\n    \"stoppedBy\": \"ADMIN\",\n    \"stopReason\": \"مخالفة سياسة المحتوى التجاري\",\n    \"canMerchantReactivate\": false,\n    \"expiredAt\": null,\n    \"category\": {\n      \"id\": \"22222222-2222-4222-8222-222222222222\",\n      \"nameAr\": \"مطاعم وكافيهات\"\n    },\n    \"location\": {\n      \"governorate\": {\n        \"id\": \"33333333-3333-4333-8333-333333333333\",\n        \"nameAr\": \"أمانة العاصمة (صنعاء)\"\n      },\n      \"district\": {\n        \"id\": \"44444444-4444-4444-8444-444444444444\",\n        \"nameAr\": \"السبعين\"\n      },\n      \"detailedAddress\": \"شارع الزبيري - الفرع الرئيسي\"\n    },\n    \"images\": [\n      {\n        \"id\": \"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\n        \"mediaAssetId\": \"550e8400-e29b-41d4-a716-446655440001\",\n        \"url\": \"/api/v1/media/550e8400-e29b-41d4-a716-446655440001/file\",\n        \"mimeType\": \"image/jpeg\",\n        \"sizeBytes\": 124500,\n        \"isPrimary\": true,\n        \"sortOrder\": 0\n      }\n    ],\n    \"reviews\": [],\n    \"createdAt\": \"2026-12-23T08:00:00.000Z\",\n    \"updatedAt\": \"2026-12-23T08:00:00.000Z\"\n  },\n  \"message\": \"تم إيقاف العرض نهائياً بقرار إداري بنجاح\"\n}"
             },
             {
               "name": "400 Bad Request — Offer Already Expired",
@@ -2161,7 +2161,7 @@
                     "stop"
                   ]
                 },
-                "description": "إيقاف إداري للعرض مع سبب إلزامي؛ يمنع التاجر من إعادة تفعيله بنفسه (OPEN-06).",
+                "description": "إيقاف إداري نهائي للعرض مع سبب إلزامي؛ لا يمكن للتاجر إعادة تفعيله (OPEN-06).",
                 "body": {
                   "mode": "raw",
                   "raw": "{\n  \"reason\": \"مخالفة سياسة المحتوى التجاري\"\n}",
@@ -2181,149 +2181,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"OFFER_EXPIRED\",\n    \"message\": \"العرض منتهي الصلاحية بالفعل ولا يمكن إيقافه\",\n    \"details\": null\n  },\n  \"timestamp\": \"2026-12-20T10:00:00.000Z\",\n  \"path\": \"/api/v1/admin/offers/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/stop\"\n}"
-            }
-          ]
-        },
-        {
-          "name": "Admin Reactivate Stopped Offer",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Authorization",
-                "value": "Bearer {{adminToken}}",
-                "type": "text"
-              },
-              {
-                "key": "Content-Type",
-                "value": "application/json",
-                "type": "text"
-              }
-            ],
-            "url": {
-              "raw": "{{baseUrl}}/admin/offers/{{offerId}}/reactivate",
-              "host": [
-                "{{baseUrl}}"
-              ],
-              "path": [
-                "admin",
-                "offers",
-                "{{offerId}}",
-                "reactivate"
-              ]
-            },
-            "description": "إعادة تفعيل إدارية لعرض متوقف قبل انتهاء مدته (OPEN-06).",
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"reason\": \"انتهت المراجعة والأسعار سليمة\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          },
-          "response": [
-            {
-              "name": "200 OK — Offer Reactivated by Admin",
-              "originalRequest": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Authorization",
-                    "value": "Bearer {{adminToken}}",
-                    "type": "text"
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json",
-                    "type": "text"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/admin/offers/{{offerId}}/reactivate",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "offers",
-                    "{{offerId}}",
-                    "reactivate"
-                  ]
-                },
-                "description": "إعادة تفعيل إدارية لعرض متوقف قبل انتهاء مدته (OPEN-06).",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"reason\": \"انتهت المراجعة والأسعار سليمة\"\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                }
-              },
-              "status": "OK",
-              "code": 200,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"id\": \"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\n    \"status\": \"APPROVED\",\n    \"isPublished\": true,\n    \"visibilityStatus\": \"NOT_PUBLISHED\",\n    \"version\": 1,\n    \"title\": \"خصم 25% على الوجبات العائلية\",\n    \"description\": \"استمتع بخصم حقيقي بنسبة 25% على جميع الوجبات العائلية طوال الأسبوع\",\n    \"originalPrice\": 10000,\n    \"discountedPrice\": 7500,\n    \"discountPercentage\": 25,\n    \"currency\": \"YER\",\n    \"terms\": \"يسري العرض للطلبات داخل المطعم فقط\",\n    \"startsAt\": \"2026-12-20T06:00:00.000Z\",\n    \"endsAt\": \"2026-12-30T20:59:59.000Z\",\n    \"publishedAt\": null,\n    \"rejectionReason\": null,\n    \"changeRequestNotes\": null,\n    \"stoppedAt\": null,\n    \"stoppedByRole\": null,\n    \"stopReason\": null,\n    \"expiredAt\": null,\n    \"category\": {\n      \"id\": \"22222222-2222-4222-8222-222222222222\",\n      \"nameAr\": \"مطاعم وكافيهات\"\n    },\n    \"location\": {\n      \"governorate\": {\n        \"id\": \"33333333-3333-4333-8333-333333333333\",\n        \"nameAr\": \"أمانة العاصمة (صنعاء)\"\n      },\n      \"district\": {\n        \"id\": \"44444444-4444-4444-8444-444444444444\",\n        \"nameAr\": \"السبعين\"\n      },\n      \"detailedAddress\": \"شارع الزبيري - الفرع الرئيسي\"\n    },\n    \"images\": [\n      {\n        \"id\": \"bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb\",\n        \"mediaAssetId\": \"550e8400-e29b-41d4-a716-446655440001\",\n        \"url\": \"/api/v1/media/550e8400-e29b-41d4-a716-446655440001/file\",\n        \"mimeType\": \"image/jpeg\",\n        \"sizeBytes\": 124500,\n        \"isPrimary\": true,\n        \"sortOrder\": 0\n      }\n    ],\n    \"hasPendingEdit\": false,\n    \"pendingRevision\": null,\n    \"reviews\": [],\n    \"createdAt\": \"2026-12-20T08:00:00.000Z\",\n    \"updatedAt\": \"2026-12-20T08:00:00.000Z\"\n  },\n  \"message\": \"تم إعادة تفعيل العرض إدارياً بنجاح\"\n}"
-            },
-            {
-              "name": "400 Bad Request — Offer Not Stopped",
-              "originalRequest": {
-                "method": "POST",
-                "header": [
-                  {
-                    "key": "Authorization",
-                    "value": "Bearer {{adminToken}}",
-                    "type": "text"
-                  },
-                  {
-                    "key": "Content-Type",
-                    "value": "application/json",
-                    "type": "text"
-                  }
-                ],
-                "url": {
-                  "raw": "{{baseUrl}}/admin/offers/{{offerId}}/reactivate",
-                  "host": [
-                    "{{baseUrl}}"
-                  ],
-                  "path": [
-                    "admin",
-                    "offers",
-                    "{{offerId}}",
-                    "reactivate"
-                  ]
-                },
-                "description": "إعادة تفعيل إدارية لعرض متوقف قبل انتهاء مدته (OPEN-06).",
-                "body": {
-                  "mode": "raw",
-                  "raw": "{\n  \"reason\": \"انتهت المراجعة والأسعار سليمة\"\n}",
-                  "options": {
-                    "raw": {
-                      "language": "json"
-                    }
-                  }
-                }
-              },
-              "status": "Bad Request",
-              "code": 400,
-              "_postman_previewlanguage": "json",
-              "header": [
-                {
-                  "key": "Content-Type",
-                  "value": "application/json"
-                }
-              ],
-              "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"OFFER_NOT_STOPPED\",\n    \"message\": \"لا يمكن إعادة تفعيل عرض غير متوقف\",\n    \"details\": null\n  },\n  \"timestamp\": \"2026-12-20T10:00:00.000Z\",\n  \"path\": \"/api/v1/admin/offers/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/reactivate\"\n}"
+              "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"OFFER_EXPIRED\",\n    \"message\": \"العرض منتهي الصلاحية بالفعل ولا يمكن إيقافه\",\n    \"details\": null\n  },\n  \"timestamp\": \"2026-12-23T10:00:00.000Z\",\n  \"path\": \"/api/v1/admin/offers/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/stop\"\n}"
             }
           ]
         },
@@ -2413,7 +2271,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"items\": [\n      {\n        \"id\": \"dddddddd-dddd-4ddd-8ddd-dddddddddddd\",\n        \"offerId\": \"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\n        \"offerTitle\": \"خصم 25% على الوجبات العائلية\",\n        \"offerCurrentStatus\": \"APPROVED\",\n        \"merchant\": {\n          \"id\": \"11111111-1111-4111-8111-111111111111\",\n          \"businessName\": \"مطعم ومقهى الأصالة\"\n        },\n        \"revisionId\": null,\n        \"decision\": \"APPROVE\",\n        \"previousStatus\": \"PENDING\",\n        \"newStatus\": \"APPROVED\",\n        \"reason\": \"تمت المراجعة والاعتماد\",\n        \"decidedAt\": \"2026-12-20T10:30:00.000Z\",\n        \"reviewer\": {\n          \"id\": \"eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee\",\n          \"email\": \"admin@discounts.ye\",\n          \"fullName\": \"مدير النظام\"\n        }\n      }\n    ],\n    \"meta\": {\n      \"total\": 1,\n      \"page\": 1,\n      \"limit\": 20,\n      \"totalPages\": 1\n    }\n  }\n}"
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"items\": [\n      {\n        \"id\": \"dddddddd-dddd-4ddd-8ddd-dddddddddddd\",\n        \"offerId\": \"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\n        \"offerTitle\": \"خصم 25% على الوجبات العائلية\",\n        \"offerCurrentStatus\": \"APPROVED\",\n        \"merchant\": {\n          \"id\": \"11111111-1111-4111-8111-111111111111\",\n          \"businessName\": \"مطعم ومقهى الأصالة\"\n        },\n        \"decision\": \"APPROVE\",\n        \"previousStatus\": \"PENDING\",\n        \"newStatus\": \"APPROVED\",\n        \"reason\": \"تمت المراجعة والاعتماد\",\n        \"decidedAt\": \"2026-12-23T10:30:00.000Z\",\n        \"reviewer\": {\n          \"id\": \"eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee\",\n          \"email\": \"admin@discounts.ye\",\n          \"fullName\": \"مدير النظام\"\n        }\n      }\n    ],\n    \"meta\": {\n      \"total\": 1,\n      \"page\": 1,\n      \"limit\": 20,\n      \"totalPages\": 1\n    }\n  }\n}"
             },
             {
               "name": "403 Forbidden — Non-Admin User",
@@ -2462,7 +2320,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"FORBIDDEN_ROLE\",\n    \"message\": \"ليس لديك الصلاحية المطلوبة لتنفيذ هذا الإجراء\",\n    \"details\": null\n  },\n  \"timestamp\": \"2026-12-20T10:00:00.000Z\",\n  \"path\": \"/api/v1/admin/offer-reviews\"\n}"
+              "body": "{\n  \"success\": false,\n  \"error\": {\n    \"code\": \"FORBIDDEN_ROLE\",\n    \"message\": \"ليس لديك الصلاحية المطلوبة لتنفيذ هذا الإجراء\",\n    \"details\": null\n  },\n  \"timestamp\": \"2026-12-23T10:00:00.000Z\",\n  \"path\": \"/api/v1/admin/offer-reviews\"\n}"
             }
           ]
         }

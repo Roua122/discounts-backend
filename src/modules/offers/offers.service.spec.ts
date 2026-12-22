@@ -7,7 +7,6 @@ import {
   Prisma,
   UserStatus,
 } from '../../generated/prisma/client';
-import { AppException } from '../../common/errors/app-exception';
 import type { AuthenticatedUser } from '../../common/interfaces/authenticated-user.interface';
 import { OffersService } from './offers.service';
 
@@ -72,7 +71,7 @@ describe('OffersService (Unit)', () => {
       description: 'عرض خاص لفترة محدودة على جميع المعاطف والملابس الشتوية',
       originalPrice: new Prisma.Decimal(10000),
       discountedPrice: new Prisma.Decimal(7500),
-      discountPercentage: new Prisma.Decimal(25),
+      discountPercentage: 25,
       currency: OfferCurrency.YER,
       terms: 'يسري العرض حتى نفاد الكمية',
       businessCategoryId: 'cat-1',
@@ -85,7 +84,7 @@ describe('OffersService (Unit)', () => {
       rejectionReason: null,
       changeRequestNotes: null,
       stoppedAt: null,
-      stoppedByRole: null,
+      stoppedBy: null,
       stoppedByUserId: null,
       stopReason: null,
       expiredAt: null,
@@ -121,7 +120,6 @@ describe('OffersService (Unit)', () => {
           },
         },
       ],
-      revisions: [],
       reviews: [],
       ...overrides,
     };
@@ -130,6 +128,7 @@ describe('OffersService (Unit)', () => {
   let prismaMock: any;
   let mediaServiceMock: any;
   let referenceDataServiceMock: any;
+  let configServiceMock: any;
   let service: OffersService;
 
   beforeEach(() => {
@@ -142,22 +141,13 @@ describe('OffersService (Unit)', () => {
         findUnique: jest.fn(),
         findUniqueOrThrow: jest.fn(),
         findMany: jest.fn(),
-        count: jest.fn(),
+        count: jest.fn().mockResolvedValue(0),
         update: jest.fn(),
         updateMany: jest.fn().mockResolvedValue({ count: 0 }),
       },
       offerImage: {
         deleteMany: jest.fn(),
         createMany: jest.fn(),
-      },
-      offerRevision: {
-        findFirst: jest.fn(),
-        create: jest.fn(),
-        update: jest.fn(),
-        updateMany: jest.fn().mockResolvedValue({ count: 0 }),
-      },
-      offerRevisionImage: {
-        deleteMany: jest.fn(),
       },
       offerReview: {
         create: jest.fn(),
@@ -175,10 +165,15 @@ describe('OffersService (Unit)', () => {
       validateReferenceSelection: jest.fn().mockResolvedValue(undefined),
     };
 
+    configServiceMock = {
+      get: jest.fn((_key: string, defaultVal: string) => defaultVal),
+    };
+
     service = new OffersService(
       prismaMock,
       mediaServiceMock,
       referenceDataServiceMock,
+      configServiceMock,
     );
   });
 
@@ -186,22 +181,20 @@ describe('OffersService (Unit)', () => {
     service.onModuleDestroy();
   });
 
-  it('creates an offer in PENDING status, auto-filling location & computing 25% discount (AC-01, AC-04)', async () => {
+  it('creates an offer in PENDING status inheriting merchant category & location with integer 25% discount (AC-01, AC-04, OPEN-10)', async () => {
     prismaMock.merchantProfile.findUnique.mockResolvedValue(
       approvedMerchantProfile,
     );
+    prismaMock.offer.count.mockResolvedValue(2);
     prismaMock.offer.create.mockResolvedValue(buildSerializedDbOffer());
-
-    const startsAt = new Date().toISOString();
-    const endsAt = new Date(Date.now() + 86400_000).toISOString();
 
     const result = await service.createOffer(merchantUser, {
       title: 'خصم 25% على الملابس الشتوية',
       description: 'عرض خاص لفترة محدودة على جميع المعاطف والملابس الشتوية',
       originalPrice: 10000,
       discountedPrice: 7500,
-      startsAt,
-      endsAt,
+      startsAt: '2026-12-23',
+      endsAt: '2026-12-30',
       images: [{ mediaAssetId: 'asset-1' }],
     });
 
@@ -221,22 +214,53 @@ describe('OffersService (Unit)', () => {
     );
   });
 
-  it('rejects duplicate image asset IDs on createOffer', async () => {
+  it('enforces configurable MAX_ACTIVE_OFFERS_PER_MERCHANT cap on createOffer (OPEN-16)', async () => {
     prismaMock.merchantProfile.findUnique.mockResolvedValue(
       approvedMerchantProfile,
     );
+    prismaMock.offer.count.mockResolvedValue(10);
 
     await expect(
       service.createOffer(merchantUser, {
-        title: 'عرض صيفي رائع',
-        description: 'وصف تفصيلي للعرض الصيفي مع صور مكررة',
+        title: 'عرض يتجاوز الحد الأقصى',
+        description: 'وصف تفصيلي للعرض الحادي عشر لتجربة السقف الوقائي',
         originalPrice: 10000,
         discountedPrice: 8000,
-        startsAt: new Date().toISOString(),
-        endsAt: new Date(Date.now() + 86400_000).toISOString(),
-        images: [{ mediaAssetId: 'asset-1' }, { mediaAssetId: 'asset-1' }],
+        startsAt: '2026-12-23',
+        endsAt: '2026-12-30',
+        images: [{ mediaAssetId: 'asset-1' }],
       }),
-    ).rejects.toThrow(AppException);
+    ).rejects.toMatchObject({
+      code: 'MAX_ACTIVE_OFFERS_REACHED',
+    });
+  });
+
+  it('transitions APPROVED offer back to PENDING (temporarily hidden) when edited (OPEN-03)', async () => {
+    prismaMock.merchantProfile.findUnique.mockResolvedValue(
+      approvedMerchantProfile,
+    );
+    prismaMock.offer.findUnique.mockResolvedValue(
+      buildSerializedDbOffer({
+        status: OfferStatus.APPROVED,
+        publishedAt: new Date(),
+      }),
+    );
+    prismaMock.offer.update.mockResolvedValue(
+      buildSerializedDbOffer({
+        status: OfferStatus.PENDING,
+        discountedPrice: new Prisma.Decimal(6000),
+        discountPercentage: 40,
+      }),
+    );
+
+    const res = await service.updateMerchantOffer(merchantUser, 'offer-1', {
+      discountedPrice: 6000,
+    });
+
+    expect(res.wasApproved).toBe(true);
+    expect(res.offer.status).toBe(OfferStatus.PENDING);
+    expect(res.offer.isPublished).toBe(false);
+    expect(res.offer.discountPercentage).toBe(40);
   });
 
   it('blocks accessing another merchant offer with 403 OFFER_OWNERSHIP_FORBIDDEN (AC-02)', async () => {
@@ -254,24 +278,48 @@ describe('OffersService (Unit)', () => {
     });
   });
 
-  it('rejects editing a STOPPED offer because merchant stop is final (OPEN-06)', async () => {
+  it('forbids merchant from reactivating an ADMIN-stopped offer (OPEN-06)', async () => {
     prismaMock.merchantProfile.findUnique.mockResolvedValue(
       approvedMerchantProfile,
     );
-    prismaMock.offer.findUnique.mockResolvedValue(
+    prismaMock.offer.findUnique.mockResolvedValue({
+      id: 'offer-1',
+      merchantProfileId: 'mp-1',
+      status: OfferStatus.STOPPED,
+      stoppedBy: OfferStopActor.ADMIN,
+      endsAt: new Date(Date.now() + 86400_000),
+      publishedAt: new Date(),
+    });
+
+    await expect(
+      service.reactivateMerchantOffer(merchantUser, 'offer-1'),
+    ).rejects.toMatchObject({
+      code: 'OFFER_STOPPED_BY_ADMIN',
+    });
+  });
+
+  it('allows merchant to reactivate a MERCHANT-stopped non-expired offer (OPEN-06)', async () => {
+    prismaMock.merchantProfile.findUnique.mockResolvedValue(
+      approvedMerchantProfile,
+    );
+    prismaMock.offer.findUnique.mockResolvedValue({
+      id: 'offer-1',
+      merchantProfileId: 'mp-1',
+      status: OfferStatus.STOPPED,
+      stoppedBy: OfferStopActor.MERCHANT,
+      endsAt: new Date(Date.now() + 86400_000),
+      publishedAt: new Date(),
+    });
+    prismaMock.offer.count.mockResolvedValue(1);
+    prismaMock.offer.update.mockResolvedValue(
       buildSerializedDbOffer({
-        status: OfferStatus.STOPPED,
-        stoppedByRole: OfferStopActor.MERCHANT,
+        status: OfferStatus.APPROVED,
+        publishedAt: new Date(),
       }),
     );
 
-    await expect(
-      service.updateMerchantOffer(merchantUser, 'offer-1', {
-        title: 'محاولة تعديل عرض متوقف',
-      }),
-    ).rejects.toMatchObject({
-      code: 'OFFER_NOT_EDITABLE',
-    });
+    const res = await service.reactivateMerchantOffer(merchantUser, 'offer-1');
+    expect(res.status).toBe(OfferStatus.APPROVED);
   });
 
   it('rejects admin approval when expectedVersion mismatches (OPEN-15 concurrency guard)', async () => {
@@ -281,7 +329,6 @@ describe('OffersService (Unit)', () => {
       endsAt: new Date(Date.now() + 86400_000),
       publishedAt: null,
       version: 3,
-      revisions: [],
     });
 
     await expect(
@@ -298,7 +345,6 @@ describe('OffersService (Unit)', () => {
       endsAt: new Date(Date.now() - 1000),
       publishedAt: null,
       version: 1,
-      revisions: [],
     });
 
     await expect(

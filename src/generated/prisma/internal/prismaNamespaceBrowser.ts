@@ -70,8 +70,6 @@ export const ModelName = {
   RefreshToken: 'RefreshToken',
   Offer: 'Offer',
   OfferImage: 'OfferImage',
-  OfferRevision: 'OfferRevision',
-  OfferRevisionImage: 'OfferRevisionImage',
   OfferReview: 'OfferReview'
 } as const
 
@@ -334,7 +332,7 @@ export const OfferScalarFieldEnum = {
   rejectionReason: 'rejectionReason',
   changeRequestNotes: 'changeRequestNotes',
   stoppedAt: 'stoppedAt',
-  stoppedByRole: 'stoppedByRole',
+  stoppedBy: 'stoppedBy',
   stoppedByUserId: 'stoppedByUserId',
   stopReason: 'stopReason',
   expiredAt: 'expiredAt',
@@ -358,51 +356,9 @@ export const OfferImageScalarFieldEnum = {
 export type OfferImageScalarFieldEnum = (typeof OfferImageScalarFieldEnum)[keyof typeof OfferImageScalarFieldEnum]
 
 
-export const OfferRevisionScalarFieldEnum = {
-  id: 'id',
-  offerId: 'offerId',
-  versionNo: 'versionNo',
-  status: 'status',
-  title: 'title',
-  description: 'description',
-  originalPrice: 'originalPrice',
-  discountedPrice: 'discountedPrice',
-  discountPercentage: 'discountPercentage',
-  currency: 'currency',
-  terms: 'terms',
-  businessCategoryId: 'businessCategoryId',
-  governorateId: 'governorateId',
-  districtId: 'districtId',
-  detailedAddress: 'detailedAddress',
-  startsAt: 'startsAt',
-  endsAt: 'endsAt',
-  rejectionReason: 'rejectionReason',
-  changeRequestNotes: 'changeRequestNotes',
-  submittedAt: 'submittedAt',
-  decidedAt: 'decidedAt',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type OfferRevisionScalarFieldEnum = (typeof OfferRevisionScalarFieldEnum)[keyof typeof OfferRevisionScalarFieldEnum]
-
-
-export const OfferRevisionImageScalarFieldEnum = {
-  id: 'id',
-  revisionId: 'revisionId',
-  mediaAssetId: 'mediaAssetId',
-  isPrimary: 'isPrimary',
-  sortOrder: 'sortOrder',
-  createdAt: 'createdAt'
-} as const
-
-export type OfferRevisionImageScalarFieldEnum = (typeof OfferRevisionImageScalarFieldEnum)[keyof typeof OfferRevisionImageScalarFieldEnum]
-
-
 export const OfferReviewScalarFieldEnum = {
   id: 'id',
   offerId: 'offerId',
-  revisionId: 'revisionId',
   reviewerUserId: 'reviewerUserId',
   decision: 'decision',
   previousStatus: 'previousStatus',

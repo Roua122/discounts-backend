@@ -78,26 +78,11 @@ export const OfferStatus = {
 export type OfferStatus = (typeof OfferStatus)[keyof typeof OfferStatus]
 
 
-export const OfferRevisionStatus = {
-  PENDING: 'PENDING',
-  APPROVED: 'APPROVED',
-  REJECTED: 'REJECTED',
-  CHANGES_REQUESTED: 'CHANGES_REQUESTED',
-  CANCELLED: 'CANCELLED'
-} as const
-
-export type OfferRevisionStatus = (typeof OfferRevisionStatus)[keyof typeof OfferRevisionStatus]
-
-
 export const OfferReviewDecision = {
   APPROVE: 'APPROVE',
   REJECT: 'REJECT',
   REQUEST_CHANGES: 'REQUEST_CHANGES',
-  APPROVE_EDIT: 'APPROVE_EDIT',
-  REJECT_EDIT: 'REJECT_EDIT',
-  REQUEST_EDIT_CHANGES: 'REQUEST_EDIT_CHANGES',
-  ADMIN_STOP: 'ADMIN_STOP',
-  ADMIN_REACTIVATE: 'ADMIN_REACTIVATE'
+  ADMIN_STOP: 'ADMIN_STOP'
 } as const
 
 export type OfferReviewDecision = (typeof OfferReviewDecision)[keyof typeof OfferReviewDecision]
@@ -105,8 +90,6 @@ export type OfferReviewDecision = (typeof OfferReviewDecision)[keyof typeof Offe
 
 export const OfferCurrency = {
   YER: 'YER',
-  YER_OLD: 'YER_OLD',
-  YER_NEW: 'YER_NEW',
   SAR: 'SAR',
   USD: 'USD'
 } as const

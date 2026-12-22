@@ -22,14 +22,20 @@ export const OFFER_LIMITS = {
   REASON_MAX_LENGTH: 500,
   DEFAULT_TIMEZONE: 'Asia/Aden',
   DEFAULT_CURRENCY: 'YER',
+  SUPPORTED_CURRENCIES: ['YER', 'SAR', 'USD'] as const,
+  DEFAULT_MAX_ACTIVE_OFFERS_PER_MERCHANT: 10,
 } as const;
 
 export type OfferVisibilityStatus =
   'LIVE' | 'SCHEDULED' | 'HIDDEN_MERCHANT_INACTIVE' | 'NOT_PUBLISHED';
 
+const DATE_ONLY_REGEX = /^(\d{4})-(\d{2})-(\d{2})$/;
+const YEMEN_OFFSET_MS = 3 * 60 * 60 * 1000;
+
 /**
  * FR-OFF-03 / FR-OFF-04 / BR-03 / OPEN-09:
- * Validates originalPrice & discountedPrice on the server and computes discountPercentage.
+ * Validates originalPrice & discountedPrice (> 0, discounted < original) and
+ * computes integer discountPercentage (1..99, e.g. 25%).
  */
 export function validatePricesAndCalculateDiscount(
   originalPrice: number,
@@ -76,7 +82,10 @@ export function validatePricesAndCalculateDiscount(
 
   const rawPercentage =
     ((normalizedOriginal - normalizedDiscounted) / normalizedOriginal) * 100;
-  const discountPercentage = roundToTwoDecimals(rawPercentage);
+  const discountPercentage = Math.max(
+    1,
+    Math.min(99, Math.round(rawPercentage)),
+  );
 
   return {
     originalPrice: normalizedOriginal,
@@ -86,24 +95,75 @@ export function validatePricesAndCalculateDiscount(
 }
 
 /**
+ * OPEN-11:
+ * Parses date-only strings (YYYY-MM-DD) as Yemen local time (UTC+3):
+ *   - Start of day: 00:00:00.000+03:00
+ *   - End of day:   23:59:59.999+03:00
+ * Also accepts full ISO-8601 timestamps for seamless future time-level precision.
+ */
+export function parseOfferDateInput(
+  input: string | Date,
+  boundary: 'start' | 'end',
+): Date {
+  if (input instanceof Date) {
+    return input;
+  }
+
+  const trimmed = input.trim();
+  const match = DATE_ONLY_REGEX.exec(trimmed);
+  if (match) {
+    const [, yearStr, monthStr, dayStr] = match;
+    const year = Number(yearStr);
+    const month = Number(monthStr);
+    const day = Number(dayStr);
+
+    const suffix =
+      boundary === 'start' ? 'T00:00:00.000+03:00' : 'T23:59:59.999+03:00';
+    const parsed = new Date(`${trimmed}${suffix}`);
+
+    // Guard against impossible calendar dates like 2026-02-31
+    if (Number.isNaN(parsed.getTime())) {
+      return new Date(Number.NaN);
+    }
+    const yemenCheck = formatYemenDate(parsed);
+    const expected = `${String(year).padStart(4, '0')}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    if (yemenCheck !== expected) {
+      return new Date(Number.NaN);
+    }
+    return parsed;
+  }
+
+  return new Date(trimmed);
+}
+
+/**
+ * Formats a UTC Date as YYYY-MM-DD in Yemen local time (Asia/Aden, UTC+3).
+ */
+export function formatYemenDate(date: Date): string {
+  const shifted = new Date(date.getTime() + YEMEN_OFFSET_MS);
+  const year = shifted.getUTCFullYear();
+  const month = String(shifted.getUTCMonth() + 1).padStart(2, '0');
+  const day = String(shifted.getUTCDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+/**
  * FR-OFF-05 / OPEN-11:
- * Validates ISO-8601 start & end dates.
+ * Normalizes and validates start & end dates.
  */
 export function validateOfferDates(
   startsAtInput: string | Date,
   endsAtInput: string | Date,
   now: Date = new Date(),
 ): { startsAt: Date; endsAt: Date } {
-  const startsAt =
-    startsAtInput instanceof Date ? startsAtInput : new Date(startsAtInput);
-  const endsAt =
-    endsAtInput instanceof Date ? endsAtInput : new Date(endsAtInput);
+  const startsAt = parseOfferDateInput(startsAtInput, 'start');
+  const endsAt = parseOfferDateInput(endsAtInput, 'end');
 
   if (Number.isNaN(startsAt.getTime())) {
     throw new AppException(
       HttpStatus.BAD_REQUEST,
       'INVALID_START_DATE',
-      'تاريخ بداية العرض غير صالح',
+      'تاريخ بداية العرض غير صالح؛ استخدم الصيغة YYYY-MM-DD أو ISO-8601',
     );
   }
 
@@ -111,7 +171,7 @@ export function validateOfferDates(
     throw new AppException(
       HttpStatus.BAD_REQUEST,
       'INVALID_END_DATE',
-      'تاريخ نهاية العرض غير صالح',
+      'تاريخ نهاية العرض غير صالح؛ استخدم الصيغة YYYY-MM-DD أو ISO-8601',
     );
   }
 
@@ -119,7 +179,7 @@ export function validateOfferDates(
     throw new AppException(
       HttpStatus.BAD_REQUEST,
       'END_DATE_BEFORE_START_DATE',
-      'يجب أن يكون تاريخ نهاية العرض بعد تاريخ بدايته',
+      'يجب أن يكون تاريخ نهاية العرض بعد تاريخ بدايته أو في نفس اليوم',
     );
   }
 
@@ -127,7 +187,7 @@ export function validateOfferDates(
     throw new AppException(
       HttpStatus.BAD_REQUEST,
       'END_DATE_IN_PAST',
-      'يجب أن يكون تاريخ نهاية العرض في المستقبل',
+      'يجب أن يكون تاريخ نهاية العرض اليوم أو في المستقبل',
     );
   }
 

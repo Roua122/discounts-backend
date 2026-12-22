@@ -4,10 +4,10 @@ import {
   OnModuleDestroy,
   OnModuleInit,
 } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import {
   OfferCurrency,
   OfferReviewDecision,
-  OfferRevisionStatus,
   OfferStatus,
   OfferStopActor,
   Prisma,
@@ -18,7 +18,6 @@ import { PrismaService } from '../../prisma/prisma.service';
 import { MediaService } from '../media/media.service';
 import { ReferenceDataService } from '../reference-data/reference-data.service';
 import {
-  AdminReactivateOfferDto,
   AdminStopOfferDto,
   ApproveOfferDto,
   ListAdminOffersQueryDto,
@@ -35,10 +34,17 @@ import {
 } from './dto/merchant-offers.dto';
 import {
   computeOfferVisibility,
+  formatYemenDate,
   OFFER_LIMITS,
   validateOfferDates,
   validatePricesAndCalculateDiscount,
 } from './offers.constants';
+
+const ACTIVE_OFFER_CAP_STATUSES: OfferStatus[] = [
+  OfferStatus.PENDING,
+  OfferStatus.APPROVED,
+  OfferStatus.CHANGES_REQUESTED,
+];
 
 const OFFER_DETAIL_INCLUDE = {
   merchantProfile: {
@@ -75,27 +81,6 @@ const OFFER_DETAIL_INCLUDE = {
       },
     },
   },
-  revisions: {
-    orderBy: { versionNo: 'desc' },
-    take: 5,
-    include: {
-      businessCategory: true,
-      governorate: true,
-      district: true,
-      images: {
-        orderBy: [{ sortOrder: 'asc' }, { createdAt: 'asc' }],
-        include: {
-          mediaAsset: {
-            select: {
-              id: true,
-              mimeType: true,
-              sizeBytes: true,
-            },
-          },
-        },
-      },
-    },
-  },
   reviews: {
     orderBy: { decidedAt: 'desc' },
     take: 20,
@@ -128,12 +113,25 @@ interface NormalizedImageInput {
 @Injectable()
 export class OffersService implements OnModuleInit, OnModuleDestroy {
   private expiryTimer: NodeJS.Timeout | null = null;
+  private readonly maxActiveOffersPerMerchant: number;
 
   constructor(
     private readonly prisma: PrismaService,
     private readonly mediaService: MediaService,
     private readonly referenceDataService: ReferenceDataService,
-  ) {}
+    private readonly configService: ConfigService,
+  ) {
+    const rawLimit = Number(
+      this.configService.get<string>(
+        'MAX_ACTIVE_OFFERS_PER_MERCHANT',
+        String(OFFER_LIMITS.DEFAULT_MAX_ACTIVE_OFFERS_PER_MERCHANT),
+      ),
+    );
+    this.maxActiveOffersPerMerchant =
+      Number.isInteger(rawLimit) && rawLimit > 0
+        ? rawLimit
+        : OFFER_LIMITS.DEFAULT_MAX_ACTIVE_OFFERS_PER_MERCHANT;
+  }
 
   onModuleInit(): void {
     // Periodic auto-expiration sweeper (unref'd so tests/CLI exit cleanly)
@@ -161,11 +159,7 @@ export class OffersService implements OnModuleInit, OnModuleDestroy {
     const now = new Date();
     const where: Prisma.OfferWhereInput = {
       status: {
-        in: [
-          OfferStatus.PENDING,
-          OfferStatus.APPROVED,
-          OfferStatus.CHANGES_REQUESTED,
-        ],
+        in: ACTIVE_OFFER_CAP_STATUSES,
       },
       endsAt: { lte: now },
       ...(scope?.offerId ? { id: scope.offerId } : {}),
@@ -182,27 +176,6 @@ export class OffersService implements OnModuleInit, OnModuleDestroy {
       },
     });
 
-    // Cancel any open edit revisions whose own endsAt or parent offer has expired
-    await this.prisma.offerRevision.updateMany({
-      where: {
-        status: {
-          in: [
-            OfferRevisionStatus.PENDING,
-            OfferRevisionStatus.CHANGES_REQUESTED,
-          ],
-        },
-        ...(scope?.offerId ? { offerId: scope.offerId } : {}),
-        ...(scope?.merchantProfileId
-          ? { offer: { merchantProfileId: scope.merchantProfileId } }
-          : {}),
-        OR: [{ endsAt: { lte: now } }, { offer: { endsAt: { lte: now } } }],
-      },
-      data: {
-        status: OfferRevisionStatus.CANCELLED,
-        decidedAt: now,
-      },
-    });
-
     return updated.count;
   }
 
@@ -214,6 +187,15 @@ export class OffersService implements OnModuleInit, OnModuleDestroy {
     const merchantProfile = await this.requireApprovedMerchantProfile(
       currentUser.userId,
     );
+
+    await this.expireDueOffers({ merchantProfileId: merchantProfile.id });
+
+    const currentActiveOffersCount = await this.prisma.offer.count({
+      where: {
+        merchantProfileId: merchantProfile.id,
+        status: { in: ACTIVE_OFFER_CAP_STATUSES },
+      },
+    });
 
     return {
       merchantProfileId: merchantProfile.id,
@@ -241,8 +223,17 @@ export class OffersService implements OnModuleInit, OnModuleDestroy {
       },
       defaults: {
         currency: OFFER_LIMITS.DEFAULT_CURRENCY,
-        supportedCurrencies: ['YER', 'YER_OLD', 'YER_NEW', 'SAR', 'USD'],
+        supportedCurrencies: [...OFFER_LIMITS.SUPPORTED_CURRENCIES],
         timezone: OFFER_LIMITS.DEFAULT_TIMEZONE,
+        dateFormat: 'YYYY-MM-DD',
+      },
+      quota: {
+        maxActiveOffersPerMerchant: this.maxActiveOffersPerMerchant,
+        currentActiveOffersCount,
+        remainingSlots: Math.max(
+          0,
+          this.maxActiveOffersPerMerchant - currentActiveOffersCount,
+        ),
       },
       limits: {
         minImages: OFFER_LIMITS.MIN_IMAGES,
@@ -263,6 +254,9 @@ export class OffersService implements OnModuleInit, OnModuleDestroy {
       currentUser.userId,
     );
 
+    await this.expireDueOffers({ merchantProfileId: merchantProfile.id });
+    await this.assertMerchantUnderActiveOfferLimit(merchantProfile.id);
+
     const { originalPrice, discountedPrice, discountPercentage } =
       validatePricesAndCalculateDiscount(
         dto.originalPrice,
@@ -271,9 +265,9 @@ export class OffersService implements OnModuleInit, OnModuleDestroy {
 
     const { startsAt, endsAt } = validateOfferDates(dto.startsAt, dto.endsAt);
 
-    // Auto-fill category & location from MerchantProfile when omitted (FR-OFF-05 / AMB-05)
-    const businessCategoryId =
-      dto.businessCategoryId ?? merchantProfile.businessCategoryId;
+    // OPEN-10: Always inherit businessCategoryId strictly from MerchantProfile
+    const businessCategoryId = merchantProfile.businessCategoryId;
+    // FR-OFF-05 / AMB-05: Auto-fill location from MerchantProfile, allowing override for another branch
     const governorateId = dto.governorateId ?? merchantProfile.governorateId;
     const districtId = dto.districtId ?? merchantProfile.districtId;
     const detailedAddress = (
@@ -291,7 +285,7 @@ export class OffersService implements OnModuleInit, OnModuleDestroy {
       throw new AppException(
         HttpStatus.BAD_REQUEST,
         'OFFER_LOCATION_OR_CATEGORY_INCOMPLETE',
-        'بيانات الموقع أو التصنيف غير مكتملة؛ يرجى تحديد المحافظة والمديرية والعنوان والتصنيف',
+        'بيانات الموقع أو التصنيف غير مكتملة؛ يرجى استكمال المحافظة والمديرية والعنوان',
       );
     }
 
@@ -314,7 +308,7 @@ export class OffersService implements OnModuleInit, OnModuleDestroy {
         description: dto.description.trim(),
         originalPrice: new Prisma.Decimal(originalPrice),
         discountedPrice: new Prisma.Decimal(discountedPrice),
-        discountPercentage: new Prisma.Decimal(discountPercentage),
+        discountPercentage,
         currency: dto.currency ?? OfferCurrency.YER,
         terms: dto.terms?.trim() || null,
         businessCategoryId,
@@ -351,34 +345,6 @@ export class OffersService implements OnModuleInit, OnModuleDestroy {
       andFilters.push({ status: query.status });
     }
 
-    if (query.hasPendingEdit === true) {
-      andFilters.push({
-        revisions: {
-          some: {
-            status: {
-              in: [
-                OfferRevisionStatus.PENDING,
-                OfferRevisionStatus.CHANGES_REQUESTED,
-              ],
-            },
-          },
-        },
-      });
-    } else if (query.hasPendingEdit === false) {
-      andFilters.push({
-        revisions: {
-          none: {
-            status: {
-              in: [
-                OfferRevisionStatus.PENDING,
-                OfferRevisionStatus.CHANGES_REQUESTED,
-              ],
-            },
-          },
-        },
-      });
-    }
-
     if (query.search?.trim()) {
       const term = query.search.trim();
       andFilters.push({
@@ -401,7 +367,6 @@ export class OffersService implements OnModuleInit, OnModuleDestroy {
       rejectedCount,
       stoppedCount,
       expiredCount,
-      pendingEditsCount,
       allMerchantOffersCount,
     ] = await Promise.all([
       this.prisma.offer.findMany({
@@ -449,25 +414,12 @@ export class OffersService implements OnModuleInit, OnModuleDestroy {
         },
       }),
       this.prisma.offer.count({
-        where: {
-          merchantProfileId: merchantProfile.id,
-          status: OfferStatus.APPROVED,
-          revisions: {
-            some: {
-              status: {
-                in: [
-                  OfferRevisionStatus.PENDING,
-                  OfferRevisionStatus.CHANGES_REQUESTED,
-                ],
-              },
-            },
-          },
-        },
-      }),
-      this.prisma.offer.count({
         where: { merchantProfileId: merchantProfile.id },
       }),
     ]);
+
+    const currentActiveOffersCount =
+      pendingCount + approvedCount + changesRequestedCount;
 
     return {
       items: offers.map((offer) => this.serializeOffer(offer)),
@@ -479,8 +431,12 @@ export class OffersService implements OnModuleInit, OnModuleDestroy {
         rejected: rejectedCount,
         stopped: stoppedCount,
         expired: expiredCount,
-        pendingEdits: pendingEditsCount,
         total: allMerchantOffersCount,
+        maxActiveOffersPerMerchant: this.maxActiveOffersPerMerchant,
+        remainingSlots: Math.max(
+          0,
+          this.maxActiveOffersPerMerchant - currentActiveOffersCount,
+        ),
       },
     };
   }
@@ -556,12 +512,11 @@ export class OffersService implements OnModuleInit, OnModuleDestroy {
         HttpStatus.BAD_REQUEST,
         'OFFER_NOT_EDITABLE',
         offer.status === OfferStatus.STOPPED
-          ? 'لا يمكن تعديل عرض متوقف نهائياً؛ يرجى إنشاء عرض جديد'
+          ? 'لا يمكن تعديل عرض متوقف'
           : 'لا يمكن تعديل عرض منتهي الصلاحية',
       );
     }
 
-    // Check if any field was actually provided
     const hasChanges = Object.values(dto).some((v) => v !== undefined);
     if (!hasChanges) {
       throw new AppException(
@@ -571,13 +526,15 @@ export class OffersService implements OnModuleInit, OnModuleDestroy {
       );
     }
 
-    // OPEN-03: Editing an APPROVED offer creates/updates a separate OfferRevision
-    // so the live APPROVED offer stays published during Admin review!
-    if (offer.status === OfferStatus.APPROVED) {
-      return this.submitApprovedOfferEdit(currentUser, offer, dto);
+    // OPEN-16: If resubmitting a REJECTED offer back to PENDING, enforce active offers cap
+    if (offer.status === OfferStatus.REJECTED) {
+      await this.assertMerchantUnderActiveOfferLimit(merchantProfile.id);
     }
 
-    // Editing a PENDING / CHANGES_REQUESTED / REJECTED offer updates in-place and returns to PENDING
+    const wasApproved = offer.status === OfferStatus.APPROVED;
+
+    // OPEN-03 / OPEN-04: Editing any public field (including on an APPROVED offer)
+    // updates the offer in-place and sets status = PENDING (temporarily hidden until approved).
     const mergedTitle = (dto.title ?? offer.title).trim();
     const mergedDescription = (dto.description ?? offer.description).trim();
     const mergedOriginalPrice =
@@ -587,7 +544,9 @@ export class OffersService implements OnModuleInit, OnModuleDestroy {
     const mergedCurrency = dto.currency ?? offer.currency;
     const mergedTerms =
       dto.terms !== undefined ? dto.terms?.trim() || null : offer.terms;
-    const mergedCategoryId = dto.businessCategoryId ?? offer.businessCategoryId;
+    // OPEN-10: Keep businessCategoryId strictly tied to MerchantProfile
+    const businessCategoryId =
+      merchantProfile.businessCategoryId ?? offer.businessCategoryId;
     const mergedGovernorateId = dto.governorateId ?? offer.governorateId;
     const mergedDistrictId = dto.districtId ?? offer.districtId;
     const mergedAddress = (dto.detailedAddress ?? offer.detailedAddress).trim();
@@ -606,7 +565,7 @@ export class OffersService implements OnModuleInit, OnModuleDestroy {
     );
 
     await this.referenceDataService.validateReferenceSelection({
-      businessCategoryId: mergedCategoryId,
+      businessCategoryId,
       governorateId: mergedGovernorateId,
       districtId: mergedDistrictId,
     });
@@ -628,10 +587,10 @@ export class OffersService implements OnModuleInit, OnModuleDestroy {
           description: mergedDescription,
           originalPrice: new Prisma.Decimal(originalPrice),
           discountedPrice: new Prisma.Decimal(discountedPrice),
-          discountPercentage: new Prisma.Decimal(discountPercentage),
+          discountPercentage,
           currency: mergedCurrency,
           terms: mergedTerms,
-          businessCategoryId: mergedCategoryId,
+          businessCategoryId,
           governorateId: mergedGovernorateId,
           districtId: mergedDistrictId,
           detailedAddress: mergedAddress,
@@ -654,210 +613,8 @@ export class OffersService implements OnModuleInit, OnModuleDestroy {
 
     return {
       offer: this.serializeOffer(updated),
-      editMode: 'IN_PLACE_RESUBMIT' as const,
+      wasApproved,
     };
-  }
-
-  private async submitApprovedOfferEdit(
-    currentUser: AuthenticatedUser,
-    offer: OfferWithRelations,
-    dto: UpdateOfferDto,
-  ) {
-    const openRevision = offer.revisions.find(
-      (rev) =>
-        rev.status === OfferRevisionStatus.PENDING ||
-        rev.status === OfferRevisionStatus.CHANGES_REQUESTED,
-    );
-
-    const base = openRevision ?? offer;
-
-    const mergedTitle = (dto.title ?? base.title).trim();
-    const mergedDescription = (dto.description ?? base.description).trim();
-    const mergedOriginalPrice = dto.originalPrice ?? Number(base.originalPrice);
-    const mergedDiscountedPrice =
-      dto.discountedPrice ?? Number(base.discountedPrice);
-    const mergedCurrency = dto.currency ?? base.currency;
-    const mergedTerms =
-      dto.terms !== undefined ? dto.terms?.trim() || null : base.terms;
-    const mergedCategoryId = dto.businessCategoryId ?? base.businessCategoryId;
-    const mergedGovernorateId = dto.governorateId ?? base.governorateId;
-    const mergedDistrictId = dto.districtId ?? base.districtId;
-    const mergedAddress = (dto.detailedAddress ?? base.detailedAddress).trim();
-    const mergedStartsAt = dto.startsAt ?? base.startsAt;
-    const mergedEndsAt = dto.endsAt ?? base.endsAt;
-
-    const { originalPrice, discountedPrice, discountPercentage } =
-      validatePricesAndCalculateDiscount(
-        mergedOriginalPrice,
-        mergedDiscountedPrice,
-      );
-
-    const { startsAt, endsAt } = validateOfferDates(
-      mergedStartsAt,
-      mergedEndsAt,
-    );
-
-    await this.referenceDataService.validateReferenceSelection({
-      businessCategoryId: mergedCategoryId,
-      governorateId: mergedGovernorateId,
-      districtId: mergedDistrictId,
-    });
-
-    let normalizedImages: NormalizedImageInput[];
-    if (dto.images) {
-      normalizedImages = await this.validateAndNormalizeImages(
-        dto.images,
-        currentUser.userId,
-      );
-    } else {
-      normalizedImages = base.images.map((img, idx) => ({
-        mediaAssetId: img.mediaAssetId,
-        isPrimary: img.isPrimary,
-        sortOrder: img.sortOrder ?? idx,
-      }));
-    }
-
-    const updatedOffer = await this.prisma.$transaction(async (tx) => {
-      if (openRevision) {
-        await tx.offerRevisionImage.deleteMany({
-          where: { revisionId: openRevision.id },
-        });
-        await tx.offerRevision.update({
-          where: { id: openRevision.id },
-          data: {
-            status: OfferRevisionStatus.PENDING,
-            title: mergedTitle,
-            description: mergedDescription,
-            originalPrice: new Prisma.Decimal(originalPrice),
-            discountedPrice: new Prisma.Decimal(discountedPrice),
-            discountPercentage: new Prisma.Decimal(discountPercentage),
-            currency: mergedCurrency,
-            terms: mergedTerms,
-            businessCategoryId: mergedCategoryId,
-            governorateId: mergedGovernorateId,
-            districtId: mergedDistrictId,
-            detailedAddress: mergedAddress,
-            startsAt,
-            endsAt,
-            rejectionReason: null,
-            changeRequestNotes: null,
-            submittedAt: new Date(),
-            decidedAt: null,
-            images: {
-              create: normalizedImages,
-            },
-          },
-        });
-      } else {
-        const latestRev = await tx.offerRevision.findFirst({
-          where: { offerId: offer.id },
-          orderBy: { versionNo: 'desc' },
-          select: { versionNo: true },
-        });
-        const nextVersionNo = (latestRev?.versionNo ?? 0) + 1;
-
-        await tx.offerRevision.create({
-          data: {
-            offerId: offer.id,
-            versionNo: nextVersionNo,
-            status: OfferRevisionStatus.PENDING,
-            title: mergedTitle,
-            description: mergedDescription,
-            originalPrice: new Prisma.Decimal(originalPrice),
-            discountedPrice: new Prisma.Decimal(discountedPrice),
-            discountPercentage: new Prisma.Decimal(discountPercentage),
-            currency: mergedCurrency,
-            terms: mergedTerms,
-            businessCategoryId: mergedCategoryId,
-            governorateId: mergedGovernorateId,
-            districtId: mergedDistrictId,
-            detailedAddress: mergedAddress,
-            startsAt,
-            endsAt,
-            images: {
-              create: normalizedImages,
-            },
-          },
-        });
-      }
-
-      return tx.offer.update({
-        where: { id: offer.id },
-        data: { version: { increment: 1 } },
-        include: OFFER_DETAIL_INCLUDE,
-      });
-    });
-
-    return {
-      offer: this.serializeOffer(updatedOffer),
-      editMode: 'REVISION_PENDING_REVIEW' as const,
-    };
-  }
-
-  async cancelPendingEdit(currentUser: AuthenticatedUser, offerId: string) {
-    const merchantProfile = await this.requireApprovedMerchantProfile(
-      currentUser.userId,
-    );
-
-    const offer = await this.prisma.offer.findUnique({
-      where: { id: offerId },
-      select: { id: true, merchantProfileId: true },
-    });
-
-    if (!offer) {
-      throw new AppException(
-        HttpStatus.NOT_FOUND,
-        'OFFER_NOT_FOUND',
-        'العرض المطلوب غير موجود',
-      );
-    }
-
-    if (offer.merchantProfileId !== merchantProfile.id) {
-      throw new AppException(
-        HttpStatus.FORBIDDEN,
-        'OFFER_OWNERSHIP_FORBIDDEN',
-        'لا يمكنك إلغاء تعديل على عرض مملوك لتاجر آخر',
-      );
-    }
-
-    const updatedOffer = await this.prisma.$transaction(async (tx) => {
-      const openRevision = await tx.offerRevision.findFirst({
-        where: {
-          offerId: offer.id,
-          status: {
-            in: [
-              OfferRevisionStatus.PENDING,
-              OfferRevisionStatus.CHANGES_REQUESTED,
-            ],
-          },
-        },
-        orderBy: { versionNo: 'desc' },
-      });
-
-      if (!openRevision) {
-        throw new AppException(
-          HttpStatus.BAD_REQUEST,
-          'NO_PENDING_EDIT',
-          'لا يوجد تعديل قيد المراجعة لإلغائه على هذا العرض',
-        );
-      }
-
-      await tx.offerRevision.update({
-        where: { id: openRevision.id },
-        data: {
-          status: OfferRevisionStatus.CANCELLED,
-          decidedAt: new Date(),
-        },
-      });
-
-      return tx.offer.update({
-        where: { id: offer.id },
-        data: { version: { increment: 1 } },
-        include: OFFER_DETAIL_INCLUDE,
-      });
-    });
-
-    return this.serializeOffer(updatedOffer);
   }
 
   async stopMerchantOffer(
@@ -920,36 +677,115 @@ export class OffersService implements OnModuleInit, OnModuleDestroy {
       );
     }
 
-    const now = new Date();
-    const updated = await this.prisma.$transaction(async (tx) => {
-      await tx.offerRevision.updateMany({
-        where: {
-          offerId: offer.id,
-          status: {
-            in: [
-              OfferRevisionStatus.PENDING,
-              OfferRevisionStatus.CHANGES_REQUESTED,
-            ],
-          },
-        },
-        data: {
-          status: OfferRevisionStatus.CANCELLED,
-          decidedAt: now,
-        },
-      });
+    const updated = await this.prisma.offer.update({
+      where: { id: offer.id },
+      data: {
+        status: OfferStatus.STOPPED,
+        stoppedAt: new Date(),
+        stoppedBy: OfferStopActor.MERCHANT,
+        stoppedByUserId: currentUser.userId,
+        stopReason: dto.reason?.trim() || null,
+        version: { increment: 1 },
+      },
+      include: OFFER_DETAIL_INCLUDE,
+    });
 
-      return tx.offer.update({
+    return this.serializeOffer(updated);
+  }
+
+  /**
+   * OPEN-06:
+   * Merchant can reactivate a STOPPED offer ONLY if stoppedBy === MERCHANT and not expired.
+   * Admin stops (stoppedBy === ADMIN) are permanent and cannot be overridden.
+   */
+  async reactivateMerchantOffer(
+    currentUser: AuthenticatedUser,
+    offerId: string,
+  ) {
+    const merchantProfile = await this.requireApprovedMerchantProfile(
+      currentUser.userId,
+    );
+
+    const offer = await this.prisma.offer.findUnique({
+      where: { id: offerId },
+      select: {
+        id: true,
+        merchantProfileId: true,
+        status: true,
+        stoppedBy: true,
+        endsAt: true,
+        publishedAt: true,
+      },
+    });
+
+    if (!offer) {
+      throw new AppException(
+        HttpStatus.NOT_FOUND,
+        'OFFER_NOT_FOUND',
+        'العرض المطلوب غير موجود',
+      );
+    }
+
+    if (offer.merchantProfileId !== merchantProfile.id) {
+      throw new AppException(
+        HttpStatus.FORBIDDEN,
+        'OFFER_OWNERSHIP_FORBIDDEN',
+        'لا يمكنك إعادة تفعيل عرض مملوك لتاجر آخر',
+      );
+    }
+
+    if (offer.status !== OfferStatus.STOPPED) {
+      throw new AppException(
+        HttpStatus.BAD_REQUEST,
+        'OFFER_NOT_STOPPED',
+        'لا يمكن إعادة تفعيل عرض غير متوقف',
+      );
+    }
+
+    if (offer.stoppedBy === OfferStopActor.ADMIN) {
+      throw new AppException(
+        HttpStatus.FORBIDDEN,
+        'OFFER_STOPPED_BY_ADMIN',
+        'تم إيقاف هذا العرض نهائياً بقرار إداري ولا يمكن إعادة تفعيله',
+      );
+    }
+
+    const now = new Date();
+    if (offer.endsAt.getTime() <= now.getTime()) {
+      await this.prisma.offer.update({
         where: { id: offer.id },
         data: {
-          status: OfferStatus.STOPPED,
-          stoppedAt: now,
-          stoppedByRole: OfferStopActor.MERCHANT,
-          stoppedByUserId: currentUser.userId,
-          stopReason: dto.reason?.trim() || null,
+          status: OfferStatus.EXPIRED,
+          expiredAt: now,
           version: { increment: 1 },
         },
-        include: OFFER_DETAIL_INCLUDE,
       });
+      throw new AppException(
+        HttpStatus.BAD_REQUEST,
+        'OFFER_EXPIRED',
+        'انتهت مدة هذا العرض ولا يمكن إعادة تفعيله',
+      );
+    }
+
+    // OPEN-16: Enforce active offers limit before reactivating
+    await this.expireDueOffers({ merchantProfileId: merchantProfile.id });
+    await this.assertMerchantUnderActiveOfferLimit(merchantProfile.id);
+
+    const restoredStatus = offer.publishedAt
+      ? OfferStatus.APPROVED
+      : OfferStatus.PENDING;
+
+    const updated = await this.prisma.offer.update({
+      where: { id: offer.id },
+      data: {
+        status: restoredStatus,
+        stoppedAt: null,
+        stoppedBy: null,
+        stoppedByUserId: null,
+        stopReason: null,
+        version: { increment: 1 },
+      },
+      include: OFFER_DETAIL_INCLUDE,
     });
 
     return this.serializeOffer(updated);
@@ -965,7 +801,6 @@ export class OffersService implements OnModuleInit, OnModuleDestroy {
     const now = new Date();
     const [
       pending,
-      pendingEdits,
       changesRequested,
       approved,
       liveNow,
@@ -975,14 +810,6 @@ export class OffersService implements OnModuleInit, OnModuleDestroy {
       total,
     ] = await Promise.all([
       this.prisma.offer.count({ where: { status: OfferStatus.PENDING } }),
-      this.prisma.offer.count({
-        where: {
-          status: OfferStatus.APPROVED,
-          revisions: {
-            some: { status: OfferRevisionStatus.PENDING },
-          },
-        },
-      }),
       this.prisma.offer.count({
         where: { status: OfferStatus.CHANGES_REQUESTED },
       }),
@@ -1006,7 +833,6 @@ export class OffersService implements OnModuleInit, OnModuleDestroy {
 
     return {
       pending,
-      pendingEdits,
       changesRequested,
       approved,
       liveNow,
@@ -1024,20 +850,6 @@ export class OffersService implements OnModuleInit, OnModuleDestroy {
 
     if (query.status) {
       andFilters.push({ status: query.status });
-    }
-
-    if (query.hasPendingEdit === true) {
-      andFilters.push({
-        revisions: {
-          some: { status: OfferRevisionStatus.PENDING },
-        },
-      });
-    } else if (query.hasPendingEdit === false) {
-      andFilters.push({
-        revisions: {
-          none: { status: OfferRevisionStatus.PENDING },
-        },
-      });
     }
 
     if (query.merchantProfileId) {
@@ -1120,13 +932,12 @@ export class OffersService implements OnModuleInit, OnModuleDestroy {
     return this.prisma.$transaction(async (tx) => {
       const offer = await tx.offer.findUnique({
         where: { id: offerId },
-        include: {
-          revisions: {
-            where: { status: OfferRevisionStatus.PENDING },
-            orderBy: { versionNo: 'desc' },
-            take: 1,
-            include: { images: true },
-          },
+        select: {
+          id: true,
+          status: true,
+          endsAt: true,
+          publishedAt: true,
+          version: true,
         },
       });
 
@@ -1140,165 +951,70 @@ export class OffersService implements OnModuleInit, OnModuleDestroy {
 
       this.assertExpectedVersion(offer.version, dto.expectedVersion);
 
-      // Case 1: Approving a new/resubmitted PENDING offer
-      if (offer.status === OfferStatus.PENDING) {
-        if (offer.endsAt.getTime() <= now.getTime()) {
-          await tx.offer.update({
-            where: { id: offer.id },
-            data: {
-              status: OfferStatus.EXPIRED,
-              expiredAt: now,
-              version: { increment: 1 },
-            },
-          });
-          throw new AppException(
-            HttpStatus.BAD_REQUEST,
-            'OFFER_EXPIRED',
-            'انتهت مدة العرض أثناء المراجعة ولا يمكن اعتماده',
-          );
-        }
+      if (offer.status !== OfferStatus.PENDING) {
+        throw new AppException(
+          HttpStatus.BAD_REQUEST,
+          'OFFER_NOT_PENDING_REVIEW',
+          'العرض ليس في حالة انتظار المراجعة',
+        );
+      }
 
-        const locked = await tx.offer.updateMany({
-          where: {
-            id: offer.id,
-            status: OfferStatus.PENDING,
-            version: offer.version,
-          },
+      if (offer.endsAt.getTime() <= now.getTime()) {
+        await tx.offer.update({
+          where: { id: offer.id },
           data: {
-            status: OfferStatus.APPROVED,
-            publishedAt: offer.publishedAt ?? now,
-            rejectionReason: null,
-            changeRequestNotes: null,
+            status: OfferStatus.EXPIRED,
+            expiredAt: now,
             version: { increment: 1 },
           },
         });
+        throw new AppException(
+          HttpStatus.BAD_REQUEST,
+          'OFFER_EXPIRED',
+          'انتهت مدة العرض أثناء المراجعة ولا يمكن اعتماده',
+        );
+      }
 
-        if (locked.count !== 1) {
-          throw new AppException(
-            HttpStatus.CONFLICT,
-            'OFFER_STATE_CONFLICT',
-            'تم تعديل حالة العرض بواسطة عملية أخرى متزامنة؛ يرجى التحديث والمحاولة مجدداً',
-          );
-        }
+      const locked = await tx.offer.updateMany({
+        where: {
+          id: offer.id,
+          status: OfferStatus.PENDING,
+          version: offer.version,
+        },
+        data: {
+          status: OfferStatus.APPROVED,
+          publishedAt: offer.publishedAt ?? now,
+          rejectionReason: null,
+          changeRequestNotes: null,
+          version: { increment: 1 },
+        },
+      });
 
-        await tx.offerReview.create({
-          data: {
-            offerId: offer.id,
-            reviewerUserId: admin.userId,
-            decision: OfferReviewDecision.APPROVE,
-            previousStatus: OfferStatus.PENDING,
-            newStatus: OfferStatus.APPROVED,
-            reason: dto.note?.trim() || null,
-          },
-        });
+      if (locked.count !== 1) {
+        throw new AppException(
+          HttpStatus.CONFLICT,
+          'OFFER_STATE_CONFLICT',
+          'تم تعديل حالة العرض بواسطة عملية أخرى متزامنة؛ يرجى التحديث والمحاولة مجدداً',
+        );
+      }
 
-        const updated = await tx.offer.findUniqueOrThrow({
-          where: { id: offer.id },
-          include: OFFER_DETAIL_INCLUDE,
-        });
-        return {
-          offer: this.serializeOffer(updated),
+      await tx.offerReview.create({
+        data: {
+          offerId: offer.id,
+          reviewerUserId: admin.userId,
           decision: OfferReviewDecision.APPROVE,
-        };
-      }
+          previousStatus: OfferStatus.PENDING,
+          newStatus: OfferStatus.APPROVED,
+          reason: dto.note?.trim() || null,
+        },
+      });
 
-      // Case 2: Approving a PENDING edit revision on an APPROVED offer (OPEN-03)
-      const pendingRevision = offer.revisions[0];
-      if (offer.status === OfferStatus.APPROVED && pendingRevision) {
-        if (pendingRevision.endsAt.getTime() <= now.getTime()) {
-          await tx.offerRevision.update({
-            where: { id: pendingRevision.id },
-            data: {
-              status: OfferRevisionStatus.CANCELLED,
-              decidedAt: now,
-            },
-          });
-          throw new AppException(
-            HttpStatus.BAD_REQUEST,
-            'OFFER_EXPIRED',
-            'تاريخ انتهاء التعديل قد مضى ولا يمكن اعتماده',
-          );
-        }
+      const updated = await tx.offer.findUniqueOrThrow({
+        where: { id: offer.id },
+        include: OFFER_DETAIL_INCLUDE,
+      });
 
-        const locked = await tx.offer.updateMany({
-          where: {
-            id: offer.id,
-            status: OfferStatus.APPROVED,
-            version: offer.version,
-          },
-          data: {
-            title: pendingRevision.title,
-            description: pendingRevision.description,
-            originalPrice: pendingRevision.originalPrice,
-            discountedPrice: pendingRevision.discountedPrice,
-            discountPercentage: pendingRevision.discountPercentage,
-            currency: pendingRevision.currency,
-            terms: pendingRevision.terms,
-            businessCategoryId: pendingRevision.businessCategoryId,
-            governorateId: pendingRevision.governorateId,
-            districtId: pendingRevision.districtId,
-            detailedAddress: pendingRevision.detailedAddress,
-            startsAt: pendingRevision.startsAt,
-            endsAt: pendingRevision.endsAt,
-            version: { increment: 1 },
-          },
-        });
-
-        if (locked.count !== 1) {
-          throw new AppException(
-            HttpStatus.CONFLICT,
-            'OFFER_STATE_CONFLICT',
-            'تم تعديل حالة العرض بواسطة عملية أخرى متزامنة؛ يرجى التحديث والمحاولة مجدداً',
-          );
-        }
-
-        await tx.offerImage.deleteMany({ where: { offerId: offer.id } });
-        if (pendingRevision.images.length > 0) {
-          await tx.offerImage.createMany({
-            data: pendingRevision.images.map((img) => ({
-              offerId: offer.id,
-              mediaAssetId: img.mediaAssetId,
-              isPrimary: img.isPrimary,
-              sortOrder: img.sortOrder,
-            })),
-          });
-        }
-
-        await tx.offerRevision.update({
-          where: { id: pendingRevision.id },
-          data: {
-            status: OfferRevisionStatus.APPROVED,
-            decidedAt: now,
-          },
-        });
-
-        await tx.offerReview.create({
-          data: {
-            offerId: offer.id,
-            revisionId: pendingRevision.id,
-            reviewerUserId: admin.userId,
-            decision: OfferReviewDecision.APPROVE_EDIT,
-            previousStatus: OfferStatus.APPROVED,
-            newStatus: OfferStatus.APPROVED,
-            reason: dto.note?.trim() || null,
-          },
-        });
-
-        const updated = await tx.offer.findUniqueOrThrow({
-          where: { id: offer.id },
-          include: OFFER_DETAIL_INCLUDE,
-        });
-        return {
-          offer: this.serializeOffer(updated),
-          decision: OfferReviewDecision.APPROVE_EDIT,
-        };
-      }
-
-      throw new AppException(
-        HttpStatus.BAD_REQUEST,
-        'OFFER_NOT_PENDING_REVIEW',
-        'العرض ليس في حالة انتظار المراجعة ولا يحتوي على تعديل قيد المراجعة',
-      );
+      return this.serializeOffer(updated);
     });
   }
 
@@ -1310,18 +1026,11 @@ export class OffersService implements OnModuleInit, OnModuleDestroy {
     await this.expireDueOffers({ offerId });
 
     const reason = dto.reason.trim();
-    const now = new Date();
 
     return this.prisma.$transaction(async (tx) => {
       const offer = await tx.offer.findUnique({
         where: { id: offerId },
-        include: {
-          revisions: {
-            where: { status: OfferRevisionStatus.PENDING },
-            orderBy: { versionNo: 'desc' },
-            take: 1,
-          },
-        },
+        select: { id: true, status: true, version: true },
       });
 
       if (!offer) {
@@ -1334,108 +1043,53 @@ export class OffersService implements OnModuleInit, OnModuleDestroy {
 
       this.assertExpectedVersion(offer.version, dto.expectedVersion);
 
-      if (offer.status === OfferStatus.PENDING) {
-        const locked = await tx.offer.updateMany({
-          where: {
-            id: offer.id,
-            status: OfferStatus.PENDING,
-            version: offer.version,
-          },
-          data: {
-            status: OfferStatus.REJECTED,
-            rejectionReason: reason,
-            changeRequestNotes: null,
-            version: { increment: 1 },
-          },
-        });
+      if (offer.status !== OfferStatus.PENDING) {
+        throw new AppException(
+          HttpStatus.BAD_REQUEST,
+          'OFFER_NOT_PENDING_REVIEW',
+          'العرض ليس في حالة انتظار المراجعة',
+        );
+      }
 
-        if (locked.count !== 1) {
-          throw new AppException(
-            HttpStatus.CONFLICT,
-            'OFFER_STATE_CONFLICT',
-            'تم تعديل حالة العرض بواسطة عملية أخرى متزامنة؛ يرجى التحديث والمحاولة مجدداً',
-          );
-        }
+      const locked = await tx.offer.updateMany({
+        where: {
+          id: offer.id,
+          status: OfferStatus.PENDING,
+          version: offer.version,
+        },
+        data: {
+          status: OfferStatus.REJECTED,
+          rejectionReason: reason,
+          changeRequestNotes: null,
+          version: { increment: 1 },
+        },
+      });
 
-        await tx.offerReview.create({
-          data: {
-            offerId: offer.id,
-            reviewerUserId: admin.userId,
-            decision: OfferReviewDecision.REJECT,
-            previousStatus: OfferStatus.PENDING,
-            newStatus: OfferStatus.REJECTED,
-            reason,
-          },
-        });
+      if (locked.count !== 1) {
+        throw new AppException(
+          HttpStatus.CONFLICT,
+          'OFFER_STATE_CONFLICT',
+          'تم تعديل حالة العرض بواسطة عملية أخرى متزامنة؛ يرجى التحديث والمحاولة مجدداً',
+        );
+      }
 
-        const updated = await tx.offer.findUniqueOrThrow({
-          where: { id: offer.id },
-          include: OFFER_DETAIL_INCLUDE,
-        });
-        return {
-          offer: this.serializeOffer(updated),
+      await tx.offerReview.create({
+        data: {
+          offerId: offer.id,
+          reviewerUserId: admin.userId,
           decision: OfferReviewDecision.REJECT,
-        };
-      }
+          previousStatus: OfferStatus.PENDING,
+          newStatus: OfferStatus.REJECTED,
+          reason,
+        },
+      });
 
-      const pendingRevision = offer.revisions[0];
-      if (offer.status === OfferStatus.APPROVED && pendingRevision) {
-        const locked = await tx.offer.updateMany({
-          where: {
-            id: offer.id,
-            status: OfferStatus.APPROVED,
-            version: offer.version,
-          },
-          data: {
-            version: { increment: 1 },
-          },
-        });
+      const updated = await tx.offer.findUniqueOrThrow({
+        where: { id: offer.id },
+        include: OFFER_DETAIL_INCLUDE,
+      });
 
-        if (locked.count !== 1) {
-          throw new AppException(
-            HttpStatus.CONFLICT,
-            'OFFER_STATE_CONFLICT',
-            'تم تعديل حالة العرض بواسطة عملية أخرى متزامنة؛ يرجى التحديث والمحاولة مجدداً',
-          );
-        }
-
-        await tx.offerRevision.update({
-          where: { id: pendingRevision.id },
-          data: {
-            status: OfferRevisionStatus.REJECTED,
-            rejectionReason: reason,
-            changeRequestNotes: null,
-            decidedAt: now,
-          },
-        });
-
-        await tx.offerReview.create({
-          data: {
-            offerId: offer.id,
-            revisionId: pendingRevision.id,
-            reviewerUserId: admin.userId,
-            decision: OfferReviewDecision.REJECT_EDIT,
-            previousStatus: OfferStatus.APPROVED,
-            newStatus: OfferStatus.APPROVED,
-            reason,
-          },
-        });
-
-        const updated = await tx.offer.findUniqueOrThrow({
-          where: { id: offer.id },
-          include: OFFER_DETAIL_INCLUDE,
-        });
-        return {
-          offer: this.serializeOffer(updated),
-          decision: OfferReviewDecision.REJECT_EDIT,
-        };
-      }
-
-      throw new AppException(
-        HttpStatus.BAD_REQUEST,
-        'OFFER_NOT_PENDING_REVIEW',
-        'العرض ليس في حالة انتظار المراجعة ولا يحتوي على تعديل قيد المراجعة',
-      );
+      return this.serializeOffer(updated);
     });
   }
 
@@ -1447,18 +1101,11 @@ export class OffersService implements OnModuleInit, OnModuleDestroy {
     await this.expireDueOffers({ offerId });
 
     const notes = dto.notes.trim();
-    const now = new Date();
 
     return this.prisma.$transaction(async (tx) => {
       const offer = await tx.offer.findUnique({
         where: { id: offerId },
-        include: {
-          revisions: {
-            where: { status: OfferRevisionStatus.PENDING },
-            orderBy: { versionNo: 'desc' },
-            take: 1,
-          },
-        },
+        select: { id: true, status: true, version: true },
       });
 
       if (!offer) {
@@ -1471,111 +1118,60 @@ export class OffersService implements OnModuleInit, OnModuleDestroy {
 
       this.assertExpectedVersion(offer.version, dto.expectedVersion);
 
-      if (offer.status === OfferStatus.PENDING) {
-        const locked = await tx.offer.updateMany({
-          where: {
-            id: offer.id,
-            status: OfferStatus.PENDING,
-            version: offer.version,
-          },
-          data: {
-            status: OfferStatus.CHANGES_REQUESTED,
-            changeRequestNotes: notes,
-            rejectionReason: null,
-            version: { increment: 1 },
-          },
-        });
+      if (offer.status !== OfferStatus.PENDING) {
+        throw new AppException(
+          HttpStatus.BAD_REQUEST,
+          'OFFER_NOT_PENDING_REVIEW',
+          'العرض ليس في حالة انتظار المراجعة',
+        );
+      }
 
-        if (locked.count !== 1) {
-          throw new AppException(
-            HttpStatus.CONFLICT,
-            'OFFER_STATE_CONFLICT',
-            'تم تعديل حالة العرض بواسطة عملية أخرى متزامنة؛ يرجى التحديث والمحاولة مجدداً',
-          );
-        }
+      const locked = await tx.offer.updateMany({
+        where: {
+          id: offer.id,
+          status: OfferStatus.PENDING,
+          version: offer.version,
+        },
+        data: {
+          status: OfferStatus.CHANGES_REQUESTED,
+          changeRequestNotes: notes,
+          rejectionReason: null,
+          version: { increment: 1 },
+        },
+      });
 
-        await tx.offerReview.create({
-          data: {
-            offerId: offer.id,
-            reviewerUserId: admin.userId,
-            decision: OfferReviewDecision.REQUEST_CHANGES,
-            previousStatus: OfferStatus.PENDING,
-            newStatus: OfferStatus.CHANGES_REQUESTED,
-            reason: notes,
-          },
-        });
+      if (locked.count !== 1) {
+        throw new AppException(
+          HttpStatus.CONFLICT,
+          'OFFER_STATE_CONFLICT',
+          'تم تعديل حالة العرض بواسطة عملية أخرى متزامنة؛ يرجى التحديث والمحاولة مجدداً',
+        );
+      }
 
-        const updated = await tx.offer.findUniqueOrThrow({
-          where: { id: offer.id },
-          include: OFFER_DETAIL_INCLUDE,
-        });
-        return {
-          offer: this.serializeOffer(updated),
+      await tx.offerReview.create({
+        data: {
+          offerId: offer.id,
+          reviewerUserId: admin.userId,
           decision: OfferReviewDecision.REQUEST_CHANGES,
-        };
-      }
+          previousStatus: OfferStatus.PENDING,
+          newStatus: OfferStatus.CHANGES_REQUESTED,
+          reason: notes,
+        },
+      });
 
-      const pendingRevision = offer.revisions[0];
-      if (offer.status === OfferStatus.APPROVED && pendingRevision) {
-        const locked = await tx.offer.updateMany({
-          where: {
-            id: offer.id,
-            status: OfferStatus.APPROVED,
-            version: offer.version,
-          },
-          data: {
-            version: { increment: 1 },
-          },
-        });
+      const updated = await tx.offer.findUniqueOrThrow({
+        where: { id: offer.id },
+        include: OFFER_DETAIL_INCLUDE,
+      });
 
-        if (locked.count !== 1) {
-          throw new AppException(
-            HttpStatus.CONFLICT,
-            'OFFER_STATE_CONFLICT',
-            'تم تعديل حالة العرض بواسطة عملية أخرى متزامنة؛ يرجى التحديث والمحاولة مجدداً',
-          );
-        }
-
-        await tx.offerRevision.update({
-          where: { id: pendingRevision.id },
-          data: {
-            status: OfferRevisionStatus.CHANGES_REQUESTED,
-            changeRequestNotes: notes,
-            rejectionReason: null,
-            decidedAt: now,
-          },
-        });
-
-        await tx.offerReview.create({
-          data: {
-            offerId: offer.id,
-            revisionId: pendingRevision.id,
-            reviewerUserId: admin.userId,
-            decision: OfferReviewDecision.REQUEST_EDIT_CHANGES,
-            previousStatus: OfferStatus.APPROVED,
-            newStatus: OfferStatus.APPROVED,
-            reason: notes,
-          },
-        });
-
-        const updated = await tx.offer.findUniqueOrThrow({
-          where: { id: offer.id },
-          include: OFFER_DETAIL_INCLUDE,
-        });
-        return {
-          offer: this.serializeOffer(updated),
-          decision: OfferReviewDecision.REQUEST_EDIT_CHANGES,
-        };
-      }
-
-      throw new AppException(
-        HttpStatus.BAD_REQUEST,
-        'OFFER_NOT_PENDING_REVIEW',
-        'العرض ليس في حالة انتظار المراجعة ولا يحتوي على تعديل قيد المراجعة',
-      );
+      return this.serializeOffer(updated);
     });
   }
 
+  /**
+   * OPEN-06:
+   * Admin stop is PERMANENT (stoppedBy = ADMIN) and requires a mandatory reason.
+   */
   async adminStopOffer(
     offerId: string,
     admin: AuthenticatedUser,
@@ -1616,28 +1212,12 @@ export class OffersService implements OnModuleInit, OnModuleDestroy {
         );
       }
 
-      await tx.offerRevision.updateMany({
-        where: {
-          offerId: offer.id,
-          status: {
-            in: [
-              OfferRevisionStatus.PENDING,
-              OfferRevisionStatus.CHANGES_REQUESTED,
-            ],
-          },
-        },
-        data: {
-          status: OfferRevisionStatus.CANCELLED,
-          decidedAt: now,
-        },
-      });
-
       const locked = await tx.offer.updateMany({
         where: { id: offer.id, version: offer.version },
         data: {
           status: OfferStatus.STOPPED,
           stoppedAt: now,
-          stoppedByRole: OfferStopActor.ADMIN,
+          stoppedBy: OfferStopActor.ADMIN,
           stoppedByUserId: admin.userId,
           stopReason: reason,
           version: { increment: 1 },
@@ -1660,105 +1240,6 @@ export class OffersService implements OnModuleInit, OnModuleDestroy {
           previousStatus: offer.status,
           newStatus: OfferStatus.STOPPED,
           reason,
-        },
-      });
-
-      const updated = await tx.offer.findUniqueOrThrow({
-        where: { id: offer.id },
-        include: OFFER_DETAIL_INCLUDE,
-      });
-
-      return this.serializeOffer(updated);
-    });
-  }
-
-  async adminReactivateOffer(
-    offerId: string,
-    admin: AuthenticatedUser,
-    dto: AdminReactivateOfferDto,
-  ) {
-    const now = new Date();
-
-    return this.prisma.$transaction(async (tx) => {
-      const offer = await tx.offer.findUnique({
-        where: { id: offerId },
-        select: {
-          id: true,
-          status: true,
-          endsAt: true,
-          publishedAt: true,
-          version: true,
-        },
-      });
-
-      if (!offer) {
-        throw new AppException(
-          HttpStatus.NOT_FOUND,
-          'OFFER_NOT_FOUND',
-          'العرض المطلوب غير موجود',
-        );
-      }
-
-      if (offer.status !== OfferStatus.STOPPED) {
-        throw new AppException(
-          HttpStatus.BAD_REQUEST,
-          'OFFER_NOT_STOPPED',
-          'لا يمكن إعادة تفعيل عرض غير متوقف',
-        );
-      }
-
-      if (offer.endsAt.getTime() <= now.getTime()) {
-        await tx.offer.update({
-          where: { id: offer.id },
-          data: {
-            status: OfferStatus.EXPIRED,
-            expiredAt: now,
-            version: { increment: 1 },
-          },
-        });
-        throw new AppException(
-          HttpStatus.BAD_REQUEST,
-          'OFFER_EXPIRED',
-          'انتهت مدة العرض ولا يمكن إعادة تفعيله',
-        );
-      }
-
-      const restoredStatus = offer.publishedAt
-        ? OfferStatus.APPROVED
-        : OfferStatus.PENDING;
-
-      const locked = await tx.offer.updateMany({
-        where: {
-          id: offer.id,
-          status: OfferStatus.STOPPED,
-          version: offer.version,
-        },
-        data: {
-          status: restoredStatus,
-          stoppedAt: null,
-          stoppedByRole: null,
-          stoppedByUserId: null,
-          stopReason: null,
-          version: { increment: 1 },
-        },
-      });
-
-      if (locked.count !== 1) {
-        throw new AppException(
-          HttpStatus.CONFLICT,
-          'OFFER_STATE_CONFLICT',
-          'تم تعديل حالة العرض بواسطة عملية أخرى متزامنة',
-        );
-      }
-
-      await tx.offerReview.create({
-        data: {
-          offerId: offer.id,
-          reviewerUserId: admin.userId,
-          decision: OfferReviewDecision.ADMIN_REACTIVATE,
-          previousStatus: OfferStatus.STOPPED,
-          newStatus: restoredStatus,
-          reason: dto.reason?.trim() || null,
         },
       });
 
@@ -1825,7 +1306,6 @@ export class OffersService implements OnModuleInit, OnModuleDestroy {
           id: review.offer.merchantProfile.id,
           businessName: review.offer.merchantProfile.businessName,
         },
-        revisionId: review.revisionId,
         decision: review.decision,
         previousStatus: review.previousStatus,
         newStatus: review.newStatus,
@@ -1864,6 +1344,25 @@ export class OffersService implements OnModuleInit, OnModuleDestroy {
     }
 
     return merchantProfile;
+  }
+
+  private async assertMerchantUnderActiveOfferLimit(
+    merchantProfileId: string,
+  ): Promise<void> {
+    const activeCount = await this.prisma.offer.count({
+      where: {
+        merchantProfileId,
+        status: { in: ACTIVE_OFFER_CAP_STATUSES },
+      },
+    });
+
+    if (activeCount >= this.maxActiveOffersPerMerchant) {
+      throw new AppException(
+        HttpStatus.BAD_REQUEST,
+        'MAX_ACTIVE_OFFERS_REACHED',
+        `وصلت إلى الحد الأقصى المسموح به من العروض النشطة وقيد المراجعة (${this.maxActiveOffersPerMerchant} عروض)`,
+      );
+    }
   }
 
   private async validateAndNormalizeImages(
@@ -1932,19 +1431,10 @@ export class OffersService implements OnModuleInit, OnModuleDestroy {
       merchantUserStatus: offer.merchantProfile.user.status,
     });
 
-    const activeRevision =
-      offer.revisions.find(
-        (rev) =>
-          rev.status === OfferRevisionStatus.PENDING ||
-          rev.status === OfferRevisionStatus.CHANGES_REQUESTED,
-      ) ?? null;
-
-    const latestRevision = offer.revisions[0] ?? null;
-    const surfacedRevision =
-      activeRevision ??
-      (latestRevision && latestRevision.status === OfferRevisionStatus.REJECTED
-        ? latestRevision
-        : null);
+    const canMerchantReactivate =
+      offer.status === OfferStatus.STOPPED &&
+      offer.stoppedBy === OfferStopActor.MERCHANT &&
+      offer.endsAt.getTime() > Date.now();
 
     return {
       id: offer.id,
@@ -1956,17 +1446,20 @@ export class OffersService implements OnModuleInit, OnModuleDestroy {
       description: offer.description,
       originalPrice: Number(offer.originalPrice),
       discountedPrice: Number(offer.discountedPrice),
-      discountPercentage: Number(offer.discountPercentage),
+      discountPercentage: offer.discountPercentage,
       currency: offer.currency,
       terms: offer.terms,
+      startDate: formatYemenDate(offer.startsAt),
+      endDate: formatYemenDate(offer.endsAt),
       startsAt: offer.startsAt,
       endsAt: offer.endsAt,
       publishedAt: offer.publishedAt,
       rejectionReason: offer.rejectionReason,
       changeRequestNotes: offer.changeRequestNotes,
       stoppedAt: offer.stoppedAt,
-      stoppedByRole: offer.stoppedByRole,
+      stoppedBy: offer.stoppedBy,
       stopReason: offer.stopReason,
+      canMerchantReactivate,
       expiredAt: offer.expiredAt,
       category: {
         id: offer.businessCategory.id,
@@ -2002,54 +1495,8 @@ export class OffersService implements OnModuleInit, OnModuleDestroy {
         ownerEmail: offer.merchantProfile.user.email,
         ownerFullName: offer.merchantProfile.user.profile?.fullName ?? null,
       },
-      hasPendingEdit: activeRevision?.status === OfferRevisionStatus.PENDING,
-      pendingRevision: surfacedRevision
-        ? {
-            id: surfacedRevision.id,
-            versionNo: surfacedRevision.versionNo,
-            status: surfacedRevision.status,
-            title: surfacedRevision.title,
-            description: surfacedRevision.description,
-            originalPrice: Number(surfacedRevision.originalPrice),
-            discountedPrice: Number(surfacedRevision.discountedPrice),
-            discountPercentage: Number(surfacedRevision.discountPercentage),
-            currency: surfacedRevision.currency,
-            terms: surfacedRevision.terms,
-            startsAt: surfacedRevision.startsAt,
-            endsAt: surfacedRevision.endsAt,
-            rejectionReason: surfacedRevision.rejectionReason,
-            changeRequestNotes: surfacedRevision.changeRequestNotes,
-            submittedAt: surfacedRevision.submittedAt,
-            decidedAt: surfacedRevision.decidedAt,
-            category: {
-              id: surfacedRevision.businessCategory.id,
-              nameAr: surfacedRevision.businessCategory.nameAr,
-            },
-            location: {
-              governorate: {
-                id: surfacedRevision.governorate.id,
-                nameAr: surfacedRevision.governorate.nameAr,
-              },
-              district: {
-                id: surfacedRevision.district.id,
-                nameAr: surfacedRevision.district.nameAr,
-              },
-              detailedAddress: surfacedRevision.detailedAddress,
-            },
-            images: surfacedRevision.images.map((img) => ({
-              id: img.id,
-              mediaAssetId: img.mediaAssetId,
-              url: `/api/v1/media/${img.mediaAssetId}/file`,
-              mimeType: img.mediaAsset.mimeType,
-              sizeBytes: Number(img.mediaAsset.sizeBytes),
-              isPrimary: img.isPrimary,
-              sortOrder: img.sortOrder,
-            })),
-          }
-        : null,
       reviews: offer.reviews.map((review) => ({
         id: review.id,
-        revisionId: review.revisionId,
         decision: review.decision,
         previousStatus: review.previousStatus,
         newStatus: review.newStatus,

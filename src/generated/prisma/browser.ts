@@ -113,16 +113,6 @@ export type Offer = Prisma.OfferModel
  */
 export type OfferImage = Prisma.OfferImageModel
 /**
- * Model OfferRevision
- * 
- */
-export type OfferRevision = Prisma.OfferRevisionModel
-/**
- * Model OfferRevisionImage
- * 
- */
-export type OfferRevisionImage = Prisma.OfferRevisionImageModel
-/**
  * Model OfferReview
  * 
  */

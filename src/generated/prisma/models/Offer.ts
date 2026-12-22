@@ -29,14 +29,14 @@ export type AggregateOffer = {
 export type OfferAvgAggregateOutputType = {
   originalPrice: runtime.Decimal | null
   discountedPrice: runtime.Decimal | null
-  discountPercentage: runtime.Decimal | null
+  discountPercentage: number | null
   version: number | null
 }
 
 export type OfferSumAggregateOutputType = {
   originalPrice: runtime.Decimal | null
   discountedPrice: runtime.Decimal | null
-  discountPercentage: runtime.Decimal | null
+  discountPercentage: number | null
   version: number | null
 }
 
@@ -48,7 +48,7 @@ export type OfferMinAggregateOutputType = {
   description: string | null
   originalPrice: runtime.Decimal | null
   discountedPrice: runtime.Decimal | null
-  discountPercentage: runtime.Decimal | null
+  discountPercentage: number | null
   currency: $Enums.OfferCurrency | null
   terms: string | null
   businessCategoryId: string | null
@@ -61,7 +61,7 @@ export type OfferMinAggregateOutputType = {
   rejectionReason: string | null
   changeRequestNotes: string | null
   stoppedAt: Date | null
-  stoppedByRole: $Enums.OfferStopActor | null
+  stoppedBy: $Enums.OfferStopActor | null
   stoppedByUserId: string | null
   stopReason: string | null
   expiredAt: Date | null
@@ -78,7 +78,7 @@ export type OfferMaxAggregateOutputType = {
   description: string | null
   originalPrice: runtime.Decimal | null
   discountedPrice: runtime.Decimal | null
-  discountPercentage: runtime.Decimal | null
+  discountPercentage: number | null
   currency: $Enums.OfferCurrency | null
   terms: string | null
   businessCategoryId: string | null
@@ -91,7 +91,7 @@ export type OfferMaxAggregateOutputType = {
   rejectionReason: string | null
   changeRequestNotes: string | null
   stoppedAt: Date | null
-  stoppedByRole: $Enums.OfferStopActor | null
+  stoppedBy: $Enums.OfferStopActor | null
   stoppedByUserId: string | null
   stopReason: string | null
   expiredAt: Date | null
@@ -121,7 +121,7 @@ export type OfferCountAggregateOutputType = {
   rejectionReason: number
   changeRequestNotes: number
   stoppedAt: number
-  stoppedByRole: number
+  stoppedBy: number
   stoppedByUserId: number
   stopReason: number
   expiredAt: number
@@ -167,7 +167,7 @@ export type OfferMinAggregateInputType = {
   rejectionReason?: true
   changeRequestNotes?: true
   stoppedAt?: true
-  stoppedByRole?: true
+  stoppedBy?: true
   stoppedByUserId?: true
   stopReason?: true
   expiredAt?: true
@@ -197,7 +197,7 @@ export type OfferMaxAggregateInputType = {
   rejectionReason?: true
   changeRequestNotes?: true
   stoppedAt?: true
-  stoppedByRole?: true
+  stoppedBy?: true
   stoppedByUserId?: true
   stopReason?: true
   expiredAt?: true
@@ -227,7 +227,7 @@ export type OfferCountAggregateInputType = {
   rejectionReason?: true
   changeRequestNotes?: true
   stoppedAt?: true
-  stoppedByRole?: true
+  stoppedBy?: true
   stoppedByUserId?: true
   stopReason?: true
   expiredAt?: true
@@ -331,7 +331,7 @@ export type OfferGroupByOutputType = {
   description: string
   originalPrice: runtime.Decimal
   discountedPrice: runtime.Decimal
-  discountPercentage: runtime.Decimal
+  discountPercentage: number
   currency: $Enums.OfferCurrency
   terms: string | null
   businessCategoryId: string
@@ -344,7 +344,7 @@ export type OfferGroupByOutputType = {
   rejectionReason: string | null
   changeRequestNotes: string | null
   stoppedAt: Date | null
-  stoppedByRole: $Enums.OfferStopActor | null
+  stoppedBy: $Enums.OfferStopActor | null
   stoppedByUserId: string | null
   stopReason: string | null
   expiredAt: Date | null
@@ -384,7 +384,7 @@ export type OfferWhereInput = {
   description?: Prisma.StringFilter<"Offer"> | string
   originalPrice?: Prisma.DecimalFilter<"Offer"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice?: Prisma.DecimalFilter<"Offer"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage?: Prisma.DecimalFilter<"Offer"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage?: Prisma.IntFilter<"Offer"> | number
   currency?: Prisma.EnumOfferCurrencyFilter<"Offer"> | $Enums.OfferCurrency
   terms?: Prisma.StringNullableFilter<"Offer"> | string | null
   businessCategoryId?: Prisma.UuidFilter<"Offer"> | string
@@ -397,7 +397,7 @@ export type OfferWhereInput = {
   rejectionReason?: Prisma.StringNullableFilter<"Offer"> | string | null
   changeRequestNotes?: Prisma.StringNullableFilter<"Offer"> | string | null
   stoppedAt?: Prisma.DateTimeNullableFilter<"Offer"> | Date | string | null
-  stoppedByRole?: Prisma.EnumOfferStopActorNullableFilter<"Offer"> | $Enums.OfferStopActor | null
+  stoppedBy?: Prisma.EnumOfferStopActorNullableFilter<"Offer"> | $Enums.OfferStopActor | null
   stoppedByUserId?: Prisma.UuidNullableFilter<"Offer"> | string | null
   stopReason?: Prisma.StringNullableFilter<"Offer"> | string | null
   expiredAt?: Prisma.DateTimeNullableFilter<"Offer"> | Date | string | null
@@ -410,7 +410,6 @@ export type OfferWhereInput = {
   district?: Prisma.XOR<Prisma.DistrictScalarRelationFilter, Prisma.DistrictWhereInput>
   stoppedByUser?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   images?: Prisma.OfferImageListRelationFilter
-  revisions?: Prisma.OfferRevisionListRelationFilter
   reviews?: Prisma.OfferReviewListRelationFilter
 }
 
@@ -435,7 +434,7 @@ export type OfferOrderByWithRelationInput = {
   rejectionReason?: Prisma.SortOrderInput | Prisma.SortOrder
   changeRequestNotes?: Prisma.SortOrderInput | Prisma.SortOrder
   stoppedAt?: Prisma.SortOrderInput | Prisma.SortOrder
-  stoppedByRole?: Prisma.SortOrderInput | Prisma.SortOrder
+  stoppedBy?: Prisma.SortOrderInput | Prisma.SortOrder
   stoppedByUserId?: Prisma.SortOrderInput | Prisma.SortOrder
   stopReason?: Prisma.SortOrderInput | Prisma.SortOrder
   expiredAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -448,7 +447,6 @@ export type OfferOrderByWithRelationInput = {
   district?: Prisma.DistrictOrderByWithRelationInput
   stoppedByUser?: Prisma.UserOrderByWithRelationInput
   images?: Prisma.OfferImageOrderByRelationAggregateInput
-  revisions?: Prisma.OfferRevisionOrderByRelationAggregateInput
   reviews?: Prisma.OfferReviewOrderByRelationAggregateInput
 }
 
@@ -463,7 +461,7 @@ export type OfferWhereUniqueInput = Prisma.AtLeast<{
   description?: Prisma.StringFilter<"Offer"> | string
   originalPrice?: Prisma.DecimalFilter<"Offer"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice?: Prisma.DecimalFilter<"Offer"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage?: Prisma.DecimalFilter<"Offer"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage?: Prisma.IntFilter<"Offer"> | number
   currency?: Prisma.EnumOfferCurrencyFilter<"Offer"> | $Enums.OfferCurrency
   terms?: Prisma.StringNullableFilter<"Offer"> | string | null
   businessCategoryId?: Prisma.UuidFilter<"Offer"> | string
@@ -476,7 +474,7 @@ export type OfferWhereUniqueInput = Prisma.AtLeast<{
   rejectionReason?: Prisma.StringNullableFilter<"Offer"> | string | null
   changeRequestNotes?: Prisma.StringNullableFilter<"Offer"> | string | null
   stoppedAt?: Prisma.DateTimeNullableFilter<"Offer"> | Date | string | null
-  stoppedByRole?: Prisma.EnumOfferStopActorNullableFilter<"Offer"> | $Enums.OfferStopActor | null
+  stoppedBy?: Prisma.EnumOfferStopActorNullableFilter<"Offer"> | $Enums.OfferStopActor | null
   stoppedByUserId?: Prisma.UuidNullableFilter<"Offer"> | string | null
   stopReason?: Prisma.StringNullableFilter<"Offer"> | string | null
   expiredAt?: Prisma.DateTimeNullableFilter<"Offer"> | Date | string | null
@@ -489,7 +487,6 @@ export type OfferWhereUniqueInput = Prisma.AtLeast<{
   district?: Prisma.XOR<Prisma.DistrictScalarRelationFilter, Prisma.DistrictWhereInput>
   stoppedByUser?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   images?: Prisma.OfferImageListRelationFilter
-  revisions?: Prisma.OfferRevisionListRelationFilter
   reviews?: Prisma.OfferReviewListRelationFilter
 }, "id">
 
@@ -514,7 +511,7 @@ export type OfferOrderByWithAggregationInput = {
   rejectionReason?: Prisma.SortOrderInput | Prisma.SortOrder
   changeRequestNotes?: Prisma.SortOrderInput | Prisma.SortOrder
   stoppedAt?: Prisma.SortOrderInput | Prisma.SortOrder
-  stoppedByRole?: Prisma.SortOrderInput | Prisma.SortOrder
+  stoppedBy?: Prisma.SortOrderInput | Prisma.SortOrder
   stoppedByUserId?: Prisma.SortOrderInput | Prisma.SortOrder
   stopReason?: Prisma.SortOrderInput | Prisma.SortOrder
   expiredAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -539,7 +536,7 @@ export type OfferScalarWhereWithAggregatesInput = {
   description?: Prisma.StringWithAggregatesFilter<"Offer"> | string
   originalPrice?: Prisma.DecimalWithAggregatesFilter<"Offer"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice?: Prisma.DecimalWithAggregatesFilter<"Offer"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage?: Prisma.DecimalWithAggregatesFilter<"Offer"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage?: Prisma.IntWithAggregatesFilter<"Offer"> | number
   currency?: Prisma.EnumOfferCurrencyWithAggregatesFilter<"Offer"> | $Enums.OfferCurrency
   terms?: Prisma.StringNullableWithAggregatesFilter<"Offer"> | string | null
   businessCategoryId?: Prisma.UuidWithAggregatesFilter<"Offer"> | string
@@ -552,7 +549,7 @@ export type OfferScalarWhereWithAggregatesInput = {
   rejectionReason?: Prisma.StringNullableWithAggregatesFilter<"Offer"> | string | null
   changeRequestNotes?: Prisma.StringNullableWithAggregatesFilter<"Offer"> | string | null
   stoppedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Offer"> | Date | string | null
-  stoppedByRole?: Prisma.EnumOfferStopActorNullableWithAggregatesFilter<"Offer"> | $Enums.OfferStopActor | null
+  stoppedBy?: Prisma.EnumOfferStopActorNullableWithAggregatesFilter<"Offer"> | $Enums.OfferStopActor | null
   stoppedByUserId?: Prisma.UuidNullableWithAggregatesFilter<"Offer"> | string | null
   stopReason?: Prisma.StringNullableWithAggregatesFilter<"Offer"> | string | null
   expiredAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Offer"> | Date | string | null
@@ -568,7 +565,7 @@ export type OfferCreateInput = {
   description: string
   originalPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage: number
   currency?: $Enums.OfferCurrency
   terms?: string | null
   detailedAddress: string
@@ -578,7 +575,7 @@ export type OfferCreateInput = {
   rejectionReason?: string | null
   changeRequestNotes?: string | null
   stoppedAt?: Date | string | null
-  stoppedByRole?: $Enums.OfferStopActor | null
+  stoppedBy?: $Enums.OfferStopActor | null
   stopReason?: string | null
   expiredAt?: Date | string | null
   version?: number
@@ -590,7 +587,6 @@ export type OfferCreateInput = {
   district: Prisma.DistrictCreateNestedOneWithoutOffersInput
   stoppedByUser?: Prisma.UserCreateNestedOneWithoutStoppedOffersInput
   images?: Prisma.OfferImageCreateNestedManyWithoutOfferInput
-  revisions?: Prisma.OfferRevisionCreateNestedManyWithoutOfferInput
   reviews?: Prisma.OfferReviewCreateNestedManyWithoutOfferInput
 }
 
@@ -602,7 +598,7 @@ export type OfferUncheckedCreateInput = {
   description: string
   originalPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage: number
   currency?: $Enums.OfferCurrency
   terms?: string | null
   businessCategoryId: string
@@ -615,7 +611,7 @@ export type OfferUncheckedCreateInput = {
   rejectionReason?: string | null
   changeRequestNotes?: string | null
   stoppedAt?: Date | string | null
-  stoppedByRole?: $Enums.OfferStopActor | null
+  stoppedBy?: $Enums.OfferStopActor | null
   stoppedByUserId?: string | null
   stopReason?: string | null
   expiredAt?: Date | string | null
@@ -623,7 +619,6 @@ export type OfferUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   images?: Prisma.OfferImageUncheckedCreateNestedManyWithoutOfferInput
-  revisions?: Prisma.OfferRevisionUncheckedCreateNestedManyWithoutOfferInput
   reviews?: Prisma.OfferReviewUncheckedCreateNestedManyWithoutOfferInput
 }
 
@@ -634,7 +629,7 @@ export type OfferUpdateInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   originalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumOfferCurrencyFieldUpdateOperationsInput | $Enums.OfferCurrency
   terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   detailedAddress?: Prisma.StringFieldUpdateOperationsInput | string
@@ -644,7 +639,7 @@ export type OfferUpdateInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   changeRequestNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  stoppedByRole?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
+  stoppedBy?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
   stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   version?: Prisma.IntFieldUpdateOperationsInput | number
@@ -656,7 +651,6 @@ export type OfferUpdateInput = {
   district?: Prisma.DistrictUpdateOneRequiredWithoutOffersNestedInput
   stoppedByUser?: Prisma.UserUpdateOneWithoutStoppedOffersNestedInput
   images?: Prisma.OfferImageUpdateManyWithoutOfferNestedInput
-  revisions?: Prisma.OfferRevisionUpdateManyWithoutOfferNestedInput
   reviews?: Prisma.OfferReviewUpdateManyWithoutOfferNestedInput
 }
 
@@ -668,7 +662,7 @@ export type OfferUncheckedUpdateInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   originalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumOfferCurrencyFieldUpdateOperationsInput | $Enums.OfferCurrency
   terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   businessCategoryId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -681,7 +675,7 @@ export type OfferUncheckedUpdateInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   changeRequestNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  stoppedByRole?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
+  stoppedBy?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
   stoppedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -689,7 +683,6 @@ export type OfferUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   images?: Prisma.OfferImageUncheckedUpdateManyWithoutOfferNestedInput
-  revisions?: Prisma.OfferRevisionUncheckedUpdateManyWithoutOfferNestedInput
   reviews?: Prisma.OfferReviewUncheckedUpdateManyWithoutOfferNestedInput
 }
 
@@ -701,7 +694,7 @@ export type OfferCreateManyInput = {
   description: string
   originalPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage: number
   currency?: $Enums.OfferCurrency
   terms?: string | null
   businessCategoryId: string
@@ -714,7 +707,7 @@ export type OfferCreateManyInput = {
   rejectionReason?: string | null
   changeRequestNotes?: string | null
   stoppedAt?: Date | string | null
-  stoppedByRole?: $Enums.OfferStopActor | null
+  stoppedBy?: $Enums.OfferStopActor | null
   stoppedByUserId?: string | null
   stopReason?: string | null
   expiredAt?: Date | string | null
@@ -730,7 +723,7 @@ export type OfferUpdateManyMutationInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   originalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumOfferCurrencyFieldUpdateOperationsInput | $Enums.OfferCurrency
   terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   detailedAddress?: Prisma.StringFieldUpdateOperationsInput | string
@@ -740,7 +733,7 @@ export type OfferUpdateManyMutationInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   changeRequestNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  stoppedByRole?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
+  stoppedBy?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
   stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   version?: Prisma.IntFieldUpdateOperationsInput | number
@@ -756,7 +749,7 @@ export type OfferUncheckedUpdateManyInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   originalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumOfferCurrencyFieldUpdateOperationsInput | $Enums.OfferCurrency
   terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   businessCategoryId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -769,7 +762,7 @@ export type OfferUncheckedUpdateManyInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   changeRequestNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  stoppedByRole?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
+  stoppedBy?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
   stoppedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -809,7 +802,7 @@ export type OfferCountOrderByAggregateInput = {
   rejectionReason?: Prisma.SortOrder
   changeRequestNotes?: Prisma.SortOrder
   stoppedAt?: Prisma.SortOrder
-  stoppedByRole?: Prisma.SortOrder
+  stoppedBy?: Prisma.SortOrder
   stoppedByUserId?: Prisma.SortOrder
   stopReason?: Prisma.SortOrder
   expiredAt?: Prisma.SortOrder
@@ -846,7 +839,7 @@ export type OfferMaxOrderByAggregateInput = {
   rejectionReason?: Prisma.SortOrder
   changeRequestNotes?: Prisma.SortOrder
   stoppedAt?: Prisma.SortOrder
-  stoppedByRole?: Prisma.SortOrder
+  stoppedBy?: Prisma.SortOrder
   stoppedByUserId?: Prisma.SortOrder
   stopReason?: Prisma.SortOrder
   expiredAt?: Prisma.SortOrder
@@ -876,7 +869,7 @@ export type OfferMinOrderByAggregateInput = {
   rejectionReason?: Prisma.SortOrder
   changeRequestNotes?: Prisma.SortOrder
   stoppedAt?: Prisma.SortOrder
-  stoppedByRole?: Prisma.SortOrder
+  stoppedBy?: Prisma.SortOrder
   stoppedByUserId?: Prisma.SortOrder
   stopReason?: Prisma.SortOrder
   expiredAt?: Prisma.SortOrder
@@ -1141,20 +1134,6 @@ export type OfferUpdateOneRequiredWithoutImagesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OfferUpdateToOneWithWhereWithoutImagesInput, Prisma.OfferUpdateWithoutImagesInput>, Prisma.OfferUncheckedUpdateWithoutImagesInput>
 }
 
-export type OfferCreateNestedOneWithoutRevisionsInput = {
-  create?: Prisma.XOR<Prisma.OfferCreateWithoutRevisionsInput, Prisma.OfferUncheckedCreateWithoutRevisionsInput>
-  connectOrCreate?: Prisma.OfferCreateOrConnectWithoutRevisionsInput
-  connect?: Prisma.OfferWhereUniqueInput
-}
-
-export type OfferUpdateOneRequiredWithoutRevisionsNestedInput = {
-  create?: Prisma.XOR<Prisma.OfferCreateWithoutRevisionsInput, Prisma.OfferUncheckedCreateWithoutRevisionsInput>
-  connectOrCreate?: Prisma.OfferCreateOrConnectWithoutRevisionsInput
-  upsert?: Prisma.OfferUpsertWithoutRevisionsInput
-  connect?: Prisma.OfferWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.OfferUpdateToOneWithWhereWithoutRevisionsInput, Prisma.OfferUpdateWithoutRevisionsInput>, Prisma.OfferUncheckedUpdateWithoutRevisionsInput>
-}
-
 export type OfferCreateNestedOneWithoutReviewsInput = {
   create?: Prisma.XOR<Prisma.OfferCreateWithoutReviewsInput, Prisma.OfferUncheckedCreateWithoutReviewsInput>
   connectOrCreate?: Prisma.OfferCreateOrConnectWithoutReviewsInput
@@ -1176,7 +1155,7 @@ export type OfferCreateWithoutStoppedByUserInput = {
   description: string
   originalPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage: number
   currency?: $Enums.OfferCurrency
   terms?: string | null
   detailedAddress: string
@@ -1186,7 +1165,7 @@ export type OfferCreateWithoutStoppedByUserInput = {
   rejectionReason?: string | null
   changeRequestNotes?: string | null
   stoppedAt?: Date | string | null
-  stoppedByRole?: $Enums.OfferStopActor | null
+  stoppedBy?: $Enums.OfferStopActor | null
   stopReason?: string | null
   expiredAt?: Date | string | null
   version?: number
@@ -1197,7 +1176,6 @@ export type OfferCreateWithoutStoppedByUserInput = {
   governorate: Prisma.GovernorateCreateNestedOneWithoutOffersInput
   district: Prisma.DistrictCreateNestedOneWithoutOffersInput
   images?: Prisma.OfferImageCreateNestedManyWithoutOfferInput
-  revisions?: Prisma.OfferRevisionCreateNestedManyWithoutOfferInput
   reviews?: Prisma.OfferReviewCreateNestedManyWithoutOfferInput
 }
 
@@ -1209,7 +1187,7 @@ export type OfferUncheckedCreateWithoutStoppedByUserInput = {
   description: string
   originalPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage: number
   currency?: $Enums.OfferCurrency
   terms?: string | null
   businessCategoryId: string
@@ -1222,14 +1200,13 @@ export type OfferUncheckedCreateWithoutStoppedByUserInput = {
   rejectionReason?: string | null
   changeRequestNotes?: string | null
   stoppedAt?: Date | string | null
-  stoppedByRole?: $Enums.OfferStopActor | null
+  stoppedBy?: $Enums.OfferStopActor | null
   stopReason?: string | null
   expiredAt?: Date | string | null
   version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   images?: Prisma.OfferImageUncheckedCreateNestedManyWithoutOfferInput
-  revisions?: Prisma.OfferRevisionUncheckedCreateNestedManyWithoutOfferInput
   reviews?: Prisma.OfferReviewUncheckedCreateNestedManyWithoutOfferInput
 }
 
@@ -1270,7 +1247,7 @@ export type OfferScalarWhereInput = {
   description?: Prisma.StringFilter<"Offer"> | string
   originalPrice?: Prisma.DecimalFilter<"Offer"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice?: Prisma.DecimalFilter<"Offer"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage?: Prisma.DecimalFilter<"Offer"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage?: Prisma.IntFilter<"Offer"> | number
   currency?: Prisma.EnumOfferCurrencyFilter<"Offer"> | $Enums.OfferCurrency
   terms?: Prisma.StringNullableFilter<"Offer"> | string | null
   businessCategoryId?: Prisma.UuidFilter<"Offer"> | string
@@ -1283,7 +1260,7 @@ export type OfferScalarWhereInput = {
   rejectionReason?: Prisma.StringNullableFilter<"Offer"> | string | null
   changeRequestNotes?: Prisma.StringNullableFilter<"Offer"> | string | null
   stoppedAt?: Prisma.DateTimeNullableFilter<"Offer"> | Date | string | null
-  stoppedByRole?: Prisma.EnumOfferStopActorNullableFilter<"Offer"> | $Enums.OfferStopActor | null
+  stoppedBy?: Prisma.EnumOfferStopActorNullableFilter<"Offer"> | $Enums.OfferStopActor | null
   stoppedByUserId?: Prisma.UuidNullableFilter<"Offer"> | string | null
   stopReason?: Prisma.StringNullableFilter<"Offer"> | string | null
   expiredAt?: Prisma.DateTimeNullableFilter<"Offer"> | Date | string | null
@@ -1299,7 +1276,7 @@ export type OfferCreateWithoutMerchantProfileInput = {
   description: string
   originalPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage: number
   currency?: $Enums.OfferCurrency
   terms?: string | null
   detailedAddress: string
@@ -1309,7 +1286,7 @@ export type OfferCreateWithoutMerchantProfileInput = {
   rejectionReason?: string | null
   changeRequestNotes?: string | null
   stoppedAt?: Date | string | null
-  stoppedByRole?: $Enums.OfferStopActor | null
+  stoppedBy?: $Enums.OfferStopActor | null
   stopReason?: string | null
   expiredAt?: Date | string | null
   version?: number
@@ -1320,7 +1297,6 @@ export type OfferCreateWithoutMerchantProfileInput = {
   district: Prisma.DistrictCreateNestedOneWithoutOffersInput
   stoppedByUser?: Prisma.UserCreateNestedOneWithoutStoppedOffersInput
   images?: Prisma.OfferImageCreateNestedManyWithoutOfferInput
-  revisions?: Prisma.OfferRevisionCreateNestedManyWithoutOfferInput
   reviews?: Prisma.OfferReviewCreateNestedManyWithoutOfferInput
 }
 
@@ -1331,7 +1307,7 @@ export type OfferUncheckedCreateWithoutMerchantProfileInput = {
   description: string
   originalPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage: number
   currency?: $Enums.OfferCurrency
   terms?: string | null
   businessCategoryId: string
@@ -1344,7 +1320,7 @@ export type OfferUncheckedCreateWithoutMerchantProfileInput = {
   rejectionReason?: string | null
   changeRequestNotes?: string | null
   stoppedAt?: Date | string | null
-  stoppedByRole?: $Enums.OfferStopActor | null
+  stoppedBy?: $Enums.OfferStopActor | null
   stoppedByUserId?: string | null
   stopReason?: string | null
   expiredAt?: Date | string | null
@@ -1352,7 +1328,6 @@ export type OfferUncheckedCreateWithoutMerchantProfileInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   images?: Prisma.OfferImageUncheckedCreateNestedManyWithoutOfferInput
-  revisions?: Prisma.OfferRevisionUncheckedCreateNestedManyWithoutOfferInput
   reviews?: Prisma.OfferReviewUncheckedCreateNestedManyWithoutOfferInput
 }
 
@@ -1389,7 +1364,7 @@ export type OfferCreateWithoutBusinessCategoryInput = {
   description: string
   originalPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage: number
   currency?: $Enums.OfferCurrency
   terms?: string | null
   detailedAddress: string
@@ -1399,7 +1374,7 @@ export type OfferCreateWithoutBusinessCategoryInput = {
   rejectionReason?: string | null
   changeRequestNotes?: string | null
   stoppedAt?: Date | string | null
-  stoppedByRole?: $Enums.OfferStopActor | null
+  stoppedBy?: $Enums.OfferStopActor | null
   stopReason?: string | null
   expiredAt?: Date | string | null
   version?: number
@@ -1410,7 +1385,6 @@ export type OfferCreateWithoutBusinessCategoryInput = {
   district: Prisma.DistrictCreateNestedOneWithoutOffersInput
   stoppedByUser?: Prisma.UserCreateNestedOneWithoutStoppedOffersInput
   images?: Prisma.OfferImageCreateNestedManyWithoutOfferInput
-  revisions?: Prisma.OfferRevisionCreateNestedManyWithoutOfferInput
   reviews?: Prisma.OfferReviewCreateNestedManyWithoutOfferInput
 }
 
@@ -1422,7 +1396,7 @@ export type OfferUncheckedCreateWithoutBusinessCategoryInput = {
   description: string
   originalPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage: number
   currency?: $Enums.OfferCurrency
   terms?: string | null
   governorateId: string
@@ -1434,7 +1408,7 @@ export type OfferUncheckedCreateWithoutBusinessCategoryInput = {
   rejectionReason?: string | null
   changeRequestNotes?: string | null
   stoppedAt?: Date | string | null
-  stoppedByRole?: $Enums.OfferStopActor | null
+  stoppedBy?: $Enums.OfferStopActor | null
   stoppedByUserId?: string | null
   stopReason?: string | null
   expiredAt?: Date | string | null
@@ -1442,7 +1416,6 @@ export type OfferUncheckedCreateWithoutBusinessCategoryInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   images?: Prisma.OfferImageUncheckedCreateNestedManyWithoutOfferInput
-  revisions?: Prisma.OfferRevisionUncheckedCreateNestedManyWithoutOfferInput
   reviews?: Prisma.OfferReviewUncheckedCreateNestedManyWithoutOfferInput
 }
 
@@ -1479,7 +1452,7 @@ export type OfferCreateWithoutGovernorateInput = {
   description: string
   originalPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage: number
   currency?: $Enums.OfferCurrency
   terms?: string | null
   detailedAddress: string
@@ -1489,7 +1462,7 @@ export type OfferCreateWithoutGovernorateInput = {
   rejectionReason?: string | null
   changeRequestNotes?: string | null
   stoppedAt?: Date | string | null
-  stoppedByRole?: $Enums.OfferStopActor | null
+  stoppedBy?: $Enums.OfferStopActor | null
   stopReason?: string | null
   expiredAt?: Date | string | null
   version?: number
@@ -1500,7 +1473,6 @@ export type OfferCreateWithoutGovernorateInput = {
   district: Prisma.DistrictCreateNestedOneWithoutOffersInput
   stoppedByUser?: Prisma.UserCreateNestedOneWithoutStoppedOffersInput
   images?: Prisma.OfferImageCreateNestedManyWithoutOfferInput
-  revisions?: Prisma.OfferRevisionCreateNestedManyWithoutOfferInput
   reviews?: Prisma.OfferReviewCreateNestedManyWithoutOfferInput
 }
 
@@ -1512,7 +1484,7 @@ export type OfferUncheckedCreateWithoutGovernorateInput = {
   description: string
   originalPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage: number
   currency?: $Enums.OfferCurrency
   terms?: string | null
   businessCategoryId: string
@@ -1524,7 +1496,7 @@ export type OfferUncheckedCreateWithoutGovernorateInput = {
   rejectionReason?: string | null
   changeRequestNotes?: string | null
   stoppedAt?: Date | string | null
-  stoppedByRole?: $Enums.OfferStopActor | null
+  stoppedBy?: $Enums.OfferStopActor | null
   stoppedByUserId?: string | null
   stopReason?: string | null
   expiredAt?: Date | string | null
@@ -1532,7 +1504,6 @@ export type OfferUncheckedCreateWithoutGovernorateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   images?: Prisma.OfferImageUncheckedCreateNestedManyWithoutOfferInput
-  revisions?: Prisma.OfferRevisionUncheckedCreateNestedManyWithoutOfferInput
   reviews?: Prisma.OfferReviewUncheckedCreateNestedManyWithoutOfferInput
 }
 
@@ -1569,7 +1540,7 @@ export type OfferCreateWithoutDistrictInput = {
   description: string
   originalPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage: number
   currency?: $Enums.OfferCurrency
   terms?: string | null
   detailedAddress: string
@@ -1579,7 +1550,7 @@ export type OfferCreateWithoutDistrictInput = {
   rejectionReason?: string | null
   changeRequestNotes?: string | null
   stoppedAt?: Date | string | null
-  stoppedByRole?: $Enums.OfferStopActor | null
+  stoppedBy?: $Enums.OfferStopActor | null
   stopReason?: string | null
   expiredAt?: Date | string | null
   version?: number
@@ -1590,7 +1561,6 @@ export type OfferCreateWithoutDistrictInput = {
   governorate: Prisma.GovernorateCreateNestedOneWithoutOffersInput
   stoppedByUser?: Prisma.UserCreateNestedOneWithoutStoppedOffersInput
   images?: Prisma.OfferImageCreateNestedManyWithoutOfferInput
-  revisions?: Prisma.OfferRevisionCreateNestedManyWithoutOfferInput
   reviews?: Prisma.OfferReviewCreateNestedManyWithoutOfferInput
 }
 
@@ -1602,7 +1572,7 @@ export type OfferUncheckedCreateWithoutDistrictInput = {
   description: string
   originalPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage: number
   currency?: $Enums.OfferCurrency
   terms?: string | null
   businessCategoryId: string
@@ -1613,7 +1583,7 @@ export type OfferUncheckedCreateWithoutDistrictInput = {
   rejectionReason?: string | null
   changeRequestNotes?: string | null
   stoppedAt?: Date | string | null
-  stoppedByRole?: $Enums.OfferStopActor | null
+  stoppedBy?: $Enums.OfferStopActor | null
   stoppedByUserId?: string | null
   stopReason?: string | null
   expiredAt?: Date | string | null
@@ -1621,7 +1591,6 @@ export type OfferUncheckedCreateWithoutDistrictInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   images?: Prisma.OfferImageUncheckedCreateNestedManyWithoutOfferInput
-  revisions?: Prisma.OfferRevisionUncheckedCreateNestedManyWithoutOfferInput
   reviews?: Prisma.OfferReviewUncheckedCreateNestedManyWithoutOfferInput
 }
 
@@ -1658,7 +1627,7 @@ export type OfferCreateWithoutImagesInput = {
   description: string
   originalPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage: number
   currency?: $Enums.OfferCurrency
   terms?: string | null
   detailedAddress: string
@@ -1668,7 +1637,7 @@ export type OfferCreateWithoutImagesInput = {
   rejectionReason?: string | null
   changeRequestNotes?: string | null
   stoppedAt?: Date | string | null
-  stoppedByRole?: $Enums.OfferStopActor | null
+  stoppedBy?: $Enums.OfferStopActor | null
   stopReason?: string | null
   expiredAt?: Date | string | null
   version?: number
@@ -1679,7 +1648,6 @@ export type OfferCreateWithoutImagesInput = {
   governorate: Prisma.GovernorateCreateNestedOneWithoutOffersInput
   district: Prisma.DistrictCreateNestedOneWithoutOffersInput
   stoppedByUser?: Prisma.UserCreateNestedOneWithoutStoppedOffersInput
-  revisions?: Prisma.OfferRevisionCreateNestedManyWithoutOfferInput
   reviews?: Prisma.OfferReviewCreateNestedManyWithoutOfferInput
 }
 
@@ -1691,7 +1659,7 @@ export type OfferUncheckedCreateWithoutImagesInput = {
   description: string
   originalPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage: number
   currency?: $Enums.OfferCurrency
   terms?: string | null
   businessCategoryId: string
@@ -1704,14 +1672,13 @@ export type OfferUncheckedCreateWithoutImagesInput = {
   rejectionReason?: string | null
   changeRequestNotes?: string | null
   stoppedAt?: Date | string | null
-  stoppedByRole?: $Enums.OfferStopActor | null
+  stoppedBy?: $Enums.OfferStopActor | null
   stoppedByUserId?: string | null
   stopReason?: string | null
   expiredAt?: Date | string | null
   version?: number
   createdAt?: Date | string
   updatedAt?: Date | string
-  revisions?: Prisma.OfferRevisionUncheckedCreateNestedManyWithoutOfferInput
   reviews?: Prisma.OfferReviewUncheckedCreateNestedManyWithoutOfferInput
 }
 
@@ -1738,7 +1705,7 @@ export type OfferUpdateWithoutImagesInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   originalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumOfferCurrencyFieldUpdateOperationsInput | $Enums.OfferCurrency
   terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   detailedAddress?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1748,7 +1715,7 @@ export type OfferUpdateWithoutImagesInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   changeRequestNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  stoppedByRole?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
+  stoppedBy?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
   stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   version?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1759,7 +1726,6 @@ export type OfferUpdateWithoutImagesInput = {
   governorate?: Prisma.GovernorateUpdateOneRequiredWithoutOffersNestedInput
   district?: Prisma.DistrictUpdateOneRequiredWithoutOffersNestedInput
   stoppedByUser?: Prisma.UserUpdateOneWithoutStoppedOffersNestedInput
-  revisions?: Prisma.OfferRevisionUpdateManyWithoutOfferNestedInput
   reviews?: Prisma.OfferReviewUpdateManyWithoutOfferNestedInput
 }
 
@@ -1771,7 +1737,7 @@ export type OfferUncheckedUpdateWithoutImagesInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   originalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumOfferCurrencyFieldUpdateOperationsInput | $Enums.OfferCurrency
   terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   businessCategoryId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1784,158 +1750,13 @@ export type OfferUncheckedUpdateWithoutImagesInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   changeRequestNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  stoppedByRole?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
+  stoppedBy?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
   stoppedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  revisions?: Prisma.OfferRevisionUncheckedUpdateManyWithoutOfferNestedInput
-  reviews?: Prisma.OfferReviewUncheckedUpdateManyWithoutOfferNestedInput
-}
-
-export type OfferCreateWithoutRevisionsInput = {
-  id?: string
-  status?: $Enums.OfferStatus
-  title: string
-  description: string
-  originalPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountedPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
-  currency?: $Enums.OfferCurrency
-  terms?: string | null
-  detailedAddress: string
-  startsAt: Date | string
-  endsAt: Date | string
-  publishedAt?: Date | string | null
-  rejectionReason?: string | null
-  changeRequestNotes?: string | null
-  stoppedAt?: Date | string | null
-  stoppedByRole?: $Enums.OfferStopActor | null
-  stopReason?: string | null
-  expiredAt?: Date | string | null
-  version?: number
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  merchantProfile: Prisma.MerchantProfileCreateNestedOneWithoutOffersInput
-  businessCategory: Prisma.BusinessCategoryCreateNestedOneWithoutOffersInput
-  governorate: Prisma.GovernorateCreateNestedOneWithoutOffersInput
-  district: Prisma.DistrictCreateNestedOneWithoutOffersInput
-  stoppedByUser?: Prisma.UserCreateNestedOneWithoutStoppedOffersInput
-  images?: Prisma.OfferImageCreateNestedManyWithoutOfferInput
-  reviews?: Prisma.OfferReviewCreateNestedManyWithoutOfferInput
-}
-
-export type OfferUncheckedCreateWithoutRevisionsInput = {
-  id?: string
-  merchantProfileId: string
-  status?: $Enums.OfferStatus
-  title: string
-  description: string
-  originalPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountedPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
-  currency?: $Enums.OfferCurrency
-  terms?: string | null
-  businessCategoryId: string
-  governorateId: string
-  districtId: string
-  detailedAddress: string
-  startsAt: Date | string
-  endsAt: Date | string
-  publishedAt?: Date | string | null
-  rejectionReason?: string | null
-  changeRequestNotes?: string | null
-  stoppedAt?: Date | string | null
-  stoppedByRole?: $Enums.OfferStopActor | null
-  stoppedByUserId?: string | null
-  stopReason?: string | null
-  expiredAt?: Date | string | null
-  version?: number
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  images?: Prisma.OfferImageUncheckedCreateNestedManyWithoutOfferInput
-  reviews?: Prisma.OfferReviewUncheckedCreateNestedManyWithoutOfferInput
-}
-
-export type OfferCreateOrConnectWithoutRevisionsInput = {
-  where: Prisma.OfferWhereUniqueInput
-  create: Prisma.XOR<Prisma.OfferCreateWithoutRevisionsInput, Prisma.OfferUncheckedCreateWithoutRevisionsInput>
-}
-
-export type OfferUpsertWithoutRevisionsInput = {
-  update: Prisma.XOR<Prisma.OfferUpdateWithoutRevisionsInput, Prisma.OfferUncheckedUpdateWithoutRevisionsInput>
-  create: Prisma.XOR<Prisma.OfferCreateWithoutRevisionsInput, Prisma.OfferUncheckedCreateWithoutRevisionsInput>
-  where?: Prisma.OfferWhereInput
-}
-
-export type OfferUpdateToOneWithWhereWithoutRevisionsInput = {
-  where?: Prisma.OfferWhereInput
-  data: Prisma.XOR<Prisma.OfferUpdateWithoutRevisionsInput, Prisma.OfferUncheckedUpdateWithoutRevisionsInput>
-}
-
-export type OfferUpdateWithoutRevisionsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.StringFieldUpdateOperationsInput | string
-  originalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountedPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  currency?: Prisma.EnumOfferCurrencyFieldUpdateOperationsInput | $Enums.OfferCurrency
-  terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  detailedAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  changeRequestNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  stoppedByRole?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
-  stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  version?: Prisma.IntFieldUpdateOperationsInput | number
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  merchantProfile?: Prisma.MerchantProfileUpdateOneRequiredWithoutOffersNestedInput
-  businessCategory?: Prisma.BusinessCategoryUpdateOneRequiredWithoutOffersNestedInput
-  governorate?: Prisma.GovernorateUpdateOneRequiredWithoutOffersNestedInput
-  district?: Prisma.DistrictUpdateOneRequiredWithoutOffersNestedInput
-  stoppedByUser?: Prisma.UserUpdateOneWithoutStoppedOffersNestedInput
-  images?: Prisma.OfferImageUpdateManyWithoutOfferNestedInput
-  reviews?: Prisma.OfferReviewUpdateManyWithoutOfferNestedInput
-}
-
-export type OfferUncheckedUpdateWithoutRevisionsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  merchantProfileId?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumOfferStatusFieldUpdateOperationsInput | $Enums.OfferStatus
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  description?: Prisma.StringFieldUpdateOperationsInput | string
-  originalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountedPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  currency?: Prisma.EnumOfferCurrencyFieldUpdateOperationsInput | $Enums.OfferCurrency
-  terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  businessCategoryId?: Prisma.StringFieldUpdateOperationsInput | string
-  governorateId?: Prisma.StringFieldUpdateOperationsInput | string
-  districtId?: Prisma.StringFieldUpdateOperationsInput | string
-  detailedAddress?: Prisma.StringFieldUpdateOperationsInput | string
-  startsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  endsAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  changeRequestNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  stoppedByRole?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
-  stoppedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  version?: Prisma.IntFieldUpdateOperationsInput | number
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  images?: Prisma.OfferImageUncheckedUpdateManyWithoutOfferNestedInput
   reviews?: Prisma.OfferReviewUncheckedUpdateManyWithoutOfferNestedInput
 }
 
@@ -1946,7 +1767,7 @@ export type OfferCreateWithoutReviewsInput = {
   description: string
   originalPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage: number
   currency?: $Enums.OfferCurrency
   terms?: string | null
   detailedAddress: string
@@ -1956,7 +1777,7 @@ export type OfferCreateWithoutReviewsInput = {
   rejectionReason?: string | null
   changeRequestNotes?: string | null
   stoppedAt?: Date | string | null
-  stoppedByRole?: $Enums.OfferStopActor | null
+  stoppedBy?: $Enums.OfferStopActor | null
   stopReason?: string | null
   expiredAt?: Date | string | null
   version?: number
@@ -1968,7 +1789,6 @@ export type OfferCreateWithoutReviewsInput = {
   district: Prisma.DistrictCreateNestedOneWithoutOffersInput
   stoppedByUser?: Prisma.UserCreateNestedOneWithoutStoppedOffersInput
   images?: Prisma.OfferImageCreateNestedManyWithoutOfferInput
-  revisions?: Prisma.OfferRevisionCreateNestedManyWithoutOfferInput
 }
 
 export type OfferUncheckedCreateWithoutReviewsInput = {
@@ -1979,7 +1799,7 @@ export type OfferUncheckedCreateWithoutReviewsInput = {
   description: string
   originalPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage: number
   currency?: $Enums.OfferCurrency
   terms?: string | null
   businessCategoryId: string
@@ -1992,7 +1812,7 @@ export type OfferUncheckedCreateWithoutReviewsInput = {
   rejectionReason?: string | null
   changeRequestNotes?: string | null
   stoppedAt?: Date | string | null
-  stoppedByRole?: $Enums.OfferStopActor | null
+  stoppedBy?: $Enums.OfferStopActor | null
   stoppedByUserId?: string | null
   stopReason?: string | null
   expiredAt?: Date | string | null
@@ -2000,7 +1820,6 @@ export type OfferUncheckedCreateWithoutReviewsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   images?: Prisma.OfferImageUncheckedCreateNestedManyWithoutOfferInput
-  revisions?: Prisma.OfferRevisionUncheckedCreateNestedManyWithoutOfferInput
 }
 
 export type OfferCreateOrConnectWithoutReviewsInput = {
@@ -2026,7 +1845,7 @@ export type OfferUpdateWithoutReviewsInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   originalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumOfferCurrencyFieldUpdateOperationsInput | $Enums.OfferCurrency
   terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   detailedAddress?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2036,7 +1855,7 @@ export type OfferUpdateWithoutReviewsInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   changeRequestNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  stoppedByRole?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
+  stoppedBy?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
   stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   version?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2048,7 +1867,6 @@ export type OfferUpdateWithoutReviewsInput = {
   district?: Prisma.DistrictUpdateOneRequiredWithoutOffersNestedInput
   stoppedByUser?: Prisma.UserUpdateOneWithoutStoppedOffersNestedInput
   images?: Prisma.OfferImageUpdateManyWithoutOfferNestedInput
-  revisions?: Prisma.OfferRevisionUpdateManyWithoutOfferNestedInput
 }
 
 export type OfferUncheckedUpdateWithoutReviewsInput = {
@@ -2059,7 +1877,7 @@ export type OfferUncheckedUpdateWithoutReviewsInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   originalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumOfferCurrencyFieldUpdateOperationsInput | $Enums.OfferCurrency
   terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   businessCategoryId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2072,7 +1890,7 @@ export type OfferUncheckedUpdateWithoutReviewsInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   changeRequestNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  stoppedByRole?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
+  stoppedBy?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
   stoppedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2080,7 +1898,6 @@ export type OfferUncheckedUpdateWithoutReviewsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   images?: Prisma.OfferImageUncheckedUpdateManyWithoutOfferNestedInput
-  revisions?: Prisma.OfferRevisionUncheckedUpdateManyWithoutOfferNestedInput
 }
 
 export type OfferCreateManyStoppedByUserInput = {
@@ -2091,7 +1908,7 @@ export type OfferCreateManyStoppedByUserInput = {
   description: string
   originalPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage: number
   currency?: $Enums.OfferCurrency
   terms?: string | null
   businessCategoryId: string
@@ -2104,7 +1921,7 @@ export type OfferCreateManyStoppedByUserInput = {
   rejectionReason?: string | null
   changeRequestNotes?: string | null
   stoppedAt?: Date | string | null
-  stoppedByRole?: $Enums.OfferStopActor | null
+  stoppedBy?: $Enums.OfferStopActor | null
   stopReason?: string | null
   expiredAt?: Date | string | null
   version?: number
@@ -2119,7 +1936,7 @@ export type OfferUpdateWithoutStoppedByUserInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   originalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumOfferCurrencyFieldUpdateOperationsInput | $Enums.OfferCurrency
   terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   detailedAddress?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2129,7 +1946,7 @@ export type OfferUpdateWithoutStoppedByUserInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   changeRequestNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  stoppedByRole?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
+  stoppedBy?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
   stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   version?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2140,7 +1957,6 @@ export type OfferUpdateWithoutStoppedByUserInput = {
   governorate?: Prisma.GovernorateUpdateOneRequiredWithoutOffersNestedInput
   district?: Prisma.DistrictUpdateOneRequiredWithoutOffersNestedInput
   images?: Prisma.OfferImageUpdateManyWithoutOfferNestedInput
-  revisions?: Prisma.OfferRevisionUpdateManyWithoutOfferNestedInput
   reviews?: Prisma.OfferReviewUpdateManyWithoutOfferNestedInput
 }
 
@@ -2152,7 +1968,7 @@ export type OfferUncheckedUpdateWithoutStoppedByUserInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   originalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumOfferCurrencyFieldUpdateOperationsInput | $Enums.OfferCurrency
   terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   businessCategoryId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2165,14 +1981,13 @@ export type OfferUncheckedUpdateWithoutStoppedByUserInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   changeRequestNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  stoppedByRole?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
+  stoppedBy?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
   stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   version?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   images?: Prisma.OfferImageUncheckedUpdateManyWithoutOfferNestedInput
-  revisions?: Prisma.OfferRevisionUncheckedUpdateManyWithoutOfferNestedInput
   reviews?: Prisma.OfferReviewUncheckedUpdateManyWithoutOfferNestedInput
 }
 
@@ -2184,7 +1999,7 @@ export type OfferUncheckedUpdateManyWithoutStoppedByUserInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   originalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumOfferCurrencyFieldUpdateOperationsInput | $Enums.OfferCurrency
   terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   businessCategoryId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2197,7 +2012,7 @@ export type OfferUncheckedUpdateManyWithoutStoppedByUserInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   changeRequestNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  stoppedByRole?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
+  stoppedBy?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
   stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   version?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2212,7 +2027,7 @@ export type OfferCreateManyMerchantProfileInput = {
   description: string
   originalPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage: number
   currency?: $Enums.OfferCurrency
   terms?: string | null
   businessCategoryId: string
@@ -2225,7 +2040,7 @@ export type OfferCreateManyMerchantProfileInput = {
   rejectionReason?: string | null
   changeRequestNotes?: string | null
   stoppedAt?: Date | string | null
-  stoppedByRole?: $Enums.OfferStopActor | null
+  stoppedBy?: $Enums.OfferStopActor | null
   stoppedByUserId?: string | null
   stopReason?: string | null
   expiredAt?: Date | string | null
@@ -2241,7 +2056,7 @@ export type OfferUpdateWithoutMerchantProfileInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   originalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumOfferCurrencyFieldUpdateOperationsInput | $Enums.OfferCurrency
   terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   detailedAddress?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2251,7 +2066,7 @@ export type OfferUpdateWithoutMerchantProfileInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   changeRequestNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  stoppedByRole?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
+  stoppedBy?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
   stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   version?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2262,7 +2077,6 @@ export type OfferUpdateWithoutMerchantProfileInput = {
   district?: Prisma.DistrictUpdateOneRequiredWithoutOffersNestedInput
   stoppedByUser?: Prisma.UserUpdateOneWithoutStoppedOffersNestedInput
   images?: Prisma.OfferImageUpdateManyWithoutOfferNestedInput
-  revisions?: Prisma.OfferRevisionUpdateManyWithoutOfferNestedInput
   reviews?: Prisma.OfferReviewUpdateManyWithoutOfferNestedInput
 }
 
@@ -2273,7 +2087,7 @@ export type OfferUncheckedUpdateWithoutMerchantProfileInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   originalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumOfferCurrencyFieldUpdateOperationsInput | $Enums.OfferCurrency
   terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   businessCategoryId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2286,7 +2100,7 @@ export type OfferUncheckedUpdateWithoutMerchantProfileInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   changeRequestNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  stoppedByRole?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
+  stoppedBy?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
   stoppedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2294,7 +2108,6 @@ export type OfferUncheckedUpdateWithoutMerchantProfileInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   images?: Prisma.OfferImageUncheckedUpdateManyWithoutOfferNestedInput
-  revisions?: Prisma.OfferRevisionUncheckedUpdateManyWithoutOfferNestedInput
   reviews?: Prisma.OfferReviewUncheckedUpdateManyWithoutOfferNestedInput
 }
 
@@ -2305,7 +2118,7 @@ export type OfferUncheckedUpdateManyWithoutMerchantProfileInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   originalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumOfferCurrencyFieldUpdateOperationsInput | $Enums.OfferCurrency
   terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   businessCategoryId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2318,7 +2131,7 @@ export type OfferUncheckedUpdateManyWithoutMerchantProfileInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   changeRequestNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  stoppedByRole?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
+  stoppedBy?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
   stoppedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2335,7 +2148,7 @@ export type OfferCreateManyBusinessCategoryInput = {
   description: string
   originalPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage: number
   currency?: $Enums.OfferCurrency
   terms?: string | null
   governorateId: string
@@ -2347,7 +2160,7 @@ export type OfferCreateManyBusinessCategoryInput = {
   rejectionReason?: string | null
   changeRequestNotes?: string | null
   stoppedAt?: Date | string | null
-  stoppedByRole?: $Enums.OfferStopActor | null
+  stoppedBy?: $Enums.OfferStopActor | null
   stoppedByUserId?: string | null
   stopReason?: string | null
   expiredAt?: Date | string | null
@@ -2363,7 +2176,7 @@ export type OfferUpdateWithoutBusinessCategoryInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   originalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumOfferCurrencyFieldUpdateOperationsInput | $Enums.OfferCurrency
   terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   detailedAddress?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2373,7 +2186,7 @@ export type OfferUpdateWithoutBusinessCategoryInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   changeRequestNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  stoppedByRole?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
+  stoppedBy?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
   stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   version?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2384,7 +2197,6 @@ export type OfferUpdateWithoutBusinessCategoryInput = {
   district?: Prisma.DistrictUpdateOneRequiredWithoutOffersNestedInput
   stoppedByUser?: Prisma.UserUpdateOneWithoutStoppedOffersNestedInput
   images?: Prisma.OfferImageUpdateManyWithoutOfferNestedInput
-  revisions?: Prisma.OfferRevisionUpdateManyWithoutOfferNestedInput
   reviews?: Prisma.OfferReviewUpdateManyWithoutOfferNestedInput
 }
 
@@ -2396,7 +2208,7 @@ export type OfferUncheckedUpdateWithoutBusinessCategoryInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   originalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumOfferCurrencyFieldUpdateOperationsInput | $Enums.OfferCurrency
   terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   governorateId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2408,7 +2220,7 @@ export type OfferUncheckedUpdateWithoutBusinessCategoryInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   changeRequestNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  stoppedByRole?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
+  stoppedBy?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
   stoppedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2416,7 +2228,6 @@ export type OfferUncheckedUpdateWithoutBusinessCategoryInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   images?: Prisma.OfferImageUncheckedUpdateManyWithoutOfferNestedInput
-  revisions?: Prisma.OfferRevisionUncheckedUpdateManyWithoutOfferNestedInput
   reviews?: Prisma.OfferReviewUncheckedUpdateManyWithoutOfferNestedInput
 }
 
@@ -2428,7 +2239,7 @@ export type OfferUncheckedUpdateManyWithoutBusinessCategoryInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   originalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumOfferCurrencyFieldUpdateOperationsInput | $Enums.OfferCurrency
   terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   governorateId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2440,7 +2251,7 @@ export type OfferUncheckedUpdateManyWithoutBusinessCategoryInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   changeRequestNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  stoppedByRole?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
+  stoppedBy?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
   stoppedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2457,7 +2268,7 @@ export type OfferCreateManyGovernorateInput = {
   description: string
   originalPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage: number
   currency?: $Enums.OfferCurrency
   terms?: string | null
   businessCategoryId: string
@@ -2469,7 +2280,7 @@ export type OfferCreateManyGovernorateInput = {
   rejectionReason?: string | null
   changeRequestNotes?: string | null
   stoppedAt?: Date | string | null
-  stoppedByRole?: $Enums.OfferStopActor | null
+  stoppedBy?: $Enums.OfferStopActor | null
   stoppedByUserId?: string | null
   stopReason?: string | null
   expiredAt?: Date | string | null
@@ -2485,7 +2296,7 @@ export type OfferUpdateWithoutGovernorateInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   originalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumOfferCurrencyFieldUpdateOperationsInput | $Enums.OfferCurrency
   terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   detailedAddress?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2495,7 +2306,7 @@ export type OfferUpdateWithoutGovernorateInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   changeRequestNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  stoppedByRole?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
+  stoppedBy?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
   stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   version?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2506,7 +2317,6 @@ export type OfferUpdateWithoutGovernorateInput = {
   district?: Prisma.DistrictUpdateOneRequiredWithoutOffersNestedInput
   stoppedByUser?: Prisma.UserUpdateOneWithoutStoppedOffersNestedInput
   images?: Prisma.OfferImageUpdateManyWithoutOfferNestedInput
-  revisions?: Prisma.OfferRevisionUpdateManyWithoutOfferNestedInput
   reviews?: Prisma.OfferReviewUpdateManyWithoutOfferNestedInput
 }
 
@@ -2518,7 +2328,7 @@ export type OfferUncheckedUpdateWithoutGovernorateInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   originalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumOfferCurrencyFieldUpdateOperationsInput | $Enums.OfferCurrency
   terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   businessCategoryId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2530,7 +2340,7 @@ export type OfferUncheckedUpdateWithoutGovernorateInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   changeRequestNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  stoppedByRole?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
+  stoppedBy?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
   stoppedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2538,7 +2348,6 @@ export type OfferUncheckedUpdateWithoutGovernorateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   images?: Prisma.OfferImageUncheckedUpdateManyWithoutOfferNestedInput
-  revisions?: Prisma.OfferRevisionUncheckedUpdateManyWithoutOfferNestedInput
   reviews?: Prisma.OfferReviewUncheckedUpdateManyWithoutOfferNestedInput
 }
 
@@ -2550,7 +2359,7 @@ export type OfferUncheckedUpdateManyWithoutGovernorateInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   originalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumOfferCurrencyFieldUpdateOperationsInput | $Enums.OfferCurrency
   terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   businessCategoryId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2562,7 +2371,7 @@ export type OfferUncheckedUpdateManyWithoutGovernorateInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   changeRequestNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  stoppedByRole?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
+  stoppedBy?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
   stoppedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2579,7 +2388,7 @@ export type OfferCreateManyDistrictInput = {
   description: string
   originalPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice: runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage: runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage: number
   currency?: $Enums.OfferCurrency
   terms?: string | null
   businessCategoryId: string
@@ -2590,7 +2399,7 @@ export type OfferCreateManyDistrictInput = {
   rejectionReason?: string | null
   changeRequestNotes?: string | null
   stoppedAt?: Date | string | null
-  stoppedByRole?: $Enums.OfferStopActor | null
+  stoppedBy?: $Enums.OfferStopActor | null
   stoppedByUserId?: string | null
   stopReason?: string | null
   expiredAt?: Date | string | null
@@ -2606,7 +2415,7 @@ export type OfferUpdateWithoutDistrictInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   originalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumOfferCurrencyFieldUpdateOperationsInput | $Enums.OfferCurrency
   terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   detailedAddress?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2616,7 +2425,7 @@ export type OfferUpdateWithoutDistrictInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   changeRequestNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  stoppedByRole?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
+  stoppedBy?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
   stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   version?: Prisma.IntFieldUpdateOperationsInput | number
@@ -2627,7 +2436,6 @@ export type OfferUpdateWithoutDistrictInput = {
   governorate?: Prisma.GovernorateUpdateOneRequiredWithoutOffersNestedInput
   stoppedByUser?: Prisma.UserUpdateOneWithoutStoppedOffersNestedInput
   images?: Prisma.OfferImageUpdateManyWithoutOfferNestedInput
-  revisions?: Prisma.OfferRevisionUpdateManyWithoutOfferNestedInput
   reviews?: Prisma.OfferReviewUpdateManyWithoutOfferNestedInput
 }
 
@@ -2639,7 +2447,7 @@ export type OfferUncheckedUpdateWithoutDistrictInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   originalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumOfferCurrencyFieldUpdateOperationsInput | $Enums.OfferCurrency
   terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   businessCategoryId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2650,7 +2458,7 @@ export type OfferUncheckedUpdateWithoutDistrictInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   changeRequestNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  stoppedByRole?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
+  stoppedBy?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
   stoppedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2658,7 +2466,6 @@ export type OfferUncheckedUpdateWithoutDistrictInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   images?: Prisma.OfferImageUncheckedUpdateManyWithoutOfferNestedInput
-  revisions?: Prisma.OfferRevisionUncheckedUpdateManyWithoutOfferNestedInput
   reviews?: Prisma.OfferReviewUncheckedUpdateManyWithoutOfferNestedInput
 }
 
@@ -2670,7 +2477,7 @@ export type OfferUncheckedUpdateManyWithoutDistrictInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   originalPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   discountedPrice?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  discountPercentage?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  discountPercentage?: Prisma.IntFieldUpdateOperationsInput | number
   currency?: Prisma.EnumOfferCurrencyFieldUpdateOperationsInput | $Enums.OfferCurrency
   terms?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   businessCategoryId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -2681,7 +2488,7 @@ export type OfferUncheckedUpdateManyWithoutDistrictInput = {
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   changeRequestNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stoppedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  stoppedByRole?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
+  stoppedBy?: Prisma.NullableEnumOfferStopActorFieldUpdateOperationsInput | $Enums.OfferStopActor | null
   stoppedByUserId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   stopReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   expiredAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2697,13 +2504,11 @@ export type OfferUncheckedUpdateManyWithoutDistrictInput = {
 
 export type OfferCountOutputType = {
   images: number
-  revisions: number
   reviews: number
 }
 
 export type OfferCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   images?: boolean | OfferCountOutputTypeCountImagesArgs
-  revisions?: boolean | OfferCountOutputTypeCountRevisionsArgs
   reviews?: boolean | OfferCountOutputTypeCountReviewsArgs
 }
 
@@ -2722,13 +2527,6 @@ export type OfferCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extens
  */
 export type OfferCountOutputTypeCountImagesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.OfferImageWhereInput
-}
-
-/**
- * OfferCountOutputType without action
- */
-export type OfferCountOutputTypeCountRevisionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.OfferRevisionWhereInput
 }
 
 /**
@@ -2760,7 +2558,7 @@ export type OfferSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   rejectionReason?: boolean
   changeRequestNotes?: boolean
   stoppedAt?: boolean
-  stoppedByRole?: boolean
+  stoppedBy?: boolean
   stoppedByUserId?: boolean
   stopReason?: boolean
   expiredAt?: boolean
@@ -2773,7 +2571,6 @@ export type OfferSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   district?: boolean | Prisma.DistrictDefaultArgs<ExtArgs>
   stoppedByUser?: boolean | Prisma.Offer$stoppedByUserArgs<ExtArgs>
   images?: boolean | Prisma.Offer$imagesArgs<ExtArgs>
-  revisions?: boolean | Prisma.Offer$revisionsArgs<ExtArgs>
   reviews?: boolean | Prisma.Offer$reviewsArgs<ExtArgs>
   _count?: boolean | Prisma.OfferCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["offer"]>
@@ -2799,7 +2596,7 @@ export type OfferSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   rejectionReason?: boolean
   changeRequestNotes?: boolean
   stoppedAt?: boolean
-  stoppedByRole?: boolean
+  stoppedBy?: boolean
   stoppedByUserId?: boolean
   stopReason?: boolean
   expiredAt?: boolean
@@ -2834,7 +2631,7 @@ export type OfferSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   rejectionReason?: boolean
   changeRequestNotes?: boolean
   stoppedAt?: boolean
-  stoppedByRole?: boolean
+  stoppedBy?: boolean
   stoppedByUserId?: boolean
   stopReason?: boolean
   expiredAt?: boolean
@@ -2869,7 +2666,7 @@ export type OfferSelectScalar = {
   rejectionReason?: boolean
   changeRequestNotes?: boolean
   stoppedAt?: boolean
-  stoppedByRole?: boolean
+  stoppedBy?: boolean
   stoppedByUserId?: boolean
   stopReason?: boolean
   expiredAt?: boolean
@@ -2878,7 +2675,7 @@ export type OfferSelectScalar = {
   updatedAt?: boolean
 }
 
-export type OfferOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "merchantProfileId" | "status" | "title" | "description" | "originalPrice" | "discountedPrice" | "discountPercentage" | "currency" | "terms" | "businessCategoryId" | "governorateId" | "districtId" | "detailedAddress" | "startsAt" | "endsAt" | "publishedAt" | "rejectionReason" | "changeRequestNotes" | "stoppedAt" | "stoppedByRole" | "stoppedByUserId" | "stopReason" | "expiredAt" | "version" | "createdAt" | "updatedAt", ExtArgs["result"]["offer"]>
+export type OfferOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "merchantProfileId" | "status" | "title" | "description" | "originalPrice" | "discountedPrice" | "discountPercentage" | "currency" | "terms" | "businessCategoryId" | "governorateId" | "districtId" | "detailedAddress" | "startsAt" | "endsAt" | "publishedAt" | "rejectionReason" | "changeRequestNotes" | "stoppedAt" | "stoppedBy" | "stoppedByUserId" | "stopReason" | "expiredAt" | "version" | "createdAt" | "updatedAt", ExtArgs["result"]["offer"]>
 export type OfferInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   merchantProfile?: boolean | Prisma.MerchantProfileDefaultArgs<ExtArgs>
   businessCategory?: boolean | Prisma.BusinessCategoryDefaultArgs<ExtArgs>
@@ -2886,7 +2683,6 @@ export type OfferInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   district?: boolean | Prisma.DistrictDefaultArgs<ExtArgs>
   stoppedByUser?: boolean | Prisma.Offer$stoppedByUserArgs<ExtArgs>
   images?: boolean | Prisma.Offer$imagesArgs<ExtArgs>
-  revisions?: boolean | Prisma.Offer$revisionsArgs<ExtArgs>
   reviews?: boolean | Prisma.Offer$reviewsArgs<ExtArgs>
   _count?: boolean | Prisma.OfferCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -2914,7 +2710,6 @@ export type $OfferPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     district: Prisma.$DistrictPayload<ExtArgs>
     stoppedByUser: Prisma.$UserPayload<ExtArgs> | null
     images: Prisma.$OfferImagePayload<ExtArgs>[]
-    revisions: Prisma.$OfferRevisionPayload<ExtArgs>[]
     reviews: Prisma.$OfferReviewPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -2925,7 +2720,7 @@ export type $OfferPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     description: string
     originalPrice: runtime.Decimal
     discountedPrice: runtime.Decimal
-    discountPercentage: runtime.Decimal
+    discountPercentage: number
     currency: $Enums.OfferCurrency
     terms: string | null
     businessCategoryId: string
@@ -2938,7 +2733,7 @@ export type $OfferPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     rejectionReason: string | null
     changeRequestNotes: string | null
     stoppedAt: Date | null
-    stoppedByRole: $Enums.OfferStopActor | null
+    stoppedBy: $Enums.OfferStopActor | null
     stoppedByUserId: string | null
     stopReason: string | null
     expiredAt: Date | null
@@ -3345,7 +3140,6 @@ export interface Prisma__OfferClient<T, Null = never, ExtArgs extends runtime.Ty
   district<T extends Prisma.DistrictDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.DistrictDefaultArgs<ExtArgs>>): Prisma.Prisma__DistrictClient<runtime.Types.Result.GetResult<Prisma.$DistrictPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   stoppedByUser<T extends Prisma.Offer$stoppedByUserArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Offer$stoppedByUserArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   images<T extends Prisma.Offer$imagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Offer$imagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OfferImagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  revisions<T extends Prisma.Offer$revisionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Offer$revisionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OfferRevisionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reviews<T extends Prisma.Offer$reviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Offer$reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OfferReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -3383,7 +3177,7 @@ export interface OfferFieldRefs {
   readonly description: Prisma.FieldRef<"Offer", 'String'>
   readonly originalPrice: Prisma.FieldRef<"Offer", 'Decimal'>
   readonly discountedPrice: Prisma.FieldRef<"Offer", 'Decimal'>
-  readonly discountPercentage: Prisma.FieldRef<"Offer", 'Decimal'>
+  readonly discountPercentage: Prisma.FieldRef<"Offer", 'Int'>
   readonly currency: Prisma.FieldRef<"Offer", 'OfferCurrency'>
   readonly terms: Prisma.FieldRef<"Offer", 'String'>
   readonly businessCategoryId: Prisma.FieldRef<"Offer", 'String'>
@@ -3396,7 +3190,7 @@ export interface OfferFieldRefs {
   readonly rejectionReason: Prisma.FieldRef<"Offer", 'String'>
   readonly changeRequestNotes: Prisma.FieldRef<"Offer", 'String'>
   readonly stoppedAt: Prisma.FieldRef<"Offer", 'DateTime'>
-  readonly stoppedByRole: Prisma.FieldRef<"Offer", 'OfferStopActor'>
+  readonly stoppedBy: Prisma.FieldRef<"Offer", 'OfferStopActor'>
   readonly stoppedByUserId: Prisma.FieldRef<"Offer", 'String'>
   readonly stopReason: Prisma.FieldRef<"Offer", 'String'>
   readonly expiredAt: Prisma.FieldRef<"Offer", 'DateTime'>
@@ -3844,30 +3638,6 @@ export type Offer$imagesArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
   take?: number
   skip?: number
   distinct?: Prisma.OfferImageScalarFieldEnum | Prisma.OfferImageScalarFieldEnum[]
-}
-
-/**
- * Offer.revisions
- */
-export type Offer$revisionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the OfferRevision
-   */
-  select?: Prisma.OfferRevisionSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the OfferRevision
-   */
-  omit?: Prisma.OfferRevisionOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.OfferRevisionInclude<ExtArgs> | null
-  where?: Prisma.OfferRevisionWhereInput
-  orderBy?: Prisma.OfferRevisionOrderByWithRelationInput | Prisma.OfferRevisionOrderByWithRelationInput[]
-  cursor?: Prisma.OfferRevisionWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.OfferRevisionScalarFieldEnum | Prisma.OfferRevisionScalarFieldEnum[]
 }
 
 /**

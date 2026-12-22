@@ -10,7 +10,6 @@ import {
   Query,
   UseGuards,
 } from '@nestjs/common';
-import { OfferReviewDecision } from '../../generated/prisma/client';
 import { PermissionCode, RoleCode } from '../../common/constants/roles';
 import {
   CurrentUser,
@@ -22,7 +21,6 @@ import { RolesGuard } from '../../common/guards/roles.guard';
 import { ok, paginated } from '../../common/http/api-response';
 import type { AuthenticatedUser } from '../../common/interfaces/authenticated-user.interface';
 import {
-  AdminReactivateOfferDto,
   AdminStopOfferDto,
   ApproveOfferDto,
   ListAdminOffersQueryDto,
@@ -69,12 +67,8 @@ export class AdminOffersController {
     @CurrentUser() admin: AuthenticatedUser,
     @Body() dto: ApproveOfferDto,
   ) {
-    const result = await this.offersService.approveOffer(offerId, admin, dto);
-    const message =
-      result.decision === OfferReviewDecision.APPROVE_EDIT
-        ? 'تم اعتماد تعديل العرض وتحديث النسخة المنشورة بنجاح'
-        : 'تم اعتماد العرض بنجاح';
-    return ok(result.offer, message);
+    const data = await this.offersService.approveOffer(offerId, admin, dto);
+    return ok(data, 'تم اعتماد العرض بنجاح');
   }
 
   @Post('offers/:offerId/reject')
@@ -85,12 +79,8 @@ export class AdminOffersController {
     @CurrentUser() admin: AuthenticatedUser,
     @Body() dto: RejectOfferDto,
   ) {
-    const result = await this.offersService.rejectOffer(offerId, admin, dto);
-    const message =
-      result.decision === OfferReviewDecision.REJECT_EDIT
-        ? 'تم رفض تعديل العرض مع تسجيل السبب وبقيت النسخة المعتمدة سارية'
-        : 'تم رفض العرض مع تسجيل السبب';
-    return ok(result.offer, message);
+    const data = await this.offersService.rejectOffer(offerId, admin, dto);
+    return ok(data, 'تم رفض العرض مع تسجيل السبب');
   }
 
   @Post('offers/:offerId/request-changes')
@@ -101,16 +91,12 @@ export class AdminOffersController {
     @CurrentUser() admin: AuthenticatedUser,
     @Body() dto: RequestOfferChangesDto,
   ) {
-    const result = await this.offersService.requestOfferChanges(
+    const data = await this.offersService.requestOfferChanges(
       offerId,
       admin,
       dto,
     );
-    const message =
-      result.decision === OfferReviewDecision.REQUEST_EDIT_CHANGES
-        ? 'تم إرسال ملاحظات التعديل للتاجر وبقيت النسخة المعتمدة سارية'
-        : 'تم إرسال طلب تعديل العرض مع الملاحظات للتاجر';
-    return ok(result.offer, message);
+    return ok(data, 'تم إرسال طلب تعديل العرض مع الملاحظات للتاجر');
   }
 
   @Post('offers/:offerId/stop')
@@ -122,23 +108,7 @@ export class AdminOffersController {
     @Body() dto: AdminStopOfferDto,
   ) {
     const data = await this.offersService.adminStopOffer(offerId, admin, dto);
-    return ok(data, 'تم إيقاف العرض إدارياً بنجاح');
-  }
-
-  @Post('offers/:offerId/reactivate')
-  @HttpCode(HttpStatus.OK)
-  @RequirePermissions(PermissionCode.ADMIN_OFFERS_MODERATE)
-  async reactivateOffer(
-    @Param('offerId', new ParseUUIDPipe({ version: '4' })) offerId: string,
-    @CurrentUser() admin: AuthenticatedUser,
-    @Body() dto: AdminReactivateOfferDto,
-  ) {
-    const data = await this.offersService.adminReactivateOffer(
-      offerId,
-      admin,
-      dto,
-    );
-    return ok(data, 'تم إعادة تفعيل العرض إدارياً بنجاح');
+    return ok(data, 'تم إيقاف العرض نهائياً بقرار إداري بنجاح');
   }
 
   @Get('offer-reviews')
